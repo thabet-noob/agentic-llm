@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI one-pager — who does what</title>
+<style>
+:root{--bg:#f7f7f3;--ink:#14161c;--mute:#6b7180;--line:#e2e2da;--card:#fff;
+ --models:#7c5cff;--chat:#0284c7;--coding:#059669;--cli:#b45309;--assistant:#e11d48;--orch:#ea580c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+button,input{font:inherit;color:inherit}
+.page{max-width:1760px;margin:0 auto;padding:22px 24px 40px}
+.top{display:flex;gap:20px;align-items:flex-end;flex-wrap:wrap;margin-bottom:14px}
+h1{margin:0;font-size:30px;letter-spacing:-.03em;line-height:1}
+h1 small{display:block;font-size:13px;font-weight:400;color:var(--mute);letter-spacing:0;margin-top:6px}
+.tools{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tools input{border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:var(--card);min-width:200px;outline:none}
+.tools input:focus{border-color:var(--ink)}
+.seg{display:flex;gap:4px}
+.seg button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 11px;cursor:pointer;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.key{display:flex;gap:14px;color:var(--mute);font-size:12px;align-items:center}
+.key .p{display:inline-flex;align-items:center;gap:5px}
+.board{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.grid{display:grid;grid-template-columns:170px repeat(6,minmax(0,1fr))}
+.hd{position:sticky;top:0;z-index:5;padding:10px 10px 8px;background:var(--card);border-bottom:2px solid var(--ink)}
+.hd b{display:flex;align-items:center;gap:6px;font-size:13px}
+.hd b:before{content:"";width:9px;height:9px;border-radius:3px;background:var(--c)}
+.hd span{display:block;color:var(--mute);font-size:11px;margin-top:2px;line-height:1.25}
+.co{display:flex;gap:9px;align-items:center;padding:7px 10px;border-bottom:1px solid var(--line);background:none;border-top:0;border-left:0;border-right:0;text-align:left;cursor:pointer}
+.co b{display:block;line-height:1.1;font-size:13px}
+.co small{color:var(--mute);font-size:11px}
+.logo{position:relative;flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--ac);color:#fff;font-weight:700;font-size:10.5px;overflow:hidden}
+.logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:4px}
+.cell{padding:6px 8px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 5px;align-content:center;align-items:center;border-left:1px solid var(--line)}
+.cell .none{color:#cfd1d8}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:var(--mute);line-height:1.2}
+.chip+.chip:before{content:"·";margin-right:5px;color:#c4c7d0}
+.chip.hot{color:var(--ink);font-weight:600;background:color-mix(in srgb,var(--c) 11%,#fff);border:1px solid color-mix(in srgb,var(--c) 40%,#fff);border-radius:7px;padding:2px 7px 2px 3px}
+.chip.hot:before{display:none}
+.chip.hot+.chip:before{display:none}
+.chip.un{font-style:italic;opacity:.75}
+.chip img{width:16px;height:16px;border-radius:4px;object-fit:contain;background:#fff;flex:none}
+.chip.hot .dotf{width:16px;height:16px;border-radius:4px;background:var(--c);color:#fff;font-size:9px;display:grid;place-items:center;flex:none}
+mark{background:#fde68a;color:inherit;border-radius:3px}
+.row-hide{display:none!important}
+.grid.pin .co,.grid.pin .cell{opacity:.22;transition:opacity .15s}
+.grid.pin .on{opacity:1;background:#fffbe8}
+.rowhov:hover{background:#00000006}
+footer{margin-top:14px;color:var(--mute);font-size:12px}
+footer a{color:inherit}
+@media(max-width:1100px){.grid{grid-template-columns:140px repeat(6,230px)}.board{overflow-x:auto}}
+</style>
+</head>
+<body>
+<div class="page">
+ <div class="top">
+  <h1>AI, on one page<small>Who does what — companies (rows) × layers of the stack (columns). Boxed = flagship. Click a company to isolate its row.</small></h1>
+  <div class="tools">
+   <div class="seg" id="seg" role="group" aria-label="Sort"></div>
+   <input id="q" type="search" placeholder="Search a product or company…" aria-label="Search">
+  </div>
+ </div>
+ <div class="board"><div class="grid" id="grid"></div></div>
+ <footer>Snapshot Nov 30, 2026 · <a href="ai-landscape.html">Detailed cards</a> · <a href="who-does-what.html">Layer by layer</a></footer>
+</div>
+<script>
+const LAYERS=[
+ {k:'models',   n:'Models',     c:'var(--c-models)',   d:'The LLMs themselves — the brain.'},
+ {k:'chat',     n:'Chat app',   c:'var(--c-chat)',     d:'Consumer / business chat interface you talk to.'},
+ {k:'coding',   n:'Coding',     c:'var(--c-coding)',   d:'Coding agents & IDEs (desktop, web, cloud, editor).'},
+ {k:'cli',      n:'CLI',        c:'var(--c-cli)',      d:'Terminal agents you run from the command line.'},
+ {k:'assistant',n:'Assistant',  c:'var(--c-assistant)',d:'Work / personal agents that act on your files, apps and browser.'},
+ {k:'orch',     n:'Orchestrator',c:'var(--c-orch)',    d:'SDKs, frameworks and platforms to build & orchestrate agents.'}
+];
+// Items starting with "~" = lower confidence. Items starting with "*" = flagship / headline.
+const CO=[
+{id:'anthropic',n:'Anthropic',s:'An',ac:'#d97757',cc:'🇺🇸 USA',t:'closed',u:'https://www.anthropic.com',tl:'Safety-focused lab; strongest in coding & agents; created MCP.',
+ models:['*Claude Fable 5.2','Claude Mythos 5.2 (restricted)','*Claude Opus 5.5','Claude Sonnet 5.5','Claude Haiku 5.5'],
+ chat:['*Claude (web, desktop, mobile)'],coding:['*Claude Code'],cli:['*Claude Code CLI'],
+ assistant:['*Claude Duet (proactive agent, preview Oct 2026)','*Claude Cowork (merged into Claude app, Sep 2026)','Claude in Chrome','Claude Design'],
+ orch:['Claude Agent SDK','Claude Managed Agents','Subagents & Skills','MCP (open protocol)']},
+{id:'openai',n:'OpenAI',s:'Op',ac:'#10a37f',cc:'🇺🇸 USA',t:'mixed',u:'https://openai.com',tl:'Largest consumer reach (ChatGPT); GPT-6 family; Codex for code.',
+ models:['*GPT-6.2 Astra','*GPT-6.2 Sol','GPT-6.1 Terra','GPT-6 Luna','gpt-oss (open weights)'],
+ chat:['*ChatGPT'],coding:['*Codex'],cli:['*Codex CLI (open source)'],
+ assistant:['*ChatGPT Work (cloud VM agent, Jul 2026)','ChatGPT agent / computer use','Atlas browser'],
+ orch:['Agents SDK','AgentKit','Apps SDK / MCP']},
+{id:'google',n:'Google DeepMind',s:'G',ac:'#4285f4',cc:'🇺🇸 USA',t:'mixed',u:'https://deepmind.google',tl:'Full-stack: chips, models, Search, Android, Workspace.',
+ models:['*Gemini 4 Carbon','*Gemini 4 Neon','Gemini 4 Hydrogen (fast)','Gemini Omni Flash','Gemma (open weights)'],
+ chat:['*Gemini app','AI Mode in Search','NotebookLM'],coding:['*Antigravity','Jules','Firebase Studio'],cli:['*Antigravity CLI','*Gemini CLI (open source)'],
+ assistant:['Gemini Spark','Gemini Agent','Project Mariner (folded into Antigravity)'],
+ orch:['*Agent Development Kit 2.0','Antigravity SDK','Managed Agents (Gemini API)','A2A protocol','Vertex AI Agent Engine']},
+{id:'microsoft',n:'Microsoft',s:'Ms',ac:'#00a4ef',cc:'🇺🇸 USA',t:'closed',u:'https://copilot.microsoft.com',tl:'Multi-model: resells GPT + Claude, plus its own MAI models.',
+ models:['*MAI models (in-house)','Microsoft-Decision-1.1','Cowork 1 (fine-tuned)','Phi (small open models)','+ GPT & Claude via Foundry'],
+ chat:['*Microsoft Copilot','M365 Copilot Chat'],coding:['*GitHub Copilot','VS Code','Visual Studio'],cli:['*GitHub Copilot CLI'],
+ assistant:['*Copilot Cowork','Researcher & Analyst agents','Windows agents'],
+ orch:['*Microsoft Agent Framework','Copilot Studio','Azure AI Foundry','Agent 365']},
+{id:'xai',n:'xAI · SpaceXSI',s:'xAI',ac:'#9aa4b8',cc:'🇺🇸 USA',t:'closed',u:'https://x.ai',tl:'Grok suite. Owns Cursor since Aug 2026 — “Cursor is now Grok Build” (Nov 30, 2026).',
+ models:['*Grok 4.7','Grok 4.6','Grok 4.3 (1M ctx)','Grok 4.20 (multi-agent)','Grok Build 0.1','~Composer (ex-Cursor in-house)'],
+ chat:['*Grok (app, web, X)'],
+ coding:['*Grok Build (formerly Cursor)','Bugbot','Grok Origin'],
+ cli:['*Grok Build TUI (`grok`; replaces Cursor CLI; open source)'],
+ assistant:['*Grok Bot (AI teammates for knowledge work)'],orch:['xAI API (tools, multi-agent)','Agents Window (parallel local + cloud agents)','Agent Client Protocol (ACP)']},
+{id:'meta',n:'Meta',s:'M',ac:'#0866ff',cc:'🇺🇸 USA',t:'mixed',u:'https://ai.meta.com',tl:'Muse = model family (Spark, Ember…) AND the Muse personal agent. Also owns Manus.',
+ models:['*Muse Spark 1.3','Muse Spark Open','Muse Ember','Muse Wonder','Llama (legacy open)'],
+ chat:['*Meta AI (WhatsApp, IG, app)'],coding:[],cli:[],
+ assistant:['*Muse (personal agent, Sep 2026): own cloud VM, app + WhatsApp, browses, books, emails','*Manus (acquired)','Meta AI glasses assistant'],orch:['Meta Model API (dev.meta.ai)','Llama Stack']},
+{id:'mistral',n:'Mistral AI',s:'Mi',ac:'#ff7000',cc:'🇫🇷 France',t:'mixed',u:'https://mistral.ai',tl:'Europe’s champion; many Apache-2.0 open models.',
+ models:['*Mistral Large 4','Mistral Small 4','Ministral 3 (edge)','Devstral','Voxtral (speech)'],
+ chat:['*Le Chat'],coding:['*Vibe','Devstral','Codestral'],cli:['*Mistral Vibe CLI'],
+ assistant:['Le Chat agents & connectors'],orch:['Agents API','Mistral Forge (training platform)']},
+{id:'deepseek',n:'DeepSeek',s:'DS',ac:'#4d6bfe',cc:'🇨🇳 China',t:'open',u:'https://www.deepseek.com',tl:'Ultra-cheap open-weight reasoning models.',
+ models:['*DeepSeek V4 Pro','*DeepSeek V4 Flash','V4.1-Flash','R1 (reasoning)'],
+ chat:['DeepSeek app / web'],coding:[],cli:[],
+ assistant:[],orch:['OpenAI/Anthropic-compatible API']},
+{id:'alibaba',n:'Alibaba · Qwen',s:'Qw',ac:'#7a5af8',cc:'🇨🇳 China',t:'mixed',u:'https://qwen.ai',tl:'Largest open-weight ecosystem; Max models are API-only.',
+ models:['*Qwen3.8-Max','Qwen3.8-27B (open)','Qwen3.6','Qwen-VL / Omni'],
+ chat:['*Qwen app'],coding:[],cli:['*Qwen Code'],
+ assistant:['Qwen app agents','Wan (video)'],orch:['Qwen-Agent','Alibaba Cloud Model Studio']},
+{id:'moonshot',n:'Moonshot AI',s:'Ki',ac:'#1a73e8',cc:'🇨🇳 China',t:'open',u:'https://www.kimi.com',tl:'Kimi — open trillion-parameter agentic models.',
+ models:['*Kimi K3 (2.8T MoE)','Kimi K2.6'],chat:['*Kimi'],coding:['Kimi Code'],cli:['*Kimi Code CLI'],
+ assistant:['*Kimi Work','~Kimi Claw'],orch:['Agent Swarm','Kimi API']},
+{id:'zhipu',n:'Z.ai · Zhipu',s:'Z',ac:'#2563eb',cc:'🇨🇳 China',t:'open',u:'https://z.ai',tl:'GLM models, popular as cheap Claude Code backend.',
+ models:['*GLM-5.3','GLM-5.2','GLM-5 (open, 744B)'],chat:['Z.ai chat'],coding:['*ZCode','GLM Coding Plan'],cli:[],
+ assistant:['AutoGLM'],orch:['~Z.ai agent API']},
+{id:'minimax',n:'MiniMax',s:'Mm',ac:'#f43f5e',cc:'🇨🇳 China',t:'open',u:'https://www.minimax.io',tl:'M-series open models for agents/coding; strong in video & voice.',
+ models:['*~MiniMax M-series (latest)','Hailuo (video)','Speech'],chat:['MiniMax Agent'],coding:['MiniMax Token Plan'],cli:[],
+ assistant:['*MiniMax Agent'],orch:['~MiniMax API']},
+{id:'bytedance',n:'ByteDance',s:'By',ac:'#22d3ee',cc:'🇨🇳 China',t:'mixed',u:'https://seed.bytedance.com',tl:'Doubao is China’s most-used chatbot.',
+ models:['*Doubao Seed 2.1','Seedream / Seedance (media)'],chat:['*Doubao'],coding:['*Trae'],cli:['*Trae CLI 2.0'],
+ assistant:['Doubao agents','Coze'],orch:['*Coze','Volcano Engine Ark']},
+{id:'baidu',n:'Baidu',s:'Bd',ac:'#2932e1',cc:'🇨🇳 China',t:'mixed',u:'https://yiyan.baidu.com',tl:'ERNIE family, some open (4.5).',
+ models:['*ERNIE 5','ERNIE 4.5 (open)'],chat:['*ERNIE Bot'],coding:['Comate'],cli:[],assistant:['Baidu AI Search agents'],orch:['Qianfan / AppBuilder']},
+{id:'tencent',n:'Tencent',s:'Tc',ac:'#0ea5e9',cc:'🇨🇳 China',t:'mixed',u:'https://hunyuan.tencent.com',tl:'Hunyuan models; agents inside WeChat ecosystem.',
+ models:['*Hunyuan (HY)'],chat:['*Yuanbao'],coding:['CodeBuddy'],cli:['CodeBuddy CLI'],assistant:['*WorkBuddy'],orch:['Tencent Cloud Agent Dev Platform']},
+{id:'amazon',n:'Amazon · AWS',s:'Az',ac:'#ff9900',cc:'🇺🇸 USA',t:'closed',u:'https://aws.amazon.com/ai',tl:'Hosts everyone’s models on Bedrock + its own Nova.',
+ models:['*Amazon Nova 2 family','Nova Forge','+ Claude, Llama, Mistral… on Bedrock'],chat:['Alexa+','Amazon Q'],coding:['*Kiro','Q Developer (end of support Apr 2027)'],cli:['*Kiro CLI'],
+ assistant:['*Amazon Quick Suite','Alexa+'],orch:['*Strands Agents','*Bedrock AgentCore']},
+{id:'apple',n:'Apple',s:'Ap',ac:'#a3aab8',cc:'🇺🇸 USA',t:'closed',u:'https://www.apple.com/apple-intelligence',tl:'On-device first; partners with Google/OpenAI/Anthropic.',
+ models:['*Apple Foundation Models (on-device)','~Siri powered by Gemini'],chat:['*Siri / Apple Intelligence'],coding:['*Xcode (with Claude Agent, Codex, ChatGPT)'],cli:[],
+ assistant:['*Siri with App Intents'],orch:['Foundation Models framework','App Intents / MCP']},
+{id:'nvidia',n:'NVIDIA',s:'Nv',ac:'#76b900',cc:'🇺🇸 USA',t:'open',u:'https://www.nvidia.com/en-us/ai',tl:'Chips + open Nemotron models + agent tooling.',
+ models:['*Nemotron (open)','Nemotron 4 (with Mistral coalition)'],chat:[],coding:[],cli:[],assistant:[],orch:['*NeMo Agent Toolkit','NIM microservices','Dynamo']},
+{id:'cohere',n:'Cohere',s:'Co',ac:'#39594d',cc:'🇨🇦 Canada',t:'mixed',u:'https://cohere.com',tl:'Enterprise-only, private deployment, strong RAG.',
+ models:['*Command A','Aya (multilingual, open)','Embed / Rerank'],chat:['*North'],coding:[],cli:[],assistant:['*North agents'],orch:['North platform','Compass search']},
+{id:'perplexity',n:'Perplexity',s:'Px',ac:'#20b8cd',cc:'🇺🇸 USA',t:'closed',u:'https://www.perplexity.ai',tl:'Answer engine; routes to many frontier models.',
+ models:['Sonar (tuned on open models)','+ GPT, Claude, Gemini, Grok'],chat:['*Perplexity'],coding:[],cli:[],assistant:['*Comet browser agent','~Perplexity Computer'],orch:['Sonar API','Agent API']},
+{id:'ibm',n:'IBM',s:'IBM',ac:'#1f70c1',cc:'🇺🇸 USA',t:'mixed',u:'https://www.ibm.com/granite',tl:'Enterprise-focused open Granite models + watsonx agents.',
+ models:['*Granite 4 (open, Apache-2.0)'],chat:['watsonx Assistant'],coding:['~IBM Bob','Granite Code'],cli:['Bob Shell'],assistant:['*watsonx Orchestrate agents'],orch:['*watsonx Orchestrate','BeeAI framework','Agent Communication Protocol']},
+{id:'xiaomi',n:'Xiaomi',s:'Xm',ac:'#ff6900',cc:'🇨🇳 China',t:'open',u:'https://github.com/XiaomiMiMo',tl:'MiMo open models; agents inside phones, cars & HyperOS.',
+ models:['*~MiMo-V2 (open)'],chat:['Xiao AI'],coding:[],cli:[],assistant:['~Xiao AI / HyperOS agent'],orch:[]},
+{id:'nous',n:'Nous Research',s:'Nr',ac:'#e0b341',cc:'🇺🇸 USA',k:'agent',t:'open',u:'https://nousresearch.com',tl:'Open-source lab behind Hermes — models AND the self-hosted Hermes Agent.',
+ models:['*Hermes models (open fine-tunes)','~Hermes 4'],chat:['Nous Portal (Free / $20 / $100 / $200)'],coding:[],cli:['*Hermes Agent CLI'],
+ assistant:['*Hermes Agent (self-hosted, writes its own skills, MIT)','Reaches you via Telegram, Discord, Slack, WhatsApp, Signal, email'],orch:['Hermes gateway (20+ platforms)','Docker / Modal / Daytona backends','Atropos (RL)']},
+{id:'openclaw',n:'OpenClaw',s:'Oc',ac:'#ef4444',cc:'🌐 Open source',k:'agent',t:'open',tlbl:'Open source',u:'https://openclaw.ai',tl:'The viral personal agent (ex-Clawdbot, Nov 2025). Runs on your machine, any model.',
+ models:['None of its own — plug in OpenAI, Anthropic, Google, DeepSeek, xAI, Kimi, Ollama, OpenRouter'],chat:['*26+ channels: WhatsApp, Telegram, iMessage, Slack, Signal, Teams, Matrix'],coding:[],cli:['*OpenClaw CLI / gateway'],
+ assistant:['*OpenClaw agent (inbox, calendar, email, files)','Editable memory: SOUL.md, TOOLS.md, USER.md'],orch:['Skills (VirusTotal-scanned)','Secret Store (v2.0)','Optional sandbox']},
+{id:'cognition',n:'Cognition · Devin',s:'Dv',ac:'#2dd4bf',cc:'🇺🇸 USA',k:'agent',t:'closed',u:'https://cognition.ai',tl:'Devin: autonomous software engineer. Windsurf was renamed Devin Desktop (Jun 2026).',
+ models:['SWE-series (in-house)'],chat:[],coding:['*Devin','*Devin Desktop (ex-Windsurf)'],cli:['*Devin CLI'],assistant:['*Devin (autonomous engineer)'],orch:['Devin API','DeepWiki']},
+{id:'langchain',n:'LangChain',s:'Lc',ac:'#34d399',cc:'🇺🇸 USA',k:'agent',t:'open',tlbl:'Open source',u:'https://www.langchain.com',tl:'Most-used agent orchestration framework; model-agnostic.',
+ models:[],chat:[],coding:[],cli:['~Deep Agents CLI'],assistant:[],orch:['*LangGraph','LangChain','*LangSmith (observability)','Deep Agents']},
+{id:'n8n',n:'n8n',s:'n8n',ac:'#ea4b71',cc:'🇩🇪 Germany',k:'agent',t:'open',tlbl:'Fair-code',u:'https://n8n.io',tl:'Workflow automation platform (fair-code) — and now Nod, its open-source personal agent.',
+ models:[],chat:['Chat Trigger (chat with your workflows)','Nod desktop app + Telegram'],coding:[],cli:[],assistant:['*Nod (personal agent, research preview): own Linux workspace + browser, asks before acting, Apache 2.0, any model','AI Agent node (tools agent with memory)','Human-in-the-loop approvals'],orch:['*Visual workflow canvas (400+ integrations)','*MCP client & MCP Server Trigger','Multi-agent via sub-workflows','Self-host or Cloud']},
+{id:'hf',n:'Hugging Face',s:'HF',ac:'#ffbd45',cc:'🇺🇸 USA',k:'agent',t:'open',u:'https://huggingface.co',tl:'The hub where open-weight models live; light agent tooling.',
+ models:['*Hub: Llama, Qwen, DeepSeek, Kimi, GLM, Mistral…','SmolLM'],chat:['HuggingChat'],coding:[],cli:['hf CLI'],assistant:[],orch:['*smolagents','Inference Providers','Transformers']}
+];
+
+
+const fav=d=>d.startsWith('http')?d:`https://www.google.com/s2/favicons?domain=${d}&sz=128`;
+const DOM={anthropic:'claude.com',openai:'openai.com',google:'gemini.google.com',microsoft:'microsoft.com',xai:'grok.com',meta:'meta.ai',mistral:'mistral.ai',deepseek:'deepseek.com',alibaba:'qwen.ai',moonshot:'kimi.com',zhipu:'z.ai',minimax:'minimax.io',bytedance:'bytedance.com',baidu:'baidu.com',tencent:'tencent.com',amazon:'aws.amazon.com',apple:'apple.com',nvidia:'nvidia.com',cohere:'cohere.com',perplexity:'perplexity.ai',ibm:'ibm.com',xiaomi:'mi.com',nous:'nousresearch.com',openclaw:'openclaw.ai',cognition:'cognition.ai',langchain:'langchain.com',n8n:'n8n.io',hf:'huggingface.co'};
+// first matching rule wins; order matters
+const ICONS=[
+ [/^(\+|None|Works|Reaches|Hub:)|compatible/,null],
+ [/Hugging|smolagents|SmolLM|hf CLI|Inference Providers|Transformers/,'huggingface.co'],
+ [/Nod\b/,'nod.n8n.io'],[/n8n|MCP Server Trigger|Chat Trigger|workflow canvas/i,'n8n.io'],
+ [/Siri|Xcode|Apple|App Intents|Foundation Models framework/,'apple.com'],
+ [/GitHub/,'github.com'],[/^VS Code/,'code.visualstudio.com'],[/Visual Studio/,'visualstudio.microsoft.com'],
+ [/Claude|Cowork \(merged|Duet|Subagents/,'claude.com'],[/^MCP/,'modelcontextprotocol.io'],
+ [/ChatGPT/,'chatgpt.com'],[/Codex/,'developers.openai.com'],[/GPT|OpenAI|gpt-oss|Agents SDK|AgentKit|Apps SDK|Atlas/,'openai.com'],
+ [/Gemini CLI/,'geminicli.com'],[/Antigravity|Mariner/,'antigravity.google'],[/Jules/,'jules.google'],[/NotebookLM/,'notebooklm.google.com'],[/Firebase/,'firebase.google.com'],[/A2A/,'a2a-protocol.org'], [/Agent Development Kit/,null],[/AI Mode/,'google.com'],[/Gemini|Gemma|Vertex|Managed Agents \(Gemini/,'gemini.google.com'],
+ [/^Copilot cloud|^Copilot code review/,'github.com'],
+ [/Copilot Studio/,'copilotstudio.microsoft.com'],[/Copilot|MAI|Microsoft|Cowork 1|Phi \(|Foundry|Agent Framework|Agent 365|M365|Researcher|Windows/,'copilot.microsoft.com'],
+ [/Grok|xAI/,'grok.com'],
+ [/Manus/,'manus.im'],[/Muse/,'meta.ai'],[/Llama/,'llama.com'],[/Meta/,'meta.ai'],
+ [/Nemotron|NeMo|NIM|Dynamo/,'nvidia.com'],
+ [/^Vibe/,'mistral.ai'],
+ [/Le Chat/,'chat.mistral.ai'],[/Mistral|Devstral|Codestral|Ministral|Voxtral/,'mistral.ai'],
+ [/DeepSeek/,'deepseek.com'],[/Qwen|Wan \(/,'qwen.ai'],[/Kimi|Agent Swarm/,'kimi.com'],
+ [/ZCode|GLM|Z\.ai|AutoGLM/,'z.ai'],[/MiniMax|Hailuo|^Speech/,'minimax.io'],
+ [/Trae/,'trae.ai'],[/Coze/,'coze.com'],[/Volcano/,'volcengine.com'],[/Doubao|Seed/,'doubao.com'],
+ [/ERNIE|Comate|Qianfan|Baidu/,'baidu.com'],
+ [/WorkBuddy|CodeBuddy|Hunyuan|Yuanbao|Tencent/,'tencent.com'],
+ [/Kiro/,'kiro.dev'],[/Alexa/,'alexa.amazon.com'],[/Nova|Amazon|Bedrock|Strands|Quick Suite/,'aws.amazon.com'],
+ [/Command A|Aya|North|Compass|Embed/,'cohere.com'],
+ [/Perplexity|Sonar|Comet/,'perplexity.ai'],
+ [/IBM|Granite|watsonx|Bob|BeeAI|Agent Communication/,'ibm.com'],
+ [/MiMo|Xiao AI|HyperOS/,'mi.com'],
+ [/Hermes|Nous|Atropos/,'nousresearch.com'],
+ [/OpenClaw|SOUL\.md|ClawHub/,'openclaw.ai'],
+ [/Cursor|Composer|Bugbot|Agents Window/,'grok.com'],
+ [/Windsurf/,'windsurf.com'],[/Devin|SWE-series|DeepWiki/,'devin.ai'],
+ [/LangGraph|LangChain|LangSmith|Deep Agents/,'langchain.com'],
+ [/^OpenCode/,'opencode.ai'],[/^Cline/,'cline.bot'],[/^CrewAI/,'crewai.com'],[/^LlamaIndex/,'llamaindex.ai'],[/^Mastra/,'mastra.ai']
+];
+const iconFor=t=>{let best=null,bi=1e9;for(const [r,d] of ICONS){const m=t.match(r);if(m&&m.index<bi){bi=m.index;best=d}}return best};
+const KC={models:'#7c5cff',chat:'#0284c7',coding:'#059669',cli:'#b45309',assistant:'#e11d48',orch:'#ea580c'};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const parse=s=>{const m=s.match(/^[*~]*/)[0];return{t:s.slice(m.length),hot:m.includes('*'),un:m.includes('~')}};
+const flag=c=>(c.cc.match(/^\S+/)||[''])[0];
+const total=c=>LAYERS.reduce((n,l)=>n+(c[l.k]||[]).length,0);
+const cover=c=>LAYERS.filter(l=>(c[l.k]||[]).length).length;
+const SORTS={size:['Most products',(a,b)=>total(b)-total(a)],cover:['Full-stack first',(a,b)=>cover(b)-cover(a)||total(b)-total(a)],az:['A–Z',(a,b)=>a.n.localeCompare(b.n)],country:['Country',(a,b)=>a.cc.localeCompare(b.cc)||total(b)-total(a)]};
+let st={sort:'size',q:'',pin:null};
+$('#seg').innerHTML=Object.entries(SORTS).map(([k,v])=>`<button type="button" data-s="${k}">${v[0]}</button>`).join('');
+const dropFail=`this.remove()`;
+function hl(t){const q=st.q;if(!q)return esc(t);const i=t.toLowerCase().indexOf(q);return i<0?esc(t):esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+q.length))+'</mark>'+esc(t.slice(i+q.length))}
+function chip(p,c,k){
+  const d=p.hot?(iconFor(p.t)):null;
+  const ic=p.hot?(d?`<img src="${fav(d)}" alt="" loading="lazy" onerror="this.remove()">`:`<span class="dotf">${esc(p.t[0]||'')}</span>`):'';
+  return `<span class="chip ${p.hot?'hot':''} ${p.un?'un':''}" style="--c:${KC[k]}">${ic}${hl(p.t)}</span>`;
+}
+function render(){
+  const q=st.q;
+  const list=CO.filter(c=>!q||c.n.toLowerCase().includes(q)||LAYERS.some(l=>(c[l.k]||[]).some(s=>s.toLowerCase().includes(q)))).sort(SORTS[st.sort][1]);
+  let h='<div class="hd"></div>'+LAYERS.map(l=>`<div class="hd" style="--c:${KC[l.k]}"><b>${esc(l.n)}</b><span>${esc(l.d)}</span></div>`).join('');
+  h+=list.map(c=>{
+    const on=st.pin===c.id?' on':'';
+    return `<button type="button" class="co rowhov${on}" data-id="${esc(c.id)}" style="--ac:${c.ac}" aria-pressed="${st.pin===c.id}"><span class="logo">${esc(c.s)}<img src="${fav(DOM[c.id])}" alt="" loading="lazy" onerror="this.remove()"></span><span><b>${esc(c.n)}</b><small>${flag(c)} ${esc(c.cc.replace(/^\S+\s*/,''))}</small></span></button>`+
+    LAYERS.map(l=>{const items=(c[l.k]||[]).map(parse).sort((a,b)=>b.hot-a.hot);
+      return `<div class="cell${on}">${items.length?items.map(p=>chip(p,c,l.k)).join(''):'<span class="none">—</span>'}</div>`}).join('');
+  }).join('');
+  if(!list.length)h+='<div style="grid-column:1/-1;padding:30px;color:var(--mute)">No match.</div>';
+  const g=$('#grid');g.innerHTML=h;g.classList.toggle('pin',!!st.pin);
+  document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===st.sort)));
+}
+document.addEventListener('click',e=>{
+  const s=e.target.closest('#seg button');if(s){st.sort=s.dataset.s;render();return}
+  const c=e.target.closest('.co');if(c){st.pin=st.pin===c.dataset.id?null:c.dataset.id;render();const b=document.querySelector(`.co[data-id="${CSS.escape(c.dataset.id)}"]`);b&&b.focus({preventScroll:true})}
+});
+$('#q').addEventListener('input',e=>{st.q=e.target.value.trim().toLowerCase();render()});
+render();
+</script>
+</body>
+</html>
