@@ -43,6 +43,9 @@ h1 small{display:block;font-size:13px;font-weight:400;color:var(--mute);letter-s
 .chip.un{font-style:italic;opacity:.75}
 .chip img{width:16px;height:16px;border-radius:4px;object-fit:contain;background:#fff;flex:none}
 .chip.hot .dotf{width:16px;height:16px;border-radius:4px;background:var(--c);color:#fff;font-size:9px;display:grid;place-items:center;flex:none}
+a.chip{text-decoration:none}
+a.chip:hover{text-decoration:underline;color:var(--c)}
+a.chip.hot:hover{background:color-mix(in srgb,var(--c) 22%,#fff)}
 mark{background:#fde68a;color:inherit;border-radius:3px}
 .row-hide{display:none!important}
 .grid.pin .co,.grid.pin .cell{opacity:.22;transition:opacity .15s}
@@ -56,7 +59,7 @@ footer a{color:inherit}
 <body>
 <div class="page">
  <div class="top">
-  <h1>AI, on one page<small>Who does what — companies (rows) × layers of the stack (columns). Boxed = flagship. Click a company to isolate its row.</small></h1>
+  <h1>AI, on one page<small>Who does what — companies (rows) × layers of the stack (columns). Boxed = flagship. Every product links out (to its page, or the company site if no dedicated page). Click a company to isolate its row.</small></h1>
   <div class="tools">
    <div class="seg" id="seg" role="group" aria-label="Sort"></div>
    <input id="q" type="search" placeholder="Search a product or company…" aria-label="Search">
@@ -204,6 +207,82 @@ const ICONS=[
  [/^OpenCode/,'opencode.ai'],[/^Cline/,'cline.bot'],[/^CrewAI/,'crewai.com'],[/^LlamaIndex/,'llamaindex.ai'],[/^Mastra/,'mastra.ai']
 ];
 const iconFor=t=>{let best=null,bi=1e9;for(const [r,d] of ICONS){const m=t.match(r);if(m&&m.index<bi){bi=m.index;best=d}}return best};
+const LINKS=[
+ [/^Codex$/,'https://developers.openai.com/codex'],[/^GitHub Copilot$/,'https://github.com/features/copilot'],[/^Grok Build \(formerly/,'https://docs.grok.com/build'],
+ [/^Vibe$/,'https://mistral.ai/products/vibe'],[/^Trae$/,'https://www.trae.ai'],[/^Kiro$/,'https://kiro.dev'],[/^Q Developer/,'https://aws.amazon.com/q/developer/'],
+ [/^Xcode/,'https://developer.apple.com/documentation/xcode/setting-up-coding-intelligence'],[/^Antigravity$/,'https://antigravity.google'],
+ [/^Claude Code Desktop|^Claude Code on iOS/,'https://claude.com/product/claude-code'],[/^Claude Code on the web/,'https://claude.ai/code'],
+ [/^Claude Code for VS Code/,'https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code'],[/^Claude Code for JetBrains/,'https://plugins.jetbrains.com/plugin/27310-claude-code-beta-'],
+ [/^Claude Code in Slack/,'https://code.claude.com/docs/en/github-actions'],
+ [/^Codex in the ChatGPT desktop app/,'https://learn.chatgpt.com/docs/app'],[/^Codex cloud/,'https://learn.chatgpt.com/docs/web'],[/^Codex IDE extension/,'https://learn.chatgpt.com/docs/codex/ide'],
+ [/^Antigravity App/,'https://antigravity.google/product/antigravity-2'],[/^Antigravity IDE/,'https://antigravity.google/product/antigravity-ide'],
+ [/^Antigravity CLI/,'https://antigravity.google/product/antigravity-cli'],[/^Antigravity SDK/,'https://antigravity.google/product/antigravity-sdk'],[/^Antigravity web app/,'https://antigravity.google.com'],
+ [/^GitHub Copilot desktop app|^Copilot cloud agent|^GitHub Copilot in /,'https://github.com/features/copilot'],
+ [/^Copilot code review/,'https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review'],
+ [/^GitHub Copilot CLI/,'https://docs.github.com/en/copilot/get-started/cli-quickstart'],
+ [/^Grok Build desktop app|^Agents Window/,'https://docs.grok.com/build'],[/^Grok Build cloud agents/,'https://docs.grok.com/build/agents-window/cloud-agent'],
+ [/^Grok Build iOS/,'https://docs.grok.com/build/agents-window/cloud-agent/mobile'],[/^Grok Build in Slack/,'https://docs.grok.com/build/agents-window/integrations/slack'],
+ [/^Grok Build TUI/,'https://github.com/xai-org/grok-build'],[/^Grok Bot/,'https://grok.com/product/bot'],
+ [/^Vibe Desktop/,'https://mistral.ai/products/vibe'],[/^Vibe on the web/,'https://chat.mistral.ai/work'],
+ [/^Kimi Code for VS Code/,'https://marketplace.visualstudio.com/items?itemName=moonshot-ai.kimi-code'],[/^Kimi Code subscription/,'https://www.kimi.com/code'],
+ [/^ZCode/,'https://zcode.z.ai/en/docs/welcome'],[/^Trae IDE|^Trae SOLO/,'https://www.trae.ai'],[/^CodeBuddy/,'https://www.codebuddy.ai'],
+ [/^Kiro IDE/,'https://kiro.dev/ide/'],[/^Kiro Crew/,'https://kiro.dev/crew/'],[/^Kiro Web/,'https://kiro.dev/web/'],
+ [/^Kiro for VS Code/,'https://marketplace.visualstudio.com/items?itemName=kiro.kiro-for-vscode'],[/^Kiro in JetBrains/,'https://kiro.dev/docs/cli/acp/'],
+ [/^Amazon Q Developer IDE/,'https://aws.amazon.com/q/developer/'],
+ [/^Xcode/,'https://developer.apple.com/documentation/xcode/setting-up-coding-intelligence'],[/^Bob Shell/,'https://bob.ibm.com/'],[/^Devin CLI/,'https://devin.ai/cli'],
+ [/^Claude Fable|^Claude Opus|^Claude Sonnet|^Claude Haiku|^Claude Mythos/,'https://claude.com/product/overview'],
+ [/^Claude \(web/,'https://claude.ai'],[/^Claude Code/,'https://claude.com/product/claude-code'],[/^Claude Duet/,'https://claude.com/resources/articles/claude-duet'],
+ [/^Claude Cowork/,'https://claude.com/product/cowork'],[/^Claude in Chrome/,'https://claude.com/claude-in-chrome'],[/^Claude Design/,'https://claude.com/product/design'],
+ [/^Claude Agent SDK/,'https://code.claude.com/docs/en/agent-sdk/overview'],[/^Claude Managed Agents/,'https://platform.claude.com/docs/en/managed-agents/overview'],[/^MCP \(open/,'https://modelcontextprotocol.io'],
+ [/^ChatGPT Work/,null],[/^ChatGPT agent/,'https://openai.com/index/introducing-chatgpt-agent/'],[/^ChatGPT$/,'https://chatgpt.com'],
+ [/^Codex CLI/,'https://github.com/openai/codex'],[/^Codex \(/,'https://developers.openai.com/codex'],[/^gpt-oss/,'https://openai.com/open-models'],
+ [/^Atlas/,'https://chatgpt.com/atlas'],[/^Agents SDK/,'https://openai.github.io/openai-agents-python/'],[/^AgentKit/,'https://openai.com/index/introducing-agentkit/'],
+ [/^Gemini app/,'https://gemini.google.com'],[/^Gemini 4|^Gemini Omni/,'https://deepmind.google/models/gemini/'],[/^Gemma/,'https://deepmind.google/models/gemma/'],
+ [/^AI Mode/,'https://search.google/ways-to-search/ai-mode/'],[/^NotebookLM/,'https://notebooklm.google.com'],
+ [/^Antigravity/,'https://antigravity.google'],[/^Jules/,'https://jules.google'],[/^Firebase Studio/,'https://firebase.studio'],[/^Gemini CLI/,'https://geminicli.com'],
+ [/^Agent Development Kit/,'https://adk.dev/'],[/^A2A/,'https://a2a-protocol.org'],
+ [/^Microsoft Copilot/,'https://copilot.microsoft.com'],[/^M365 Copilot/,'https://www.microsoft.com/microsoft-365/copilot'],
+ [/^GitHub Copilot \(/,'https://github.com/features/copilot'],[/^VS Code/,'https://code.visualstudio.com'],
+ [/^Copilot Cowork/,'https://www.microsoft.com/en-us/copilot/blog/2026/06/16/copilot-cowork-is-now-generally-available/'],
+ [/^Microsoft Agent Framework/,'https://learn.microsoft.com/en-us/agent-framework/'],[/^Copilot Studio/,'https://copilotstudio.microsoft.com'],[/^Azure AI Foundry/,'https://ai.azure.com'],
+ [/^Phi \(/,'https://azure.microsoft.com/en-us/products/phi'],
+ [/^Grok \(app/,'https://grok.com'],[/^xAI API/,'https://docs.x.ai/overview'],
+ [/^Meta AI \(/,'https://meta.ai'],[/^Muse Spark 1\.3/,'https://about.fb.com/news/2026/04/introducing-muse-spark-meta-superintelligence-labs/'],
+ [/^Muse \(personal/,'https://meta.ai'],[/^Manus/,'https://manus.im'],[/^Meta Model API/,'https://dev.meta.ai'],[/^Llama \(legacy/,'https://www.llama.com'],
+ [/^Le Chat$/,'https://chat.mistral.ai'],[/^Mistral Vibe/,'https://mistral.ai/products/vibe'],[/^Devstral$/,'https://mistral.ai/news/devstral'],[/^Agents API/,'https://docs.mistral.ai/studio/agents'],
+ [/^DeepSeek app/,'https://chat.deepseek.com'],
+ [/^Qwen app/,'https://chat.qwen.ai'],[/^Qwen Code/,'https://github.com/QwenLM/qwen-code'],[/^Qwen-Agent/,'https://github.com/QwenLM/Qwen-Agent'],
+ [/^Kimi$/,'https://www.kimi.com'],[/^Kimi Code CLI/,'https://github.com/MoonshotAI/kimi-cli'],[/^Kimi Code$/,'https://www.kimi.com/code'],
+ [/^Z\.ai chat/,'https://chat.z.ai'],[/^GLM Coding Plan/,'https://z.ai/subscribe'],
+ [/^MiniMax Agent/,'https://agent.minimax.io'],[/^Hailuo/,'https://www.hailuo.ai'],
+ [/^Doubao$/,'https://www.doubao.com'],[/^Trae \(IDE/,'https://www.trae.ai'],[/^Coze$/,'https://www.coze.com'],[/^Volcano Engine Ark/,'https://www.volcengine.com/product/ark'],
+ [/^ERNIE Bot/,'https://yiyan.baidu.com'],[/^Comate/,'https://comate.baidu.com'],
+ [/^Yuanbao/,'https://yuanbao.tencent.com'],[/^CodeBuddy$/,'https://www.codebuddy.ai'],[/^WorkBuddy/,'https://workbuddy.tencent.com'],[/^Hunyuan/,'https://hunyuan.tencent.com'],
+ [/^Alexa\+/,'https://www.alexa.com'],[/^Kiro CLI/,'https://kiro.dev/cli'],[/^Kiro \(/,'https://kiro.dev'],[/^Q Developer/,'https://aws.amazon.com/q/developer/'],
+ [/^Amazon Quick Suite/,'https://aws.amazon.com/quick/'],[/^Amazon Nova/,'https://aws.amazon.com/nova/'],[/^Strands/,'https://strandsagents.com'],[/^Bedrock AgentCore/,'https://aws.amazon.com/bedrock/agentcore/'],
+ [/^Siri/,'https://www.apple.com/apple-intelligence/'],[/^Xcode Intelligence/,'https://developer.apple.com/xcode/'],[/^Foundation Models framework/,'https://developer.apple.com/documentation/foundationmodels'],
+ [/^Nemotron( \(open\))?$/,'https://developer.nvidia.com/topics/ai/nemotron'],[/^NeMo Agent Toolkit/,'https://docs.nvidia.com/nemo/agent-toolkit/latest/index.html'],[/^NIM/,'https://build.nvidia.com'],
+ [/^North$/,'https://cohere.com/north'],[/^Command A/,'https://cohere.com/command'],[/^Aya/,'https://cohere.com/research/aya'],[/^North agents/,'https://cohere.com/north'],
+ [/^Perplexity$/,'https://www.perplexity.ai'],[/^Comet/,'https://www.perplexity.ai/comet'],[/^Perplexity Computer/,'https://www.perplexity.ai/computer'],[/^Sonar API/,'https://docs.perplexity.ai'],
+ [/^Granite 4/,'https://www.ibm.com/granite'],[/^watsonx Orchestrate/,'https://www.ibm.com/products/watsonx-orchestrate'],[/^IBM Bob/,'https://bob.ibm.com/'],[/^BeeAI/,'https://framework.beeai.dev'],
+ [/^MiMo/,'https://github.com/XiaomiMiMo'],
+ [/^Hermes Agent/,'https://hermes-agent.nousresearch.com'],[/^Nous Portal/,'https://portal.nousresearch.com'],
+ [/^OpenClaw agent/,'https://openclaw.ai'],[/^OpenClaw CLI/,'https://github.com/openclaw/openclaw'],
+ [/^Cursor IDE/,'https://cursor.com'],[/^Cursor CLI/,'https://cursor.com/cli'],
+ [/^Devin Desktop/,'https://devin.ai/desktop'],[/^Devin$|^Devin \(/,'https://devin.ai'],[/^Windsurf/,'https://windsurf.com'],
+ [/^LangGraph/,'https://www.langchain.com/langgraph'],[/^LangSmith/,'https://www.langchain.com/langsmith'],[/^LangChain$/,'https://www.langchain.com'],[/^Deep Agents$/,'https://github.com/langchain-ai/deepagents'],
+ [/^HuggingChat/,'https://huggingface.co/chat'],[/^smolagents/,'https://github.com/huggingface/smolagents'],[/^Inference Providers/,'https://huggingface.co/docs/inference-providers'],
+ [/^Nod desktop|^Nod \(/,'https://nod.n8n.io'],[/^Visual workflow canvas|^MCP client/,'https://n8n.io'],
+ [/^Visual Studio/,'https://visualstudio.microsoft.com'],[/^Agent 365/,'https://learn.microsoft.com/en-us/microsoft-agent-365/'],
+ [/^Transformers/,'https://huggingface.co/docs/transformers'],[/^hf CLI/,'https://huggingface.co/docs/huggingface_hub/guides/cli'],[/^SmolLM/,'https://huggingface.co/HuggingFaceTB'],
+ [/^Bugbot/,'https://cursor.com/bugbot'],[/^Devin API/,'https://docs.devin.ai'],[/^DeepWiki/,'https://deepwiki.com'],
+ [/^Agent Communication Protocol/,'https://agentcommunicationprotocol.dev'],[/^Atropos/,'https://github.com/NousResearch/atropos'],
+ [/^Alibaba Cloud Model Studio/,'https://www.alibabacloud.com/en/product/modelstudio'],[/^Qwen3\.8-27B/,'https://github.com/QwenLM/Qwen3.8'],
+ [/^Codestral/,'https://mistral.ai/news/codestral'],[/^Voxtral/,'https://mistral.ai/news/voxtral'],
+ [/^Apple Foundation Models/,'https://developer.apple.com/documentation/foundationmodels'],[/^Sonar \(/,'https://docs.perplexity.ai'],
+ [/^AI Agent node/,'https://docs.n8n.io/build/integrate-ai']
+];
+const linkFor=t=>{for(const [r,u] of LINKS)if(r.test(t))return u;return null};
 const KC={models:'#7c5cff',chat:'#0284c7',coding:'#059669',cli:'#b45309',assistant:'#e11d48',orch:'#ea580c'};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -217,9 +296,11 @@ $('#seg').innerHTML=Object.entries(SORTS).map(([k,v])=>`<button type="button" da
 const dropFail=`this.remove()`;
 function hl(t){const q=st.q;if(!q)return esc(t);const i=t.toLowerCase().indexOf(q);return i<0?esc(t):esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+q.length))+'</mark>'+esc(t.slice(i+q.length))}
 function chip(p,c,k){
+  const u=linkFor(p.t)||c.u;
   const d=p.hot?(iconFor(p.t)):null;
   const ic=p.hot?(d?`<img src="${fav(d)}" alt="" loading="lazy" onerror="this.remove()">`:`<span class="dotf">${esc(p.t[0]||'')}</span>`):'';
-  return `<span class="chip ${p.hot?'hot':''} ${p.un?'un':''}" style="--c:${KC[k]}">${ic}${hl(p.t)}</span>`;
+  const cls=`chip ${p.hot?'hot':''} ${p.un?'un':''}`;
+  return /^https?:\/\//.test(u||'')?`<a class="${cls}" href="${esc(u)}" target="_blank" rel="noopener" style="--c:${KC[k]}" title="${esc(p.t)} ↗">${ic}${hl(p.t)}</a>`:`<span class="${cls}" style="--c:${KC[k]}">${ic}${hl(p.t)}</span>`;
 }
 function render(){
   const q=st.q;
