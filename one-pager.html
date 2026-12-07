@@ -23,7 +23,7 @@ h1 small{display:block;font-size:13px;font-weight:400;color:var(--mute);letter-s
 .key{display:flex;gap:14px;color:var(--mute);font-size:12px;align-items:center}
 .key .p{display:inline-flex;align-items:center;gap:5px}
 .board{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.grid{display:grid;grid-template-columns:170px repeat(6,minmax(0,1fr))}
+.grid{display:grid;grid-template-columns:170px 128px 104px repeat(6,minmax(0,1fr))}
 .hd{position:sticky;top:0;z-index:5;padding:10px 10px 8px;background:var(--card);border-bottom:2px solid var(--ink)}
 .hd b{display:flex;align-items:center;gap:6px;font-size:13px}
 .hd b:before{content:"";width:9px;height:9px;border-radius:3px;background:var(--c)}
@@ -43,6 +43,11 @@ h1 small{display:block;font-size:13px;font-weight:400;color:var(--mute);letter-s
 .chip.un{font-style:italic;opacity:.75}
 .chip img{width:16px;height:16px;border-radius:4px;object-fit:contain;background:#fff;flex:none}
 .chip.hot .dotf{width:16px;height:16px;border-radius:4px;background:var(--c);color:#fff;font-size:9px;display:grid;place-items:center;flex:none}
+.hd select{width:100%;margin-top:4px;border:1px solid var(--line);border-radius:8px;padding:4px 6px;background:var(--card);font-size:12px;color:var(--ink)}
+.hd select.act{border-color:var(--ink);background:#fffbe8;font-weight:600}
+.mc{font-size:12px;color:var(--ink);align-items:center}
+.mc button{border:0;background:none;padding:0;text-align:left;cursor:pointer;color:inherit;font-size:12px;line-height:1.25}
+.mc button:hover{text-decoration:underline}
 a.chip{text-decoration:none}
 a.chip:hover{text-decoration:underline;color:var(--c)}
 a.chip.hot:hover{background:color-mix(in srgb,var(--c) 22%,#fff)}
@@ -53,13 +58,13 @@ mark{background:#fde68a;color:inherit;border-radius:3px}
 .rowhov:hover{background:#00000006}
 footer{margin-top:14px;color:var(--mute);font-size:12px}
 footer a{color:inherit}
-@media(max-width:1100px){.grid{grid-template-columns:140px repeat(6,230px)}.board{overflow-x:auto}}
+@media(max-width:1100px){.grid{grid-template-columns:140px 120px 100px repeat(6,230px)}.board{overflow-x:auto}}
 </style>
 </head>
 <body>
 <div class="page">
  <div class="top">
-  <h1>AI CLUB<small>Who does what — companies (rows) × layers of the stack (columns). Boxed = flagship. Every product links out (to its page, or the company site if no dedicated page). Click a company to isolate its row.</small></h1>
+  <h1>AI CLUB<small>Who does what — companies (rows) × layers of the stack (columns). Boxed = flagship. Every product links out (to its page, or the company site if no dedicated page). Filter by category or country (dropdowns or click a value). Click a company to isolate its row.</small></h1>
   <div class="tools">
    <div class="seg" id="seg" role="group" aria-label="Sort"></div>
    <input id="q" type="search" placeholder="Search a product or company…" aria-label="Search">
@@ -359,7 +364,18 @@ const flag=c=>(c.cc.match(/^\S+/)||[''])[0];
 const total=c=>LAYERS.reduce((n,l)=>n+(c[l.k]||[]).length,0);
 const cover=c=>LAYERS.filter(l=>(c[l.k]||[]).length).length;
 const SORTS={size:['Most products',(a,b)=>total(b)-total(a)],cover:['Full-stack first',(a,b)=>cover(b)-cover(a)||total(b)-total(a)],az:['A–Z',(a,b)=>a.n.localeCompare(b.n)],country:['Country',(a,b)=>a.cc.localeCompare(b.cc)||total(b)-total(a)]};
-let st={sort:'size',q:'',pin:null};
+const CATS=[['Frontier labs',['anthropic','openai','google','xai','meta','mistral','deepseek','alibaba','moonshot','zhipu','minimax','cohere','ai21','ai2','reka','liquid','sakana','nous']],
+ ['Big tech & platforms',['microsoft','amazon','apple','nvidia','ibm','samsung','bytedance','baidu','tencent','xiaomi','adobe']],
+ ['Creative & media AI',['stability','bfl','midjourney','runway','elevenlabs']],
+ ['Coding tools',['cognition','replit','lovable','vercel','bolt','jetbrains','sourcegraph','warp','zed','poolside']],
+ ['Enterprise & data',['salesforce','servicenow','databricks','snowflake','notion']],
+ ['Assistants & agents',['openclaw','perplexity']],
+ ['Inference & infra',['groq','cerebras','together','fireworks','hf']],
+ ['Orchestration & tooling',['langchain','n8n','crewai','llamaindex','pydantic']]];
+const catOf=c=>(CATS.find(g=>g[1].includes(c.id))||['Other'])[0];
+const ctry=c=>c.cc.replace(/^\S+\s*/,'');
+const short=t=>{let x=t.split(/\s*[(:—]\s*|\s+-\s+/)[0].trim()||t;if(x.length>30)x=x.slice(0,28).trim()+'…';return x};
+let st={sort:'size',q:'',pin:null,cat:'all',ctry:'all'};
 $('#seg').innerHTML=Object.entries(SORTS).map(([k,v])=>`<button type="button" data-s="${k}">${v[0]}</button>`).join('');
 const dropFail=`this.remove()`;
 function hl(t){const q=st.q;if(!q)return esc(t);const i=t.toLowerCase().indexOf(q);return i<0?esc(t):esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+q.length))+'</mark>'+esc(t.slice(i+q.length))}
@@ -368,26 +384,32 @@ function chip(p,c,k){
   const d=p.hot?(iconFor(p.t)):null;
   const ic=p.hot?(d?`<img src="${fav(d)}" alt="" loading="lazy" onerror="this.remove()">`:`<span class="dotf">${esc(p.t[0]||'')}</span>`):'';
   const cls=`chip ${p.hot?'hot':''} ${p.un?'un':''}`;
-  return /^https?:\/\//.test(u||'')?`<a class="${cls}" href="${esc(u)}" target="_blank" rel="noopener" style="--c:${KC[k]}" title="${esc(p.t)} ↗">${ic}${hl(p.t)}</a>`:`<span class="${cls}" style="--c:${KC[k]}">${ic}${hl(p.t)}</span>`;
+  return /^https?:\/\//.test(u||'')?`<a class="${cls}" href="${esc(u)}" target="_blank" rel="noopener" style="--c:${KC[k]}" title="${esc(p.t)} ↗">${ic}${hl(short(p.t))}</a>`:`<span class="${cls}" style="--c:${KC[k]}" title="${esc(p.t)}">${ic}${hl(short(p.t))}</span>`;
 }
 function render(){
   const q=st.q;
-  const list=CO.filter(c=>!q||c.n.toLowerCase().includes(q)||LAYERS.some(l=>(c[l.k]||[]).some(s=>s.toLowerCase().includes(q)))).sort(SORTS[st.sort][1]);
-  let h='<div class="hd"></div>'+LAYERS.map(l=>`<div class="hd" style="--c:${KC[l.k]}"><b>${esc(l.n)}</b><span>${esc(l.d)}</span></div>`).join('');
+  const list=CO.filter(c=>(st.cat==='all'||catOf(c)===st.cat)&&(st.ctry==='all'||ctry(c)===st.ctry)).filter(c=>!q||c.n.toLowerCase().includes(q)||LAYERS.some(l=>(c[l.k]||[]).some(s=>s.toLowerCase().includes(q)))).sort(SORTS[st.sort][1]);
+  const cats=CATS.map(g=>g[0]),ctrs=[...new Set(CO.map(ctry))].sort((a,b)=>CO.filter(c=>ctry(c)===b).length-CO.filter(c=>ctry(c)===a).length||a.localeCompare(b));
+  const sel=(id,all,opts,cur)=>`<select id="${id}" aria-label="Filter by ${all}" class="${cur!=='all'?'act':''}"><option value="all">All</option>${opts.map(o=>`<option ${o===cur?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
+  const fid=document.activeElement&&document.activeElement.id;
+  let h='<div class="hd"><b style="--c:#14161c">Company</b><span>'+list.length+' shown</span></div><div class="hd"><b style="--c:#14161c">Category</b>'+sel('fcat','categories',cats,st.cat)+'</div><div class="hd"><b style="--c:#14161c">Country</b>'+sel('fctry','countries',ctrs,st.ctry)+'</div>'+LAYERS.map(l=>`<div class="hd" style="--c:${KC[l.k]}"><b>${esc(l.n)}</b><span>${esc(l.d)}</span></div>`).join('');
   h+=list.map(c=>{
     const on=st.pin===c.id?' on':'';
-    return `<button type="button" class="co rowhov${on}" data-id="${esc(c.id)}" style="--ac:${c.ac}" aria-pressed="${st.pin===c.id}"><span class="logo">${esc(c.s)}<img src="${fav(DOM[c.id])}" alt="" loading="lazy" onerror="this.remove()"></span><span><b>${esc(c.n)}</b><small>${flag(c)} ${esc(c.cc.replace(/^\S+\s*/,''))}</small></span></button>`+
+    return `<button type="button" class="co rowhov${on}" data-id="${esc(c.id)}" style="--ac:${c.ac}" aria-pressed="${st.pin===c.id}"><span class="logo">${esc(c.s)}<img src="${fav(DOM[c.id])}" alt="" loading="lazy" onerror="this.remove()"></span><span><b>${esc(c.n)}</b></span></button><div class="cell mc${on}"><button type="button" data-cat="${esc(catOf(c))}">${esc(catOf(c))}</button></div><div class="cell mc${on}"><button type="button" data-ctry="${esc(ctry(c))}">${flag(c)} ${esc(ctry(c))}</button></div>`+
     LAYERS.map(l=>{const items=(c[l.k]||[]).map(parse).sort((a,b)=>b.hot-a.hot);
       return `<div class="cell${on}">${items.length?items.map(p=>chip(p,c,l.k)).join(''):'<span class="none">—</span>'}</div>`}).join('');
   }).join('');
   if(!list.length)h+='<div style="grid-column:1/-1;padding:30px;color:var(--mute)">No match.</div>';
   const g=$('#grid');g.innerHTML=h;g.classList.toggle('pin',!!st.pin);
+  if(fid&&$('#'+fid))$('#'+fid).focus({preventScroll:true});
   document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===st.sort)));
 }
 document.addEventListener('click',e=>{
   const s=e.target.closest('#seg button');if(s){st.sort=s.dataset.s;render();return}
+  const fc=e.target.closest('[data-cat]'),fy=e.target.closest('[data-ctry]');if(fc){st.cat=st.cat===fc.dataset.cat?'all':fc.dataset.cat;render();return}if(fy){st.ctry=st.ctry===fy.dataset.ctry?'all':fy.dataset.ctry;render();return}
   const c=e.target.closest('.co');if(c){st.pin=st.pin===c.dataset.id?null:c.dataset.id;render();const b=document.querySelector(`.co[data-id="${CSS.escape(c.dataset.id)}"]`);b&&b.focus({preventScroll:true})}
 });
+document.addEventListener('change',e=>{if(e.target.id==='fcat'){st.cat=e.target.value;render()}if(e.target.id==='fctry'){st.ctry=e.target.value;render()}});
 $('#q').addEventListener('input',e=>{st.q=e.target.value.trim().toLowerCase();render()});
 render();
 </script>
