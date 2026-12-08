@@ -1,6 +1,6 @@
 # The Agentic Club
 
-A static, dependency-free map of the AI landscape: who builds what, across 80 companies and the layers of the stack (closed and open-weights models, chat apps, coding tools, CLIs, assistants, orchestrators and infrastructure).
+A static, dependency-free map of the AI landscape: who builds what, across 116 companies and the layers of the stack (closed and open-weights models, chat apps, coding tools, CLIs, assistants, orchestrators and infrastructure).
 
 **Live site:** https://thabet-noob.github.io/agentic-llm/
 

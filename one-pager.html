@@ -253,7 +253,7 @@ const CO=[
  models:[],chat:[],coding:[],cli:[],assistant:[],orch:[],infra:['*Modal (serverless GPUs)','Modal Sandboxes']},
 {id:'baseten',n:'Baseten',s:'Bt',ac:'#111111',cc:'🇺🇸 USA',t:'closed',u:'https://www.baseten.co',tl:"Production inference platform for custom and open models.",
  models:[],chat:[],coding:[],cli:[],assistant:[],orch:[],infra:['*Baseten Inference','Baseten Training']},
-{id:'replicate',n:'Replicate',s:'Rp',ac:'#111111',cc:'🇺🇸 USA',t:'closed',u:'https://replicate.com',tl:"Run and deploy open models through a simple API.",
+{id:'replicate',n:'Replicate',s:'Rc',ac:'#111111',cc:'🇺🇸 USA',t:'closed',u:'https://replicate.com',tl:"Run and deploy open models through a simple API.",
  models:[],chat:[],coding:[],cli:[],assistant:[],orch:[],infra:['*Replicate (run models via API)','Cog (open source)']},
 {id:'coreweave',n:'CoreWeave',s:'Cr',ac:'#4f46e5',cc:'🇺🇸 USA',t:'closed',u:'https://www.coreweave.com',tl:"GPU cloud built for AI training and inference.",
  models:[],chat:[],coding:[],cli:[],assistant:[],orch:[],infra:['*CoreWeave (GPU cloud)']},
@@ -275,13 +275,13 @@ const CO=[
  models:[],chat:[],coding:[],cli:[],assistant:['*Manus (general agent)'],orch:[],infra:[]},
 {id:'thinkingmachines',n:'Thinking Machines',s:'Tm',ac:'#0ea5e9',cc:'🇺🇸 USA',t:'closed',u:'https://thinkingmachines.ai',tl:"Research lab founded by ex-OpenAI leaders.",
  models:[],chat:[],coding:[],cli:[],assistant:[],orch:[],infra:['~Tinker (fine-tuning API)']},
-{id:'naver',n:'Naver',s:'Nv',ac:'#03c75a',cc:'🇰🇷 South Korea',t:'closed',u:'https://clova.ai',tl:"Korea's search giant and its HyperCLOVA models.",
+{id:'naver',n:'Naver',s:'Na',ac:'#03c75a',cc:'🇰🇷 South Korea',t:'closed',u:'https://clova.ai',tl:"Korea's search giant and its HyperCLOVA models.",
  models:['*HyperCLOVA X'],chat:['~CLOVA X'],coding:[],cli:[],assistant:[],orch:[],infra:[]},
 {id:'alephalpha',n:'Aleph Alpha',s:'Aa',ac:'#0b0b0b',cc:'🇩🇪 Germany',t:'closed',u:'https://aleph-alpha.com',tl:"European sovereign AI for enterprises and governments.",
  models:['~Pharia (open LLMs)'],chat:[],coding:[],cli:[],assistant:[],orch:['*PhariaAI (enterprise platform)'],infra:[]},
 {id:'sarvam',n:'Sarvam AI',s:'Sv',ac:'#f59e0b',cc:'🇮🇳 India',t:'open',u:'https://www.sarvam.ai',tl:"Indian-language foundation models.",
  models:['*Sarvam-M'],chat:[],coding:[],cli:[],assistant:[],orch:[],infra:[]},
-{id:'stepfun',n:'StepFun',s:'St',ac:'#2563eb',cc:'🇨🇳 China',t:'open',u:'https://www.stepfun.com',tl:"Chinese lab with open multimodal models.",
+{id:'stepfun',n:'StepFun',s:'Sf',ac:'#2563eb',cc:'🇨🇳 China',t:'open',u:'https://www.stepfun.com',tl:"Chinese lab with open multimodal models.",
  models:['*Step-3'],chat:['~Yuewen'],coding:[],cli:[],assistant:[],orch:[],infra:[]},
 {id:'block',n:"Block",s:'Bl',ac:'#111827',cc:'🇺🇸 USA',t:'open',u:'https://block.xyz',tl:"Fintech company behind the open-source goose agent.",
  models:[],chat:[],coding:[],cli:['*goose (open-source agent)'],assistant:[],orch:['goose MCP extensions'],infra:[]},
@@ -389,7 +389,7 @@ const ICONS=[
  [/MiMo|Xiao AI|HyperOS/,'mi.com'],
  [/Hermes|Nous|Atropos/,'nousresearch.com'],
  [/OpenClaw|SOUL\.md|ClawHub/,'openclaw.ai'],
- [/Cursor|Composer|Bugbot|Agents Window/,'grok.com'],
+ [/Bugbot/,'cursor.com'],[/Cursor|Composer|Agents Window/,'grok.com'],
  [/Windsurf/,'windsurf.com'],[/Devin|SWE-series|DeepWiki/,'devin.ai'],
  [/LangGraph|LangChain|LangSmith|Deep Agents/,'langchain.com'],
  [/^OpenCode/,'opencode.ai'],[/^Cline/,'cline.bot'],[/^CrewAI/,'crewai.com'],[/^LlamaIndex/,'llamaindex.ai'],[/^Mastra/,'mastra.ai']
@@ -695,9 +695,10 @@ LINKS2.push(["elevenlabs",/^ElevenLabs API/,"https://elevenlabs.io/docs"],
 ["warp",/^Warp \(/,"https://docs.warp.dev"]);
 const ghFor=(t,c)=>{const x=GH.find(l=>l[0]===c.id&&l[1].test(t));return x?x[2]:null};
 const linkFor=(t,c)=>{if(c&&c.id==='salesforce'&&/^Atlas/.test(t))return null;for(const [r,u] of LINKS)if(r.test(t))return u;const x=c&&LINKS2.find(l=>l[0]===c.id&&l[1].test(t));return x?x[2]:null};
-const ICON_OVR=[['llamaindex',/./,'llamaindex.ai'],['openclaw',/./,'openclaw.ai'],['n8n',/MCP/,'n8n.io'],['salesforce',/Atlas/,'salesforce.com']];
+const ROWDOM={anthropic:'anthropic.com',google:'deepmind.google',xai:'x.ai'};
+const ICON_OVR=[['salesforce',/^Slack AI/,'slack.com'],['llamaindex',/./,'llamaindex.ai'],['openclaw',/./,'openclaw.ai'],['n8n',/MCP/,'n8n.io'],['salesforce',/Atlas/,'salesforce.com']];
 const iconOf=(t,c)=>{const o=ICON_OVR.find(x=>x[0]===c.id&&x[1].test(t));return o?o[2]:iconFor(t)};
-Object.assign(DOM,{ai21:'ai21.com',samsung:'samsung.com',stability:'stability.ai',bfl:'bfl.ai',midjourney:'midjourney.com',runway:'runwayml.com',elevenlabs:'elevenlabs.io',ai2:'allenai.org',liquid:'liquid.ai',reka:'reka.ai',sakana:'sakana.ai',replit:'replit.com',lovable:'lovable.dev',vercel:'vercel.com',bolt:'bolt.new',jetbrains:'jetbrains.com',sourcegraph:'sourcegraph.com',warp:'warp.dev',zed:'zed.dev',poolside:'poolside.ai',salesforce:'salesforce.com',servicenow:'servicenow.com',databricks:'databricks.com',snowflake:'snowflake.com',adobe:'adobe.com',notion:'notion.so',groq:'groq.com',cerebras:'cerebras.ai',together:'together.ai',fireworks:'fireworks.ai',crewai:'crewai.com',llamaindex:'llamaindex.ai',pydantic:'pydantic.dev'});
+Object.assign(DOM,{ai21:'ai21.com',samsung:'samsung.com',stability:'stability.ai',bfl:'bfl.ai',midjourney:'midjourney.com',runway:'runwayml.com',elevenlabs:'elevenlabs.io',ai2:'allenai.org',liquid:'liquid.ai',reka:'reka.ai',sakana:'sakana.ai',replit:'replit.com',lovable:'lovable.dev',vercel:'vercel.com',bolt:'bolt.new',jetbrains:'jetbrains.com',sourcegraph:'sourcegraph.com',warp:'warp.dev',zed:'zed.dev',poolside:'poolside.ai',salesforce:'salesforce.com',servicenow:'servicenow.com',databricks:'databricks.com',snowflake:'snowflake.com',adobe:'adobe.com',notion:'notion.com',groq:'groq.com',cerebras:'cerebras.ai',together:'together.ai',fireworks:'fireworks.ai',crewai:'crewai.com',llamaindex:'llamaindex.ai',pydantic:'pydantic.dev'});
 ICONS.push([/AI21|Jamba|Maestro/,'ai21.com'],[/Gauss|Galaxy AI|Bixby|SmartThings/,'samsung.com'],[/Stable (Diffusion|Video|Audio)|Stability/,'stability.ai'],[/FLUX|BFL/,'bfl.ai'],[/Midjourney/,'midjourney.com'],[/Gen-4|Act-Two|Aleph|Runway/,'runwayml.com'],[/Eleven|Scribe|ElevenReader/,'elevenlabs.io'],[/OLMo|Molmo|Tülu/,'allenai.org'],[/LFM2|LEAP/,'liquid.ai'],[/Reka/,'reka.ai'],[/AI Scientist|Shinka/,'sakana.ai'],[/Replit/,'replit.com'],[/Lovable/,'lovable.dev'],[/^v0|AI SDK/,'vercel.com'],[/Bolt/,'bolt.new'],[/Junie|Mellum|Koog/,'jetbrains.com'],[/^Amp|Cody/,'sourcegraph.com'],[/Warp/,'warp.dev'],[/Zed/,'zed.dev'],[/Malibu|Poolside/,'poolside.ai'],[/Agentforce|Einstein|Slack/,'salesforce.com'],[/Now Assist|AI Agent Orchestrator|Apriel/,'servicenow.com'],[/Agent Bricks|Mosaic|DBRX/,'databricks.com'],[/Cortex|Snowflake|Arctic/,'snowflake.com'],[/Firefly|Acrobat/,'adobe.com'],[/Notion/,'notion.so'],[/Groq/,'groq.com'],[/Cerebras/,'cerebras.ai'],[/Together/,'together.ai'],[/Fireworks/,'fireworks.ai'],[/CrewAI/,'crewai.com'],[/LlamaIndex|LlamaCloud|LlamaParse/,'llamaindex.ai'],[/Pydantic|Logfire/,'pydantic.dev']);
 const OPEN_RX=/open|Gemma|\bPhi\b|Llama|gpt-oss|OLMo|Molmo|Tülu|LFM|Jamba|Mellum|Apriel|Arctic|DBRX|Hermes|Nemotron|Granite|MiMo|SmolLM|Mistral Small|Ministral|Devstral|Voxtral|Qwen3\.8-27B|Qwen3\.6|Qwen-VL|FLUX\.1 \[dev\]|Stable (Diffusion|Audio|Video)|Evolutionary|Transformer²|Aya/i;
 const CLOSED_RX=/restricted|(^|-)Max\b|Hailuo|Speech|Kontext|\[pro\]|^Sonar/;
@@ -808,7 +809,7 @@ function render(){
   let h='<div class="r" role="row"><div class="hd" role="columnheader"><b style="--c:#14161c">Company</b><span>'+list.length+' shown</span></div><div class="hd" role="columnheader"><b style="--c:#14161c">Category</b>'+sel('fcat','categories',cats,st.cat)+'</div><div class="hd" role="columnheader"><b style="--c:#14161c">Country</b>'+sel('fctry','countries',ctrs,st.ctry)+'</div>'+COLS.map(l=>`<div class="hd" role="columnheader" tabindex="0" data-hn="${esc(l.n)}" data-hd="${esc(l.d)}" style="--c:${KC[l.k]}"><b>${esc(l.n)}</b><span><strong>${list.filter(c=>(c[l.k]||[]).length).length} cos · ${list.reduce((n,c)=>n+(c[l.k]||[]).length,0)} products</strong></span></div>`).join('')+'</div>';
   h+=list.map(c=>{
     const on=st.pin===c.id?' on':'';
-    return `<div class="r" role="row"><div class="r" role="rowheader"><button type="button" class="co rowhov${on}" data-id="${esc(c.id)}" style="--ac:${c.ac}" aria-pressed="${st.pin===c.id}"><span class="logo"><i>${esc(c.s)}</i><img src="${(DOM[c.id]?fav(DOM[c.id]):'')}" alt="" loading="lazy" onload="this.previousSibling.remove()" onerror="this.remove()"></span><span><b>${esc(c.n)}</b></span></button></div><div class="cell mc${on}" role="cell"><button type="button" data-cat="${esc(catOf(c))}">${esc(catOf(c))}</button></div><div class="cell mc${on}" role="cell"><button type="button" data-ctry="${esc(ctry(c))}">${flag(c)} ${esc(ctry(c))}</button></div>`+
+    return `<div class="r" role="row"><div class="r" role="rowheader"><button type="button" class="co rowhov${on}" data-id="${esc(c.id)}" style="--ac:${c.ac}" aria-pressed="${st.pin===c.id}"><span class="logo"><i>${esc(c.s)}</i><img src="${((ROWDOM[c.id]||DOM[c.id])?fav(ROWDOM[c.id]||DOM[c.id]):'')}" alt="" loading="lazy" onload="this.previousSibling.remove()" onerror="this.remove()"></span><span><b>${esc(c.n)}</b></span></button></div><div class="cell mc${on}" role="cell"><button type="button" data-cat="${esc(catOf(c))}">${esc(catOf(c))}</button></div><div class="cell mc${on}" role="cell"><button type="button" data-ctry="${esc(ctry(c))}">${flag(c)} ${esc(ctry(c))}</button></div>`+
     COLS.map(l=>{const items=(c[l.k]||[]).map(parse).sort((a,b)=>b.hot-a.hot);
       return `<div class="cell${on}" role="cell">${items.length?items.map(p=>chip(p,c,l.k)).join(''):'<span class="none">—</span>'}</div>`}).join('')+'</div>';
   }).join('');
