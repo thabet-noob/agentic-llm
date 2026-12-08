@@ -60,7 +60,7 @@ mark{background:#fde68a;color:inherit;border-radius:3px}
 .rowhov:hover{background:#00000006}
 footer{margin-top:14px;color:var(--mute);font-size:12px}
 footer a{color:inherit}
-@media(max-width:1100px){.grid{grid-template-columns:140px 120px 100px repeat(8,230px)}.board{overflow:auto;max-height:85vh}}
+@media(max-width:1100px){.grid{grid-template-columns:140px 120px 100px repeat(8,230px)}.board{overflow:auto;max-height:calc(100vh - 16px)}}
 </style>
 </head>
 <body>
@@ -569,7 +569,7 @@ function render(){
   const cats=CATS.map(g=>g[0]),ctrs=[...new Set(CO.map(ctry))].sort((a,b)=>CO.filter(c=>ctry(c)===b).length-CO.filter(c=>ctry(c)===a).length||a.localeCompare(b));
   const sel=(id,all,opts,cur)=>`<select id="${id}" aria-label="Filter by ${all}" class="${cur!=='all'?'act':''}"><option value="all">All</option>${opts.map(o=>`<option ${o===cur?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
   const fid=document.activeElement&&document.activeElement.id;
-  let h='<div class="r" role="row"><div class="hd" role="columnheader"><b style="--c:#14161c">Company</b><span>'+list.length+' shown</span></div><div class="hd" role="columnheader"><b style="--c:#14161c">Category</b>'+sel('fcat','categories',cats,st.cat)+'</div><div class="hd" role="columnheader"><b style="--c:#14161c">Country</b>'+sel('fctry','countries',ctrs,st.ctry)+'</div>'+COLS.map(l=>`<div class="hd" role="columnheader" style="--c:${KC[l.k]}"><b>${esc(l.n)}</b><span><strong>${list.filter(c=>(c[l.k]||[]).length).length} cos · ${list.reduce((n,c)=>n+(c[l.k]||[]).length,0)} products</strong><br>${esc(l.d)}</span></div>`).join('')+'</div>';
+  let h='<div class="r" role="row"><div class="hd" role="columnheader"><b style="--c:#14161c">Company</b><span>'+list.length+' shown</span></div><div class="hd" role="columnheader"><b style="--c:#14161c">Category</b>'+sel('fcat','categories',cats,st.cat)+'</div><div class="hd" role="columnheader"><b style="--c:#14161c">Country</b>'+sel('fctry','countries',ctrs,st.ctry)+'</div>'+COLS.map(l=>`<div class="hd" role="columnheader" tabindex="0" data-hn="${esc(l.n)}" data-hd="${esc(l.d)}" style="--c:${KC[l.k]}"><b>${esc(l.n)}</b><span><strong>${list.filter(c=>(c[l.k]||[]).length).length} cos · ${list.reduce((n,c)=>n+(c[l.k]||[]).length,0)} products</strong></span></div>`).join('')+'</div>';
   h+=list.map(c=>{
     const on=st.pin===c.id?' on':'';
     return `<div class="r" role="row"><div class="r" role="rowheader"><button type="button" class="co rowhov${on}" data-id="${esc(c.id)}" style="--ac:${c.ac}" aria-pressed="${st.pin===c.id}"><span class="logo"><i>${esc(c.s)}</i><img src="${(DOM[c.id]?fav(DOM[c.id]):'')}" alt="" loading="lazy" onload="this.previousSibling.remove()" onerror="this.remove()"></span><span><b>${esc(c.n)}</b></span></button></div><div class="cell mc${on}" role="cell"><button type="button" data-cat="${esc(catOf(c))}">${esc(catOf(c))}</button></div><div class="cell mc${on}" role="cell"><button type="button" data-ctry="${esc(ctry(c))}">${flag(c)} ${esc(ctry(c))}</button></div>`+
@@ -595,9 +595,10 @@ function showTip(ch){
   tip.innerHTML=`<b>${esc(short(t))}</b><small>${esc(ch.dataset.co)} · ${esc(ch.dataset.l)}</small>${esc(dsc)||'No description yet.'}${detail}`;
   tip.style.opacity=1;
 }
-document.addEventListener('mouseover',e=>{const ch=e.target.closest('.chip');if(!ch){tip.style.opacity=0;return}showTip(ch)});
-document.addEventListener('focusin',e=>{const ch=e.target.closest&&e.target.closest('.chip');if(!ch)return;showTip(ch);const r=ch.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+'px';tip.style.top=(r.bottom+8+h>innerHeight?r.top-h-8:r.bottom+8)+'px'});
-document.addEventListener('focusout',e=>{if(e.target.closest&&e.target.closest('.chip'))tip.style.opacity=0});
+function showHd(h){tip.innerHTML=`<b>${esc(h.dataset.hn)}</b>${esc(h.dataset.hd)}`;tip.style.opacity=1}
+document.addEventListener('mouseover',e=>{const hd=e.target.closest('.hd[data-hd]');if(hd){showHd(hd);return}const ch=e.target.closest('.chip');if(!ch){tip.style.opacity=0;return}showTip(ch)});
+document.addEventListener('focusin',e=>{const hd=e.target.closest&&e.target.closest('.hd[data-hd]');const ch=hd||(e.target.closest&&e.target.closest('.chip'));if(!ch)return;hd?showHd(hd):showTip(ch);const r=ch.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+'px';tip.style.top=(r.bottom+8+h>innerHeight?r.top-h-8:r.bottom+8)+'px'});
+document.addEventListener('focusout',e=>{if(e.target.closest&&e.target.closest('.chip,.hd'))tip.style.opacity=0});
 document.addEventListener('mousemove',e=>{if(tip.style.opacity!=='1')return;const w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.min(e.clientX+14,innerWidth-w-8)+'px';tip.style.top=(e.clientY+16+h>innerHeight?e.clientY-h-12:e.clientY+16)+'px'});
 document.documentElement.addEventListener('mouseleave',()=>{tip.style.opacity=0});
 render();
