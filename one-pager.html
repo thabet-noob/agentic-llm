@@ -23,7 +23,7 @@ h1 small{display:block;font-size:13px;font-weight:400;color:var(--mute);letter-s
 .key{display:flex;gap:14px;color:var(--mute);font-size:12px;align-items:center}
 .key .p{display:inline-flex;align-items:center;gap:5px}
 .board{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.grid{display:grid;grid-template-columns:170px 128px 104px repeat(6,minmax(0,1fr))}
+.grid{display:grid;grid-template-columns:170px 128px 104px repeat(7,minmax(0,1fr))}
 .hd{position:sticky;top:0;z-index:5;padding:10px 10px 8px;background:var(--card);border-bottom:2px solid var(--ink)}
 .hd b{display:flex;align-items:center;gap:6px;font-size:13px}
 .hd b:before{content:"";width:9px;height:9px;border-radius:3px;background:var(--c)}
@@ -55,7 +55,7 @@ mark{background:#fde68a;color:inherit;border-radius:3px}
 .rowhov:hover{background:#00000006}
 footer{margin-top:14px;color:var(--mute);font-size:12px}
 footer a{color:inherit}
-@media(max-width:1100px){.grid{grid-template-columns:140px 120px 100px repeat(6,230px)}.board{overflow-x:auto}}
+@media(max-width:1100px){.grid{grid-template-columns:140px 120px 100px repeat(7,230px)}.board{overflow-x:auto}}
 </style>
 </head>
 <body>
@@ -118,7 +118,7 @@ const CO=[
 {id:'deepseek',n:'DeepSeek',s:'DS',ac:'#4d6bfe',cc:'🇨🇳 China',t:'open',u:'https://www.deepseek.com',tl:'Ultra-cheap open-weight reasoning models.',
  models:['*DeepSeek V4 Pro','*DeepSeek V4 Flash','V4.1-Flash','R1 (reasoning)'],
  chat:['DeepSeek app / web'],coding:[],cli:[],
- assistant:[],orch:['OpenAI/Anthropic-compatible API']},
+ assistant:[],orch:['DeepSeek API (OpenAI/Anthropic-compatible)']},
 {id:'alibaba',n:'Alibaba · Qwen',s:'Qw',ac:'#7a5af8',cc:'🇨🇳 China',t:'mixed',u:'https://qwen.ai',tl:'Largest open-weight ecosystem; Max models are API-only.',
  models:['*Qwen3.8-Max','Qwen3.8-27B (open)','Qwen3.6','Qwen-VL / Omni'],
  chat:['*Qwen app'],coding:[],cli:['*Qwen Code'],
@@ -353,7 +353,12 @@ const LINKS=[
 const linkFor=t=>{for(const [r,u] of LINKS)if(r.test(t))return u;return null};
 Object.assign(DOM,{ai21:'ai21.com',samsung:'samsung.com',stability:'stability.ai',bfl:'bfl.ai',midjourney:'midjourney.com',runway:'runwayml.com',elevenlabs:'elevenlabs.io',ai2:'allenai.org',liquid:'liquid.ai',reka:'reka.ai',sakana:'sakana.ai',replit:'replit.com',lovable:'lovable.dev',vercel:'vercel.com',bolt:'bolt.new',jetbrains:'jetbrains.com',sourcegraph:'sourcegraph.com',warp:'warp.dev',zed:'zed.dev',poolside:'poolside.ai',salesforce:'salesforce.com',servicenow:'servicenow.com',databricks:'databricks.com',snowflake:'snowflake.com',adobe:'adobe.com',notion:'notion.so',groq:'groq.com',cerebras:'cerebras.ai',together:'together.ai',fireworks:'fireworks.ai',crewai:'crewai.com',llamaindex:'llamaindex.ai',pydantic:'pydantic.dev'});
 ICONS.push([/AI21|Jamba|Maestro/,'ai21.com'],[/Gauss|Galaxy AI|Bixby|SmartThings/,'samsung.com'],[/Stable (Diffusion|Video|Audio)|Stability/,'stability.ai'],[/FLUX|BFL/,'bfl.ai'],[/Midjourney/,'midjourney.com'],[/Gen-4|Act-Two|Aleph|Runway/,'runwayml.com'],[/Eleven|Scribe|ElevenReader/,'elevenlabs.io'],[/OLMo|Molmo|Tülu/,'allenai.org'],[/LFM2|LEAP/,'liquid.ai'],[/Reka/,'reka.ai'],[/AI Scientist|Shinka/,'sakana.ai'],[/Replit/,'replit.com'],[/Lovable/,'lovable.dev'],[/^v0|AI SDK/,'vercel.com'],[/Bolt/,'bolt.new'],[/Junie|Mellum|Koog/,'jetbrains.com'],[/^Amp|Cody/,'sourcegraph.com'],[/Warp/,'warp.dev'],[/Zed/,'zed.dev'],[/Malibu|Poolside/,'poolside.ai'],[/Agentforce|Einstein|Slack/,'salesforce.com'],[/Now Assist|AI Agent Orchestrator|Apriel/,'servicenow.com'],[/Agent Bricks|Mosaic|DBRX/,'databricks.com'],[/Cortex|Snowflake|Arctic/,'snowflake.com'],[/Firefly|Acrobat/,'adobe.com'],[/Notion/,'notion.so'],[/Groq/,'groq.com'],[/Cerebras/,'cerebras.ai'],[/Together/,'together.ai'],[/Fireworks/,'fireworks.ai'],[/CrewAI/,'crewai.com'],[/LlamaIndex|LlamaCloud|LlamaParse/,'llamaindex.ai'],[/Pydantic|Logfire/,'pydantic.dev']);
-const KC={models:'#7c5cff',chat:'#0284c7',coding:'#059669',cli:'#b45309',assistant:'#e11d48',orch:'#ea580c'};
+const OPEN_RX=/open|Gemma|\bPhi\b|Llama|gpt-oss|OLMo|Molmo|Tülu|LFM|Jamba|Mellum|Apriel|Arctic|DBRX|Hermes|Nemotron|Granite|MiMo|SmolLM|Mistral Small|Ministral|Devstral|Voxtral|Qwen3\.8-27B|Qwen3\.6|Qwen-VL|FLUX\.1 \[dev\]|Stable (Diffusion|Audio|Video)|Evolutionary|Transformer²|Aya/i;
+const CLOSED_RX=/restricted|(^|-)Max\b|Hailuo|Speech|Kontext|\[pro\]|^\+ (?!Hosts)/;
+const isOpen=(c,t)=>CLOSED_RX.test(t)?false:(c.t==='open'||OPEN_RX.test(t));
+CO.forEach(c=>{c.mopen=[];c.mclosed=[];(c.models||[]).forEach(s=>(isOpen(c,s.replace(/^[*~]+/,''))?c.mopen:c.mclosed).push(s))});
+const COLS=[{k:'mopen',n:'Open-weights models',d:'Weights you can download and run yourself.'},{k:'mclosed',n:'Closed / proprietary models',d:'Only available through the vendor\'s app or API.'},...LAYERS.filter(l=>l.k!=='models')];
+const KC={mopen:'#7c5cff',mclosed:'#4c1d95',models:'#7c5cff',chat:'#0284c7',coding:'#059669',cli:'#b45309',assistant:'#e11d48',orch:'#ea580c'};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const parse=s=>{const m=s.match(/^[*~]*/)[0];return{t:s.slice(m.length),hot:m.includes('*'),un:m.includes('~')}};
@@ -389,11 +394,11 @@ function render(){
   const cats=CATS.map(g=>g[0]),ctrs=[...new Set(CO.map(ctry))].sort((a,b)=>CO.filter(c=>ctry(c)===b).length-CO.filter(c=>ctry(c)===a).length||a.localeCompare(b));
   const sel=(id,all,opts,cur)=>`<select id="${id}" aria-label="Filter by ${all}" class="${cur!=='all'?'act':''}"><option value="all">All</option>${opts.map(o=>`<option ${o===cur?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
   const fid=document.activeElement&&document.activeElement.id;
-  let h='<div class="hd"><b style="--c:#14161c">Company</b><span>'+list.length+' shown</span></div><div class="hd"><b style="--c:#14161c">Category</b>'+sel('fcat','categories',cats,st.cat)+'</div><div class="hd"><b style="--c:#14161c">Country</b>'+sel('fctry','countries',ctrs,st.ctry)+'</div>'+LAYERS.map(l=>`<div class="hd" style="--c:${KC[l.k]}"><b>${esc(l.n)}</b><span>${esc(l.d)}</span></div>`).join('');
+  let h='<div class="hd"><b style="--c:#14161c">Company</b><span>'+list.length+' shown</span></div><div class="hd"><b style="--c:#14161c">Category</b>'+sel('fcat','categories',cats,st.cat)+'</div><div class="hd"><b style="--c:#14161c">Country</b>'+sel('fctry','countries',ctrs,st.ctry)+'</div>'+COLS.map(l=>`<div class="hd" style="--c:${KC[l.k]}"><b>${esc(l.n)}</b><span>${esc(l.d)}</span></div>`).join('');
   h+=list.map(c=>{
     const on=st.pin===c.id?' on':'';
     return `<button type="button" class="co rowhov${on}" data-id="${esc(c.id)}" style="--ac:${c.ac}" aria-pressed="${st.pin===c.id}"><span class="logo">${esc(c.s)}<img src="${fav(DOM[c.id])}" alt="" loading="lazy" onerror="this.remove()"></span><span><b>${esc(c.n)}</b></span></button><div class="cell mc${on}"><button type="button" data-cat="${esc(catOf(c))}">${esc(catOf(c))}</button></div><div class="cell mc${on}"><button type="button" data-ctry="${esc(ctry(c))}">${flag(c)} ${esc(ctry(c))}</button></div>`+
-    LAYERS.map(l=>{const items=(c[l.k]||[]).map(parse).sort((a,b)=>b.hot-a.hot);
+    COLS.map(l=>{const items=(c[l.k]||[]).map(parse).sort((a,b)=>b.hot-a.hot);
       return `<div class="cell${on}">${items.length?items.map(p=>chip(p,c,l.k)).join(''):'<span class="none">—</span>'}</div>`}).join('');
   }).join('');
   if(!list.length)h+='<div style="grid-column:1/-1;padding:30px;color:var(--mute)">No match.</div>';
