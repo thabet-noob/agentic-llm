@@ -13,8 +13,8 @@ button,input{font:inherit;color:inherit}
 .page{margin:0 auto;padding:22px 24px 40px}
 .top{display:flex;gap:20px;align-items:flex-end;flex-wrap:wrap;margin-bottom:14px}
 h1{margin:0;font-size:52px;letter-spacing:-.03em;line-height:1}
-h1 small a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 14px;background:var(--card);font-weight:600;display:inline-block}h1 small a:hover{border-color:var(--ink)}
-h1 small{display:block;font-size:14px;font-weight:400;color:var(--mute);letter-spacing:0;margin-top:6px}
+footer{text-align:center}footer .dl{display:inline-block;margin:6px 0 10px;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 18px;background:var(--card);font-weight:600}footer .dl:hover{border-color:var(--ink)}
+h1 small{display:block;font-size:18px;margin-top:10px;font-weight:400;color:var(--mute);letter-spacing:0;margin-top:6px}
 .tools{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .tools input{border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:var(--card);min-width:200px;outline:none}
 .tools input:focus{border-color:var(--ink)}
@@ -38,6 +38,7 @@ body.print .cell:not(.mc):before{content:attr(data-lab);flex-basis:100%;font-siz
 body.print .chip{font-size:13px}
 .board{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:visible}
 body.pdf .hd,body.pdf .rh{position:static}
+body.pdf footer .dl{display:none}
 .grid .r:nth-child(even) .rh,.grid .r:nth-child(even) .cell{background:#f6f6f2}
 .rh{display:flex;align-items:center;position:sticky;left:0;z-index:3;background:var(--card);border-bottom:1px solid var(--line);padding-left:10px;--ac:#111}
 .rh .co{flex:1;height:100%;border-bottom:0;padding-left:9px}
@@ -89,14 +90,14 @@ footer a{color:inherit}
 <body>
 <div class="page">
  <div class="top">
-  <h1>The Agentic Club<small><a href="agentic-club.pdf" download>Download the long PDF</a></small></h1>
+  <h1>The Agentic Club<small>Who does what in AI era, and where they sit on the stack.</small></h1>
   <div class="tools">
    <div class="seg" id="seg" role="group" aria-label="Sort"></div>
    <input id="q" type="search" placeholder="Search a product or company…" aria-label="Search">
   </div>
  </div>
  <div class="board"><div class="grid" id="grid" role="table" aria-label="AI companies by layer"></div></div>
- <footer>Snapshot Nov 30, 2026 · <a href="ai-landscape.html">Detailed cards</a></footer>
+ <footer><a class="dl" href="agentic-club.pdf" download>Download the long PDF</a><div>Snapshot Nov 30, 2026 · <a href="ai-landscape.html">Detailed cards</a></div></footer>
 </div>
 <div class="tip" id="tip"></div>
 <script>
