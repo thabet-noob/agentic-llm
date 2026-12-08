@@ -41,6 +41,7 @@ body.pdf .hd,body.pdf .rh{position:static}
 body.pdf footer .dl{display:none}
 .grid .r:nth-child(even) .rh,.grid .r:nth-child(even) .cell{background:#f6f6f2}
 .rh{display:flex;align-items:center;position:sticky;left:0;z-index:3;background:var(--card);border-bottom:1px solid var(--line);padding-left:10px;--ac:#111}
+.num{flex:none;width:22px;text-align:right;margin-right:6px;font-size:10px;color:var(--mute);font-variant-numeric:tabular-nums}
 .rh .co{flex:1;height:100%;border-bottom:0;padding-left:9px}
 a.logo{text-decoration:none;cursor:pointer;border-radius:6px}
 a.logo:hover,a.logo:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
@@ -919,10 +920,11 @@ const HFT=[
 ["physint",/^π0/,"https://huggingface.co/lerobot/pi0_base"],
 ["sesame",/^CSM/,"https://huggingface.co/sesame/csm-1b"]];
 const hfFor=(t,c)=>{const x=HFT.find(l=>l[0]===c.id&&l[1].test(t));return x?x[2]:null};
+const HFORG={};
 const ghFor=(t,c)=>{const x=GH.find(l=>l[0]===c.id&&l[1].test(t));return x?x[2]:null};
 const linkFor=(t,c)=>{if(c&&c.id==='salesforce'&&/^Atlas/.test(t))return null;for(const [r,u] of LINKS)if(r.test(t))return u;const x=c&&LINKS2.find(l=>l[0]===c.id&&l[1].test(t));return x?x[2]:null};
 const ROWDOM={anthropic:'anthropic.com',google:'deepmind.google',xai:'x.ai'};
-const ICON_OVR=[['salesforce',/^Slack AI/,'slack.com'],['llamaindex',/./,'llamaindex.ai'],['openclaw',/./,'openclaw.ai'],['n8n',/MCP/,'n8n.io'],['salesforce',/Atlas/,'salesforce.com']];
+const ICON_OVR=[['core42',/./,'https://www.core42.ai/hubfs/Core42_Logo_Icon_RGB_Slate_Black_and_Impact_Green_Duo-Tone.png'],['salesforce',/^Slack AI/,'slack.com'],['llamaindex',/./,'llamaindex.ai'],['openclaw',/./,'openclaw.ai'],['n8n',/MCP/,'n8n.io'],['salesforce',/Atlas/,'salesforce.com']];
 const iconOf=(t,c)=>{const o=ICON_OVR.find(x=>x[0]===c.id&&x[1].test(t));return o?o[2]:iconFor(t)};
 Object.assign(DOM,{ai21:'ai21.com',samsung:'samsung.com',stability:'stability.ai',bfl:'bfl.ai',midjourney:'midjourney.com',runway:'runwayml.com',elevenlabs:'elevenlabs.io',ai2:'allenai.org',liquid:'liquid.ai',reka:'reka.ai',sakana:'sakana.ai',replit:'replit.com',lovable:'lovable.dev',vercel:'vercel.com',bolt:'bolt.new',jetbrains:'jetbrains.com',sourcegraph:'sourcegraph.com',warp:'warp.dev',zed:'zed.dev',poolside:'poolside.ai',salesforce:'salesforce.com',servicenow:'servicenow.com',databricks:'databricks.com',snowflake:'snowflake.com',adobe:'adobe.com',notion:'notion.com',groq:'groq.com',cerebras:'cerebras.ai',together:'together.ai',fireworks:'fireworks.ai',crewai:'crewai.com',llamaindex:'llamaindex.ai',pydantic:'pydantic.dev'});
 ICONS.push([/AI21|Jamba|Maestro/,'ai21.com'],[/Gauss|Galaxy AI|Bixby|SmartThings/,'samsung.com'],[/Stable (Diffusion|Video|Audio)|Stability/,'stability.ai'],[/FLUX|BFL/,'bfl.ai'],[/Midjourney/,'midjourney.com'],[/Gen-4|Act-Two|Aleph|Runway/,'runwayml.com'],[/Eleven|Scribe|ElevenReader/,'elevenlabs.io'],[/OLMo|Molmo|Tülu/,'allenai.org'],[/LFM2|LEAP/,'liquid.ai'],[/Reka/,'reka.ai'],[/AI Scientist|Shinka/,'sakana.ai'],[/Replit/,'replit.com'],[/Lovable/,'lovable.dev'],[/^v0|AI SDK/,'vercel.com'],[/Bolt/,'bolt.new'],[/Junie|Mellum|Koog/,'jetbrains.com'],[/^Amp|Cody/,'sourcegraph.com'],[/Warp/,'warp.dev'],[/Zed/,'zed.dev'],[/Malibu|Poolside/,'poolside.ai'],[/Agentforce|Einstein|Slack/,'salesforce.com'],[/Now Assist|AI Agent Orchestrator|Apriel/,'servicenow.com'],[/Agent Bricks|Mosaic|DBRX/,'databricks.com'],[/Cortex|Snowflake|Arctic/,'snowflake.com'],[/Firefly|Acrobat/,'adobe.com'],[/Notion/,'notion.so'],[/Groq/,'groq.com'],[/Cerebras/,'cerebras.ai'],[/Together/,'together.ai'],[/Fireworks/,'fireworks.ai'],[/CrewAI/,'crewai.com'],[/LlamaIndex|LlamaCloud|LlamaParse/,'llamaindex.ai'],[/Pydantic|Logfire/,'pydantic.dev']);
@@ -1212,6 +1214,79 @@ HFT.push(["swissai",/^(?!Prime Intellect compute|LongCat Chat)/,"https://hugging
 HFT.push(["trillion",/^(?!Prime Intellect compute|LongCat Chat)/,"https://huggingface.co/trillionlabs"]);
 HFT.push(["zyphra",/^(?!Prime Intellect compute|LongCat Chat)/,"https://huggingface.co/Zyphra"]);
 HFT.push(["motif",/^(?!Prime Intellect compute|LongCat Chat)/,"https://huggingface.co/Motif-Technologies"]);
+HFT.push(["chinamobile",/./,"https://huggingface.co/JT-LM"]);
+GH.push(["openai",/^Codex CLI/,"https://github.com/openai/codex"]);
+GH.push(["openai",/^Agent Builder/,"https://github.com/openai/chatkit-js"]);
+GH.push(["anthropic",/^Claude Code GitHub Actions/,"https://github.com/anthropics/claude-code-action"]);
+GH.push(["anthropic",/^Claude Code$/,"https://github.com/anthropics/claude-code"]);
+GH.push(["anthropic",/^Subagents/,"https://github.com/anthropics/skills"]);
+GH.push(["microsoft",/^Playwright MCP/,"https://github.com/microsoft/playwright-mcp"]);
+GH.push(["microsoft",/^MarkItDown/,"https://github.com/microsoft/markitdown"]);
+GH.push(["microsoft",/^GitHub Copilot CLI/,"https://github.com/github/copilot-cli"]);
+GH.push(["amazon",/^Nova Act/,"https://github.com/aws/nova-act"]);
+GH.push(["meta",/^ExecuTorch/,"https://github.com/pytorch/executorch"]);
+GH.push(["meta",/^PyTorch/,"https://github.com/pytorch/pytorch"]);
+GH.push(["alibaba",/^Qwen Code/,"https://github.com/QwenLM/qwen-code"]);
+GH.push(["alibaba",/^AgentScope/,"https://github.com/agentscope-ai/agentscope"]);
+GH.push(["alibaba",/^Qwen-Agent/,"https://github.com/QwenLM/Qwen-Agent"]);
+GH.push(["nvidia",/^Isaac GR00T/,"https://github.com/NVIDIA/Isaac-GR00T"]);
+GH.push(["nvidia",/^Triton/,"https://github.com/triton-inference-server/server"]);
+GH.push(["nvidia",/^Dynamo/,"https://github.com/ai-dynamo/dynamo"]);
+GH.push(["nvidia",/^TensorRT-LLM/,"https://github.com/NVIDIA/TensorRT-LLM"]);
+GH.push(["ibm",/^ContextForge/,"https://github.com/IBM/mcp-context-forge"]);
+GH.push(["ibm",/^Agent Communication Protocol/,"https://github.com/i-am-bee/acp"]);
+GH.push(["ibm",/^llm-d/,"https://github.com/llm-d/llm-d"]);
+GH.push(["ibm",/^Docling/,"https://github.com/docling-project/docling"]);
+GH.push(["mistral",/^Vibe$/,"https://github.com/mistralai/mistral-vibe"]);
+GH.push(["bytedance",/^Trae$/,"https://github.com/bytedance/trae-agent"]);
+GH.push(["bytedance",/^Eino/,"https://github.com/cloudwego/eino"]);
+GH.push(["hf",/^smolagents/,"https://github.com/huggingface/smolagents"]);
+GH.push(["hf",/^LeRobot/,"https://github.com/huggingface/lerobot"]);
+GH.push(["hf",/^Gradio/,"https://github.com/gradio-app/gradio"]);
+GH.push(["hf",/^Hugging Face Hub/,"https://github.com/huggingface/huggingface_hub"]);
+GH.push(["deepseek",/^DeepEP/,"https://github.com/deepseek-ai/DeepEP"]);
+GH.push(["deepseek",/^FlashMLA/,"https://github.com/deepseek-ai/FlashMLA"]);
+GH.push(["deepseek",/^3FS/,"https://github.com/deepseek-ai/3FS"]);
+GH.push(["apple",/^MLX/,"https://github.com/ml-explore/mlx"]);
+GH.push(["nous",/^Hermes Agent CLI/,"https://github.com/NousResearch/hermes-agent"]);
+GH.push(["nous",/^Hermes gateway/,"https://github.com/NousResearch/hermes-agent"]);
+GH.push(["nous",/^Atropos/,"https://github.com/NousResearch/atropos"]);
+GH.push(["databricks",/^Unity Catalog/,"https://github.com/unitycatalog/unitycatalog"]);
+GH.push(["baidu",/^PaddlePaddle/,"https://github.com/PaddlePaddle/Paddle"]);
+GH.push(["openclaw",/^OpenClaw CLI/,"https://github.com/openclaw/openclaw"]);
+GH.push(["langchain",/^Deep Agents/,"https://github.com/langchain-ai/deepagents"]);
+GH.push(["jetbrains",/^Koog/,"https://github.com/JetBrains/koog"]);
+GH.push(["cloudflare",/^Cloudflare Agents SDK/,"https://github.com/cloudflare/agents"]);
+GH.push(["zed",/^Agent Client Protocol/,"https://github.com/agentclientprotocol/agent-client-protocol"]);
+GH.push(["notion",/^Notion MCP/,"https://github.com/makenotion/notion-mcp-server"]);
+GH.push(["llamaindex",/^LlamaIndex/,"https://github.com/run-llama/llama_index"]);
+GH.push(["llamaindex",/^LlamaParse/,"https://github.com/run-llama/llama_cloud_services"]);
+GH.push(["ollama",/^Ollama/,"https://github.com/ollama/ollama"]);
+GH.push(["sakana",/^ShinkaEvolve/,"https://github.com/SakanaAI/ShinkaEvolve"]);
+GH.push(["bolt",/^bolt.diy/,"https://github.com/stackblitz-labs/bolt.diy"]);
+GH.push(["crewai",/^CrewAI/,"https://github.com/crewAIInc/crewAI"]);
+GH.push(["replicate",/^Cog/,"https://github.com/replicate/cog"]);
+GH.push(["weaviate",/^Weaviate/,"https://github.com/weaviate/weaviate"]);
+GH.push(["cline",/^Cline/,"https://github.com/cline/cline"]);
+GH.push(["continue",/^Continue/,"https://github.com/continuedev/continue"]);
+GH.push(["kilo",/^Kilo/,"https://github.com/Kilo-Org/kilocode"]);
+GH.push(["chroma",/^Chroma/,"https://github.com/chroma-core/chroma"]);
+GH.push(["zilliz",/^Milvus/,"https://github.com/milvus-io/milvus"]);
+GH.push(["browserbase",/^Stagehand/,"https://github.com/browserbase/stagehand"]);
+GH.push(["browseruse",/^Browser Use/,"https://github.com/browser-use/browser-use"]);
+GH.push(["arize",/^Arize Phoenix/,"https://github.com/Arize-ai/phoenix"]);
+GH.push(["supabase",/^Supabase MCP/,"https://github.com/supabase/mcp"]);
+GH.push(["supabase",/^Supabase Vector/,"https://github.com/supabase/supabase"]);
+GH.push(["sesame",/^CSM/,"https://github.com/SesameAILabs/csm"]);
+GH.push(["thinkingmachines",/^Tinker/,"https://github.com/thinking-machines-lab/tinker-cookbook"]);
+GH.push(["aider",/^Aider/,"https://github.com/Aider-AI/aider"]);
+GH.push(["mastra",/^Mastra/,"https://github.com/mastra-ai/mastra"]);
+GH.push(["qdrant",/^Qdrant/,"https://github.com/qdrant/qdrant"]);
+GH.push(["e2b",/^E2B/,"https://github.com/e2b-dev/E2B"]);
+GH.push(["physint",/^π0/,"https://github.com/Physical-Intelligence/openpi"]);
+GH.push(["vercel",/^AI Elements/,"https://github.com/vercel/ai-elements"]);
+GH.push(["warp",/^Warp/,"https://github.com/warpdotdev/warp"]);
+GH.push(["unsloth",/^Unsloth/,"https://github.com/unslothai/unsloth"]);
 const catOf=c=>(CATS.find(g=>g[1].includes(c.id))||['Other'])[0];
 const ctry=c=>c.cc.replace(/^\S+\s*/,'');
 const short=t=>{let x=t.split(/\s*[(:—]\s*|\s+-\s+/)[0].trim()||t;if(x.length>30)x=x.slice(0,28).trim()+'…';return x};
@@ -1229,8 +1304,8 @@ function chip(p,c,k){
   const at=`tabindex="0" aria-label="${esc(short(p.t)+(ds?' — '+ds:''))}" data-key="${esc(c.id+'|'+p.t)}" data-co="${esc(c.n)}" data-l="${esc(L)}" data-t="${esc(p.t)}" style="--c:${KC[k]}"`;
   const main=/^https?:\/\//.test(u||'')?`<a class="${cls}" href="${esc(u)}" target="_blank" rel="noopener" ${at}>${ic}${hl(short(p.t))}</a>`:`<span class="${cls}" ${at}>${ic}${hl(short(p.t))}</span>`;
   const raw=p.t.replace(/^[*~]+/,''),g0=ghFor(raw,c),isHF=x=>/huggingface\.co/.test(x||'');
-  const g=isHF(g0)?null:g0,hf=hfFor(raw,c)||(isHF(g0)?g0:null);
-  const ic2=(x,sym,lab)=>x&&x!==u?`<a class="gh" href="${esc(x)}" target="_blank" rel="noopener" aria-label="${lab}: ${esc(short(p.t))}" title="${lab}">${sym}</a>`:'';
+  const isM=(k==='mopen'||(k==='media'&&isOpen(c,raw))),g=isHF(g0)?null:g0,hf=isM?(hfFor(raw,c)||(isHF(g0)?g0:null)||HFORG[c.id]||null):null;
+  const ic2=(x,sym,lab)=>x&&(x!==u||sym==='🤗')?`<a class="gh" href="${esc(x)}" target="_blank" rel="noopener" aria-label="${lab}: ${esc(short(p.t))}" title="${lab}">${sym}</a>`:'';
   const extra=ic2(g,'⌥','Source repo')+ic2(hf,'🤗','Hugging Face');
   return extra?`<span class="cw">${main}${extra}</span>`:main;
 }
@@ -1238,6 +1313,7 @@ function fitPage(n){const pg=document.querySelector('.board');if(document.body.c
 addEventListener('resize',()=>fitPage(visCols().length));
 function render(){
   const q=st.q;
+  HFT.forEach(([id,,u])=>{const m=u.match(/^https:\/\/huggingface\.co\/([^\/]+)/);if(m&&!HFORG[id])HFORG[id]=m[0]});
   CO.forEach(route);const COLS=visCols();
   const list=CO.filter(c=>(st.cat==='all'||catOf(c)===st.cat)&&(st.ctry==='all'||ctry(c)===st.ctry)).filter(c=>!q||c.n.toLowerCase().includes(q)||COLS.some(l=>V(c,l.k).some(s=>s.toLowerCase().includes(q)))).sort(SORTS[st.sort][1]);
   if(st.pin&&!list.some(c=>c.id===st.pin))st.pin=null;
@@ -1245,9 +1321,9 @@ function render(){
   const sel=(id,all,opts,cur)=>`<select id="${id}" aria-label="Filter by ${all}" class="${cur!=='all'?'act':''}"><option value="all">All</option>${opts.map(o=>`<option ${o===cur?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
   const fid=document.activeElement&&document.activeElement.id;
   let h='<div class="r" role="row"><div class="hd first" role="columnheader"><b style="--c:#14161c">Company</b></div><div class="hd" role="columnheader"><b style="--c:#14161c">Category</b>'+sel('fcat','categories',cats,st.cat)+'</div><div class="hd" role="columnheader"><b style="--c:#14161c">Country</b>'+sel('fctry','countries',ctrs,st.ctry)+'</div>'+COLS.map(l=>`<div class="hd" role="columnheader" tabindex="0" data-hn="${esc(l.n)}" data-hd="${esc(l.d)}" style="--c:${KC[l.k]}"><b>${esc(l.n)}</b></div>`).join('')+'</div>';
-  h+=list.map(c=>{
+  h+=list.map((c,i)=>{
     const on=st.pin===c.id?' on':'';
-    return `<div class="r" role="row"><div class="rh${on}" role="rowheader"><a class="logo" style="--ac:${c.ac}" href="${esc(c.u)}" target="_blank" rel="noopener" aria-label="${esc(c.n)} website" title="${esc(c.n)} website"><i>${esc(c.s)}</i><img src="${((ROWDOM[c.id]||DOM[c.id])?fav(ROWDOM[c.id]||DOM[c.id]):'')}" alt="" loading="lazy" onload="this.previousSibling.remove()" onerror="this.remove()"></a><button type="button" class="co rowhov${on}" data-id="${esc(c.id)}" style="--ac:${c.ac}" aria-pressed="${st.pin===c.id}"><span><b>${esc(c.n)}</b></span></button></div><div class="cell mc${on}" role="cell"><button type="button" data-cat="${esc(catOf(c))}">${esc(catOf(c))}</button></div><div class="cell mc${on}" role="cell"><button type="button" data-ctry="${esc(ctry(c))}">${flag(c)} ${esc(ctry(c))}</button></div>`+
+    return `<div class="r" role="row"><div class="rh${on}" role="rowheader"><span class="num">${i+1}</span><a class="logo" style="--ac:${c.ac}" href="${esc(c.u)}" target="_blank" rel="noopener" aria-label="${esc(c.n)} website" title="${esc(c.n)} website"><i>${esc(c.s)}</i><img src="${((ROWDOM[c.id]||DOM[c.id])?fav(ROWDOM[c.id]||DOM[c.id]):'')}" alt="" loading="lazy" onload="this.previousSibling.remove()" onerror="this.remove()"></a><button type="button" class="co rowhov${on}" data-id="${esc(c.id)}" style="--ac:${c.ac}" aria-pressed="${st.pin===c.id}"><span><b>${esc(c.n)}</b></span></button></div><div class="cell mc${on}" role="cell"><button type="button" data-cat="${esc(catOf(c))}">${esc(catOf(c))}</button></div><div class="cell mc${on}" role="cell"><button type="button" data-ctry="${esc(ctry(c))}">${flag(c)} ${esc(ctry(c))}</button></div>`+
     COLS.map(l=>{const items=V(c,l.k).map(parse).sort((a,b)=>b.hot-a.hot);
       return `<div class="cell${on}${items.length?'':' empty'}" role="cell" data-lab="${esc(l.n)}" style="--c:${KC[l.k]}">${items.length?items.map(p=>chip(p,c,l.k)).join(''):''}</div>`}).join('')+'</div>';
   }).join('');
