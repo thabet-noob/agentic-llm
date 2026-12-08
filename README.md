@@ -22,6 +22,7 @@ Company and product data is embedded in each HTML file, so edit them directly:
 
 - `one-pager.html`: `LAYERS` and `CO` (companies and products), `CATS` (categories), `DESC` (hover descriptions), `LINKS`/`LINKS2` (product URLs), `GH` (source-repo / Hugging Face icon links), `WEIGHTS` (explicit open/closed overrides), `ROUTES` (which products land in the derived columns), `DOM` (logo domain per company, required for each new company) and `ICONS` (per-product logo overrides).
 - `agentic-club.pdf`: the full matrix (all columns) as one long page. Card layout, no sideways scrolling. Regenerate with `node scripts/make-pdf.js agentic-club.pdf`; the same layout is at `one-pager.html?cards` (needs `puppeteer-core` and Chrome; edit the Chrome path in the script if needed).
+- `cheatsheet.html` and `agentic-club-cheatsheet.pdf`: every company and product on one dense page, with clickable logos, product, GitHub and Hugging Face links. Generated from the data in `one-pager.html`: rerun `node scripts/build-cheatsheet.js` after any data change.
 - Product markers: `*` marks a flagship product and `~` marks an unconfirmed one (shown faded and italic).
 
 ## Caveats
