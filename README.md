@@ -1,4 +1,4 @@
-# The Agentic Club
+# The Agentic AI Club
 
 A static, dependency-free map of the AI landscape: who builds what, across 186 companies and the layers of the stack (closed, open-weights and media models, chat apps, coding tools, CLIs, assistants, browsers, orchestrators, observability, protocols, model APIs, compute, data/sandboxes, robotics, voice agents, AI security, and data labeling).
 
@@ -8,7 +8,7 @@ A static, dependency-free map of the AI landscape: who builds what, across 186 c
 
 | File | Description |
 | --- | --- |
-| `one-pager.html` | **The Agentic Club** (home page). A dense matrix with companies as rows and layers as columns. Models are split into closed, open-weights and media. Columns can be shown or hidden (Browser, Observability and Protocols are off by default), and the company column stays pinned when scrolling sideways. Each product is a linked chip with a logo and a hover description. Filter by category or country, search, and sort. |
+| `one-pager.html` | **The Agentic AI Club** (home page). A dense matrix with companies as rows and layers as columns. Models are split into closed, open-weights and media. Columns can be shown or hidden (Browser, Observability and Protocols are off by default), and the company column stays pinned when scrolling sideways. Each product is a linked chip with a logo and a hover description. Filter by category or country, search, and sort. |
 | `ai-landscape.html` | The original card-based view of the same companies, with search, legend filters, region and license filters, and a light/dark theme. |
 | `index.html` | Redirects to `one-pager.html`. |
 

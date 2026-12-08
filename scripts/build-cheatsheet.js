@@ -89,7 +89,7 @@ body.pdf .bar{display:none}body.pdf .v-matrix{max-height:none;overflow:visible;b
 body.pdf table.m thead th,body.pdf table.m tr.band th,body.pdf table.m tbody th.c0{position:static}
 @media print{.bar{display:none}}
 </style></head><body><div class="page">
-<h1>The Agentic Club — cheat sheet</h1>
+<h1>The Agentic AI Club — cheat sheet</h1>
 <div class="sub">${nco} companies, ${nit} products on one page. Matrix: companies are rows, layers are columns, so you can compare. Click a logo or company for its website, a product for its page, ⌥ for the GitHub repo and 🤗 for Hugging Face. ${esc(data.date)}.</div>
 <div class="bar"><a class="btn dl" href="agentic-club-cheatsheet.pdf" download>PDF matrix (clickable)</a><a class="btn" href="agentic-club-cheatsheet-cards.pdf" download>PDF cards</a><button class="btn" id="vm" type="button" aria-pressed="true">Matrix</button><button class="btn" id="vc" type="button" aria-pressed="false">Cards</button><a class="btn" href="one-pager.html">Full matrix (detailed)</a><input id="q" type="search" placeholder="Filter products or companies…" aria-label="Filter"></div>
 <div class="leg" id="leg">${data.layers.map(l=>`<button type="button" data-k="${l.k}" style="--c:${l.c}" aria-pressed="false" title="Show only this layer">${esc(l.n)}</button>`).join('')}</div>
