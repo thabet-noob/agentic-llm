@@ -13,6 +13,7 @@ button,input{font:inherit;color:inherit}
 .page{margin:0 auto;padding:22px 24px 40px}
 .top{display:flex;gap:20px;align-items:flex-end;flex-wrap:wrap;margin-bottom:14px}
 h1{margin:0;font-size:52px;letter-spacing:-.03em;line-height:1}
+h1 small a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 14px;background:var(--card);font-weight:600;display:inline-block}h1 small a:hover{border-color:var(--ink)}
 h1 small{display:block;font-size:14px;font-weight:400;color:var(--mute);letter-spacing:0;margin-top:6px}
 .tools{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .tools input{border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:var(--card);min-width:200px;outline:none}
@@ -37,7 +38,7 @@ body.print .cell:not(.mc):before{content:attr(data-lab);flex-basis:100%;font-siz
 body.print .chip{font-size:13px}
 .board{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:visible}
 body.pdf .hd,body.pdf .rh{position:static}
-.grid .r:nth-child(even) .rh,.grid .r:nth-child(even) .cell{background:#eaeef6}
+.grid .r:nth-child(even) .rh,.grid .r:nth-child(even) .cell{background:#f6f6f2}
 .rh{display:flex;align-items:center;position:sticky;left:0;z-index:3;background:var(--card);border-bottom:1px solid var(--line);padding-left:10px;--ac:#111}
 .rh .co{flex:1;height:100%;border-bottom:0;padding-left:9px}
 a.logo{text-decoration:none;cursor:pointer;border-radius:6px}
