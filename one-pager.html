@@ -22,10 +22,20 @@ h1 small{display:block;font-size:13px;font-weight:400;color:var(--mute);letter-s
 .seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 .key{display:flex;gap:14px;color:var(--mute);font-size:12px;align-items:center}
 .key .p{display:inline-flex;align-items:center;gap:5px}
+body.print .page{max-width:none}
+body.print .tools,body.print footer{display:none}
+body.print .board{overflow:visible;max-height:none;border:0;background:none}
+body.print .grid{display:block!important}
+body.print .r{display:flex;flex-wrap:wrap;align-items:stretch;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:0 0 12px;break-inside:avoid;overflow:hidden}
+body.print .r:first-child{display:none}
+body.print .rh{position:static;order:0;flex:1 1 auto;border:0;padding:10px 14px;font-size:16px}
+body.print .cell.mc{order:1;border:0;align-self:center;padding:10px 14px;font-size:12.5px}
+body.print .r:before{content:"";order:2;flex-basis:100%;height:0}
+body.print .cell:not(.mc){order:3;flex:1 1 230px;min-width:230px;border-top:1px solid var(--line);align-content:flex-start;padding:8px 12px 10px}
+body.print .cell.empty{display:none}
+body.print .cell:not(.mc):before{content:attr(data-lab);flex-basis:100%;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--c);margin-bottom:2px}
+body.print .chip{font-size:13px}
 .board{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:auto;max-height:calc(100vh - 16px)}
-.cols{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:0 0 10px;font-size:12px;color:var(--mute)}
-.cols button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 10px;cursor:pointer;color:var(--mute);font-size:12px}
-.cols button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 .rh{display:flex;align-items:center;position:sticky;left:0;z-index:3;background:var(--card);border-bottom:1px solid var(--line);padding-left:10px;--ac:#111}
 .rh .co{flex:1;height:100%;border-bottom:0;padding-left:9px}
 a.logo{text-decoration:none;cursor:pointer;border-radius:6px}
@@ -76,13 +86,12 @@ footer a{color:inherit}
 <body>
 <div class="page">
  <div class="top">
-  <h1>The Agentic Club<small>Who does what — companies (rows) × layers of the stack (columns). Every product is boxed; italic = unconfirmed. Every product links out (to its page, or the company site if no dedicated page). Filter by category or country (dropdowns or click a value). Click a company name to isolate its row, or its logo to open its website. <a href="agentic-club.pdf" download>Download the full matrix as a long PDF</a>.</small></h1>
+  <h1>The Agentic Club<small>Who does what — companies (rows) × layers of the stack (columns). Every product is boxed; italic = unconfirmed. Every product links out (to its page, or the company site if no dedicated page). Filter by category or country (dropdowns or click a value). Click a company name to isolate its row, or its logo to open its website. <a href="agentic-club.pdf" download>Download the long PDF</a> · <a href="?cards">Card view</a>.</small></h1>
   <div class="tools">
    <div class="seg" id="seg" role="group" aria-label="Sort"></div>
    <input id="q" type="search" placeholder="Search a product or company…" aria-label="Search">
   </div>
  </div>
- <div class="cols" id="colbar" role="group" aria-label="Show or hide columns"></div>
  <div class="board"><div class="grid" id="grid" role="table" aria-label="AI companies by layer"></div></div>
  <footer>Snapshot Nov 30, 2026 · <a href="ai-landscape.html">Detailed cards</a></footer>
 </div>
@@ -204,7 +213,7 @@ const CO=[
 {id:'ai2',n:'Ai2',s:'Ai2',ac:'#f43f5e',cc:'🇺🇸 USA',t:'open',u:'https://allenai.org',tl:'Non-profit lab shipping fully open models, data and code.',
  models:['*OLMo (fully open)','Molmo (vision)','Tülu (post-training)'],chat:['Ai2 Playground'],coding:[],cli:[],assistant:[],orch:[]},
 {id:'liquid',n:'Liquid AI',s:'Lq',ac:'#0ea5e9',cc:'🇺🇸 USA',t:'open',u:'https://www.liquid.ai',tl:'Small, fast foundation models built for on-device use.',
- models:['*LFM2 (on-device)','LFM2-VL'],chat:[],coding:[],cli:[],assistant:[],orch:[],infra:['LEAP (on-device SDK)']},
+ models:['*LFM2 (on-device)','LFM2-VL'],chat:['Liquid Playground'],coding:[],cli:[],assistant:[],orch:[],infra:['LEAP (on-device SDK)']},
 {id:'reka',n:'Reka',s:'Rk',ac:'#8b5cf6',cc:'🇺🇸 USA',t:'closed',u:'https://reka.ai',tl:'Multimodal models with a research-lab pedigree.',
  models:['*Reka Flash','Reka Core'],chat:['Reka Space'],coding:[],cli:[],assistant:[],orch:[],infra:['Reka API']},
 {id:'sakana',n:'Sakana AI',s:'Sk',ac:'#ef4444',cc:'🇯🇵 Japan',t:'mixed',u:'https://sakana.ai',tl:'Nature-inspired research: evolutionary model merging and AI scientists.',
@@ -308,9 +317,9 @@ const CO=[
 {id:'kuaishou',n:"Kuaishou",s:'Ku',ac:'#ff5000',cc:'🇨🇳 China',t:'closed',u:'https://www.kuaishou.com',tl:"Short-video giant behind the Kling video models and KAT coding models.",
  models:['*Kling (video generation)','KAT-Dev (coding model)'],chat:['Kling AI app'],coding:[],cli:[],assistant:[],orch:[],infra:[]},
 {id:'tii',n:"TII (Falcon)",s:'Ti',ac:'#c8102e',cc:'🇦🇪 UAE',t:'open',u:'https://www.tii.ae',tl:"Abu Dhabi research institute behind the open Falcon models.",
- models:['*Falcon (open-weights LLMs)'],chat:[],coding:[],cli:[],assistant:[],orch:[],infra:[]},
+ models:['*Falcon (open-weights LLMs)'],chat:['*Falcon Chat'],coding:[],cli:[],assistant:[],orch:[],infra:[]},
 {id:'mbzuai',n:"MBZUAI / G42",s:'Mb',ac:'#0f766e',cc:'🇦🇪 UAE',t:'open',u:'https://mbzuai.ac.ae',tl:"UAE university and lab behind K2 Think and Jais.",
- models:['*K2 Think (open reasoning model)','Jais (Arabic-English LLM)'],chat:[],coding:[],cli:[],assistant:[],orch:[],infra:[]},
+ models:['*K2 Think (open reasoning model)','Jais (Arabic-English LLM)'],chat:['*K2 Think chat','Jais Chat'],coding:[],cli:[],assistant:[],orch:[],infra:[]},
 {id:'lgai',n:"LG AI Research",s:'Lg',ac:'#a50034',cc:'🇰🇷 South Korea',t:'open',u:'https://www.lgresearch.ai',tl:"LG's AI lab behind the EXAONE models.",
  models:['*EXAONE (LLM family)'],chat:[],coding:[],cli:[],assistant:[],orch:[],infra:[]},
 {id:'upstage',n:"Upstage",s:'Up',ac:'#7c3aed',cc:'🇰🇷 South Korea',t:'closed',u:'https://www.upstage.ai',tl:"Korean lab behind the Solar models and Document Parse.",
@@ -793,6 +802,73 @@ LINKS2.push(["elevenlabs",/^ElevenLabs API/,"https://elevenlabs.io/docs"],
 ["baseten",/^Baseten Inference/,"https://docs.baseten.co"],
 ["pinecone",/^Pinecone \(/,"https://docs.pinecone.io"],
 ["warp",/^Warp \(/,"https://docs.warp.dev"]);
+const HFT=[
+["openai",/^Whisper/,"https://huggingface.co/openai/whisper-large-v3"],
+["openai",/^gpt-oss/,"https://huggingface.co/openai/gpt-oss-120b"],
+["google",/^Gemma/,"https://huggingface.co/google/models?search=gemma"],
+["microsoft",/^VibeVoice/,"https://huggingface.co/microsoft/VibeVoice-1.5B"],
+["microsoft",/^Phi/,"https://huggingface.co/microsoft/models?search=phi"],
+["xai",/^Grok 2\.5/,"https://huggingface.co/xai-org/grok-2"],
+["meta",/^DINOv3/,"https://huggingface.co/facebook/models?search=dinov3"],
+["meta",/^V-JEPA 2/,"https://huggingface.co/facebook/models?search=vjepa2"],
+["meta",/^SAM 3/,"https://huggingface.co/facebook/sam3"],
+["meta",/^Llama/,"https://huggingface.co/meta-llama"],
+["mistral",/^Voxtral/,"https://huggingface.co/mistralai/models?search=voxtral"],
+["deepseek",/^Janus/,"https://huggingface.co/deepseek-ai/Janus-Pro-7B"],
+["deepseek",/^DeepSeek-OCR/,"https://huggingface.co/deepseek-ai/DeepSeek-OCR"],
+["deepseek",/^R1/,"https://huggingface.co/deepseek-ai/DeepSeek-R1"],
+["alibaba",/^Qwen-Image/,"https://huggingface.co/Qwen/Qwen-Image"],
+["alibaba",/^Qwen3-Coder/,"https://huggingface.co/Qwen/models?search=qwen3-coder"],
+["alibaba",/^Qwen3\.8/,"https://huggingface.co/Qwen/models?search=qwen3.8"],
+["alibaba",/^Qwen3\.6/,"https://huggingface.co/Qwen/models?search=qwen3.6"],
+["alibaba",/^Qwen-VL/,"https://huggingface.co/Qwen/models?search=omni"],
+["alibaba",/^Wan/,"https://huggingface.co/Wan-AI"],
+["moonshot",/^Kimi Linear/,"https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Instruct"],
+["moonshot",/^Kimi-Audio/,"https://huggingface.co/moonshotai/Kimi-Audio-7B-Instruct"],
+["moonshot",/^Kimi-VL/,"https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct"],
+["zhipu",/^CogAgent/,"https://huggingface.co/zai-org/models?search=cogagent"],
+["zhipu",/^CogVideoX/,"https://huggingface.co/zai-org/CogVideoX-5b"],
+["zhipu",/^GLM/,"https://huggingface.co/zai-org"],
+["minimax",/^MiniMax/,"https://huggingface.co/MiniMaxAI"],
+["bytedance",/^UI-TARS/,"https://huggingface.co/ByteDance-Seed/models?search=ui-tars"],
+["bytedance",/^Seed-OSS/,"https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct"],
+["baidu",/^ERNIE/,"https://huggingface.co/baidu"],
+["tencent",/^(Hunyuan|HunyuanVideo)/,"https://huggingface.co/tencent"],
+["apple",/^OpenELM/,"https://huggingface.co/apple/OpenELM"],
+["nvidia",/^Parakeet/,"https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2"],
+["nvidia",/^Isaac GR00T/,"https://huggingface.co/nvidia/models?search=gr00t"],
+["nvidia",/^Cosmos/,"https://huggingface.co/nvidia/models?search=cosmos"],
+["perplexity",/^R1-1776/,"https://huggingface.co/perplexity-ai"],
+["ibm",/^Granite/,"https://huggingface.co/ibm-granite"],
+["nous",/^Hermes/,"https://huggingface.co/NousResearch"],
+["hf",/^SmolLM/,"https://huggingface.co/HuggingFaceTB"],
+["ai21",/^Jamba/,"https://huggingface.co/ai21labs"],
+["samsung",/^TRM/,"https://huggingface.co/SamsungSAILMontreal/models?search="],
+["stability",/^Stable Video/,"https://huggingface.co/stabilityai/models?search=stable-video-diffusion"],
+["stability",/^Stable Audio/,"https://huggingface.co/stabilityai/stable-audio-open-1.0"],
+["bfl",/^FLUX\.1/,"https://huggingface.co/black-forest-labs/FLUX.1-dev"],
+["ai2",/^OLMo/,"https://huggingface.co/allenai/models?search=olmo"],
+["ai2",/^Molmo/,"https://huggingface.co/allenai/models?search=molmo"],
+["ai2",/^T/,"https://huggingface.co/allenai/models?search=tulu"],
+["reka",/^Reka Flash/,"https://huggingface.co/RekaAI"],
+["jetbrains",/^Mellum/,"https://huggingface.co/JetBrains/Mellum-4b-base"],
+["servicenow",/^Apriel/,"https://huggingface.co/ServiceNow-AI"],
+["databricks",/^DBRX/,"https://huggingface.co/databricks"],
+["snowflake",/^Arctic Embed/,"https://huggingface.co/Snowflake/models?search=arctic-embed"],
+["alephalpha",/^Pharia/,"https://huggingface.co/Aleph-Alpha"],
+["sarvam",/^Sarvam/,"https://huggingface.co/sarvamai/sarvam-m"],
+["stepfun",/^Step/,"https://huggingface.co/stepfun-ai"],
+["kuaishou",/^KAT/,"https://huggingface.co/Kwaipilot"],
+["tii",/^Falcon/,"https://huggingface.co/tiiuae"],
+["mbzuai",/^K2 Think/,"https://huggingface.co/LLM360/K2-Think"],
+["mbzuai",/^Jais/,"https://huggingface.co/inceptionai"],
+["lgai",/^EXAONE/,"https://huggingface.co/LGAI-EXAONE"],
+["kyutai",/^Moshi/,"https://huggingface.co/kyutai/moshiko-pytorch-bf16"],
+["kyutai",/^Unmute/,"https://huggingface.co/kyutai"],
+["hcompany",/^Holo/,"https://huggingface.co/Hcompany"],
+["physint",/^π0/,"https://huggingface.co/lerobot/pi0_base"],
+["sesame",/^CSM/,"https://huggingface.co/sesame/csm-1b"]];
+const hfFor=(t,c)=>{const x=HFT.find(l=>l[0]===c.id&&l[1].test(t));return x?x[2]:null};
 const ghFor=(t,c)=>{const x=GH.find(l=>l[0]===c.id&&l[1].test(t));return x?x[2]:null};
 const linkFor=(t,c)=>{if(c&&c.id==='salesforce'&&/^Atlas/.test(t))return null;for(const [r,u] of LINKS)if(r.test(t))return u;const x=c&&LINKS2.find(l=>l[0]===c.id&&l[1].test(t));return x?x[2]:null};
 const ROWDOM={anthropic:'anthropic.com',google:'deepmind.google',xai:'x.ai'};
@@ -1039,6 +1115,8 @@ CATS.push(["Robotics & embodied AI",[]]);CATS.find(g=>g[0]=="Robotics & embodied
 CO.find(c=>c.id==='nvidia').infra.push('Isaac GR00T (robot model, open)');CO.find(c=>c.id==='google').models.push('Gemini Robotics');
 Object.assign(DESC,{"nvidia|Isaac GR00T (robot model, open)":"Nvidia's open foundation model for humanoid robot skills.","google|Gemini Robotics":"Gemini-based models that let robots see, reason and act."});
 LINKS2.push(["nvidia",/^Isaac GR00T/,"https://github.com/NVIDIA/Isaac-GR00T"],["google",/^Gemini Robotics/,"https://deepmind.google/models/gemini-robotics/"]);
+Object.assign(DESC,{"tii|Falcon Chat":"TII's free chat service for talking to the Falcon models.","mbzuai|K2 Think chat":"MBZUAI's web chat for the K2 Think reasoning model.","mbzuai|Jais Chat":"Web chat for the Jais Arabic-English models from MBZUAI and Inception.","liquid|Liquid Playground":"Web playground to chat with Liquid's LFM models."});
+LINKS2.push(["tii",/^Falcon Chat/,"https://chat.falconllm.tii.ae/auth?redirect=%2F"],["mbzuai",/^K2 Think chat/,"https://www.k2think.ai/chat"],["mbzuai",/^Jais Chat/,"https://jaischat.ai"],["liquid",/^Liquid Playground/,"https://playground.liquid.ai"]);
 const catOf=c=>(CATS.find(g=>g[1].includes(c.id))||['Other'])[0];
 const ctry=c=>c.cc.replace(/^\S+\s*/,'');
 const short=t=>{let x=t.split(/\s*[(:—]\s*|\s+-\s+/)[0].trim()||t;if(x.length>30)x=x.slice(0,28).trim()+'…';return x};
@@ -1055,8 +1133,11 @@ function chip(p,c,k){
   const ds=DESC[c.id+'|'+p.t];
   const at=`tabindex="0" aria-label="${esc(short(p.t)+(ds?' — '+ds:''))}" data-key="${esc(c.id+'|'+p.t)}" data-co="${esc(c.n)}" data-l="${esc(L)}" data-t="${esc(p.t)}" style="--c:${KC[k]}"`;
   const main=/^https?:\/\//.test(u||'')?`<a class="${cls}" href="${esc(u)}" target="_blank" rel="noopener" ${at}>${ic}${hl(short(p.t))}</a>`:`<span class="${cls}" ${at}>${ic}${hl(short(p.t))}</span>`;
-  const g=ghFor(p.t.replace(/^[*~]+/,''),c);
-  return g&&g!==u?`<span class="cw">${main}<a class="gh" href="${esc(g)}" target="_blank" rel="noopener" aria-label="Source: ${esc(short(p.t))}" title="Source repo / weights">${/huggingface/.test(g)?'🤗':'⌥'}</a></span>`:main;
+  const raw=p.t.replace(/^[*~]+/,''),g0=ghFor(raw,c),isHF=x=>/huggingface\.co/.test(x||'');
+  const g=isHF(g0)?null:g0,hf=hfFor(raw,c)||(isHF(g0)?g0:null);
+  const ic2=(x,sym,lab)=>x&&x!==u?`<a class="gh" href="${esc(x)}" target="_blank" rel="noopener" aria-label="${lab}: ${esc(short(p.t))}" title="${lab}">${sym}</a>`:'';
+  const extra=ic2(g,'⌥','Source repo')+ic2(hf,'🤗','Hugging Face');
+  return extra?`<span class="cw">${main}${extra}</span>`:main;
 }
 function render(){
   const q=st.q;
@@ -1071,22 +1152,22 @@ function render(){
     const on=st.pin===c.id?' on':'';
     return `<div class="r" role="row"><div class="rh${on}" role="rowheader"><a class="logo" style="--ac:${c.ac}" href="${esc(c.u)}" target="_blank" rel="noopener" aria-label="${esc(c.n)} website" title="${esc(c.n)} website"><i>${esc(c.s)}</i><img src="${((ROWDOM[c.id]||DOM[c.id])?fav(ROWDOM[c.id]||DOM[c.id]):'')}" alt="" loading="lazy" onload="this.previousSibling.remove()" onerror="this.remove()"></a><button type="button" class="co rowhov${on}" data-id="${esc(c.id)}" style="--ac:${c.ac}" aria-pressed="${st.pin===c.id}"><span><b>${esc(c.n)}</b></span></button></div><div class="cell mc${on}" role="cell"><button type="button" data-cat="${esc(catOf(c))}">${esc(catOf(c))}</button></div><div class="cell mc${on}" role="cell"><button type="button" data-ctry="${esc(ctry(c))}">${flag(c)} ${esc(ctry(c))}</button></div>`+
     COLS.map(l=>{const items=V(c,l.k).map(parse).sort((a,b)=>b.hot-a.hot);
-      return `<div class="cell${on}" role="cell">${items.length?items.map(p=>chip(p,c,l.k)).join(''):'<span class="none">—</span>'}</div>`}).join('')+'</div>';
+      return `<div class="cell${on}${items.length?'':' empty'}" role="cell" data-lab="${esc(l.n)}" style="--c:${KC[l.k]}">${items.length?items.map(p=>chip(p,c,l.k)).join(''):'<span class="none">—</span>'}</div>`}).join('')+'</div>';
   }).join('');
   if(!list.length)h+='<div style="grid-column:1/-1;padding:30px;color:var(--mute)">No match.</div>';
   const g=$('#grid');g.style.gridTemplateColumns=`170px 128px 104px repeat(${COLS.length},minmax(150px,1fr))`;g.innerHTML=h;
-  $('#colbar').innerHTML='<span>Columns:</span>'+COLS_ALL.map(l=>`<button type="button" data-col="${l.k}" aria-pressed="${st.cols.has(l.k)}">${esc(l.n)}</button>`).join('');g.classList.toggle('pin',!!st.pin);
+  g.classList.toggle('pin',!!st.pin);
   if(fid&&$('#'+fid))$('#'+fid).focus({preventScroll:true});
   document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===st.sort)));
 }
 document.addEventListener('click',e=>{
-  const cb=e.target.closest('[data-col]');if(cb){const k=cb.dataset.col;st.cols.has(k)?st.cols.delete(k):st.cols.add(k);render();const b=document.querySelector(`[data-col="${k}"]`);b&&b.focus({preventScroll:true});return}
   const s=e.target.closest('#seg button');if(s){st.sort=s.dataset.s;render();return}
   const fc=e.target.closest('[data-cat]'),fy=e.target.closest('[data-ctry]');if(fc){st.cat=st.cat===fc.dataset.cat?'all':fc.dataset.cat;render();const b=document.querySelector(`[data-cat="${CSS.escape(fc.dataset.cat)}"]`);b&&b.focus({preventScroll:true});return}if(fy){st.ctry=st.ctry===fy.dataset.ctry?'all':fy.dataset.ctry;render();const b=document.querySelector(`[data-ctry="${CSS.escape(fy.dataset.ctry)}"]`);b&&b.focus({preventScroll:true});return}
   const c=e.target.closest('.co');if(c){st.pin=st.pin===c.dataset.id?null:c.dataset.id;render();const b=document.querySelector(`.co[data-id="${CSS.escape(c.dataset.id)}"]`);b&&b.focus({preventScroll:true})}
 });
 document.addEventListener('change',e=>{if(e.target.id==='fcat'){st.cat=e.target.value;render()}if(e.target.id==='fctry'){st.ctry=e.target.value;render()}});
 $('#q').addEventListener('input',e=>{st.q=e.target.value.trim().toLowerCase();render()});
+if(/[?&]cards/.test(location.search))document.body.classList.add('print');
 const tip=$('#tip');
 function showTip(ch){
   const t=ch.dataset.t,dsc=DESC[ch.dataset.key]||'';

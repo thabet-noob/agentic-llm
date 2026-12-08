@@ -21,7 +21,7 @@ Open either HTML file in a browser. There is no build step and no server is need
 Company and product data is embedded in each HTML file, so edit them directly:
 
 - `one-pager.html`: `LAYERS` and `CO` (companies and products), `CATS` (categories), `DESC` (hover descriptions), `LINKS`/`LINKS2` (product URLs), `GH` (source-repo / Hugging Face icon links), `WEIGHTS` (explicit open/closed overrides), `ROUTES` (which products land in the derived columns), `DOM` (logo domain per company, required for each new company) and `ICONS` (per-product logo overrides).
-- `agentic-club.pdf`: the full matrix (all columns) as one long page. Regenerate with `node scripts/make-pdf.js agentic-club.pdf` (needs `puppeteer-core` and Chrome; edit the Chrome path in the script if needed).
+- `agentic-club.pdf`: the full matrix (all columns) as one long page. Card layout, no sideways scrolling. Regenerate with `node scripts/make-pdf.js agentic-club.pdf`; the same layout is at `one-pager.html?cards` (needs `puppeteer-core` and Chrome; edit the Chrome path in the script if needed).
 - Product markers: `*` marks a flagship product and `~` marks an unconfirmed one (shown faded and italic).
 
 ## Caveats
