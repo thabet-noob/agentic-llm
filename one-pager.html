@@ -22,7 +22,7 @@ h1 small{display:block;font-size:13px;font-weight:400;color:var(--mute);letter-s
 .seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 .key{display:flex;gap:14px;color:var(--mute);font-size:12px;align-items:center}
 .key .p{display:inline-flex;align-items:center;gap:5px}
-.board{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.board{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:clip}.r{display:contents}
 .grid{display:grid;grid-template-columns:170px 128px 104px repeat(8,minmax(0,1fr))}
 .hd{position:sticky;top:0;z-index:5;padding:10px 10px 8px;background:var(--card);border-bottom:2px solid var(--ink)}
 .hd b{display:flex;align-items:center;gap:6px;font-size:13px}
@@ -59,7 +59,7 @@ mark{background:#fde68a;color:inherit;border-radius:3px}
 .rowhov:hover{background:#00000006}
 footer{margin-top:14px;color:var(--mute);font-size:12px}
 footer a{color:inherit}
-@media(max-width:1100px){.grid{grid-template-columns:140px 120px 100px repeat(8,230px)}.board{overflow-x:auto}}
+@media(max-width:1100px){.grid{grid-template-columns:140px 120px 100px repeat(8,230px)}.board{overflow:auto;max-height:85vh}}
 </style>
 </head>
 <body>
@@ -71,7 +71,7 @@ footer a{color:inherit}
    <input id="q" type="search" placeholder="Search a product or company…" aria-label="Search">
   </div>
  </div>
- <div class="board"><div class="grid" id="grid"></div></div>
+ <div class="board"><div class="grid" id="grid" role="table" aria-label="AI companies by layer"></div></div>
  <footer>Snapshot Nov 30, 2026 · <a href="ai-landscape.html">Detailed cards</a></footer>
 </div>
 <div class="tip" id="tip"></div>
@@ -394,7 +394,9 @@ const LINKS=[
  [/^Apple Foundation Models/,'https://developer.apple.com/documentation/foundationmodels'],[/^Sonar \(/,'https://docs.perplexity.ai'],
  [/^AI Agent node/,'https://docs.n8n.io/build/integrate-ai']
 ];
-const linkFor=t=>{for(const [r,u] of LINKS)if(r.test(t))return u;return null};
+const linkFor=(t,c)=>{if(c&&c.id==='salesforce'&&/^Atlas/.test(t))return null;for(const [r,u] of LINKS)if(r.test(t))return u;return null};
+const ICON_OVR=[['llamaindex',/./,'llamaindex.ai'],['openclaw',/./,'openclaw.ai'],['n8n',/MCP/,'n8n.io'],['salesforce',/Atlas/,'salesforce.com']];
+const iconOf=(t,c)=>{const o=ICON_OVR.find(x=>x[0]===c.id&&x[1].test(t));return o?o[2]:iconFor(t)};
 Object.assign(DOM,{ai21:'ai21.com',samsung:'samsung.com',stability:'stability.ai',bfl:'bfl.ai',midjourney:'midjourney.com',runway:'runwayml.com',elevenlabs:'elevenlabs.io',ai2:'allenai.org',liquid:'liquid.ai',reka:'reka.ai',sakana:'sakana.ai',replit:'replit.com',lovable:'lovable.dev',vercel:'vercel.com',bolt:'bolt.new',jetbrains:'jetbrains.com',sourcegraph:'sourcegraph.com',warp:'warp.dev',zed:'zed.dev',poolside:'poolside.ai',salesforce:'salesforce.com',servicenow:'servicenow.com',databricks:'databricks.com',snowflake:'snowflake.com',adobe:'adobe.com',notion:'notion.so',groq:'groq.com',cerebras:'cerebras.ai',together:'together.ai',fireworks:'fireworks.ai',crewai:'crewai.com',llamaindex:'llamaindex.ai',pydantic:'pydantic.dev'});
 ICONS.push([/AI21|Jamba|Maestro/,'ai21.com'],[/Gauss|Galaxy AI|Bixby|SmartThings/,'samsung.com'],[/Stable (Diffusion|Video|Audio)|Stability/,'stability.ai'],[/FLUX|BFL/,'bfl.ai'],[/Midjourney/,'midjourney.com'],[/Gen-4|Act-Two|Aleph|Runway/,'runwayml.com'],[/Eleven|Scribe|ElevenReader/,'elevenlabs.io'],[/OLMo|Molmo|Tülu/,'allenai.org'],[/LFM2|LEAP/,'liquid.ai'],[/Reka/,'reka.ai'],[/AI Scientist|Shinka/,'sakana.ai'],[/Replit/,'replit.com'],[/Lovable/,'lovable.dev'],[/^v0|AI SDK/,'vercel.com'],[/Bolt/,'bolt.new'],[/Junie|Mellum|Koog/,'jetbrains.com'],[/^Amp|Cody/,'sourcegraph.com'],[/Warp/,'warp.dev'],[/Zed/,'zed.dev'],[/Malibu|Poolside/,'poolside.ai'],[/Agentforce|Einstein|Slack/,'salesforce.com'],[/Now Assist|AI Agent Orchestrator|Apriel/,'servicenow.com'],[/Agent Bricks|Mosaic|DBRX/,'databricks.com'],[/Cortex|Snowflake|Arctic/,'snowflake.com'],[/Firefly|Acrobat/,'adobe.com'],[/Notion/,'notion.so'],[/Groq/,'groq.com'],[/Cerebras/,'cerebras.ai'],[/Together/,'together.ai'],[/Fireworks/,'fireworks.ai'],[/CrewAI/,'crewai.com'],[/LlamaIndex|LlamaCloud|LlamaParse/,'llamaindex.ai'],[/Pydantic|Logfire/,'pydantic.dev']);
 const OPEN_RX=/open|Gemma|\bPhi\b|Llama|gpt-oss|OLMo|Molmo|Tülu|LFM|Jamba|Mellum|Apriel|Arctic|DBRX|Hermes|Nemotron|Granite|MiMo|SmolLM|Mistral Small|Ministral|Devstral|Voxtral|Qwen3\.8-27B|Qwen3\.6|Qwen-VL|FLUX\.1 \[dev\]|Stable (Diffusion|Audio|Video)|Evolutionary|Transformer²|Aya/i;
@@ -427,26 +429,28 @@ $('#seg').innerHTML=Object.entries(SORTS).map(([k,v])=>`<button type="button" da
 const dropFail=`this.remove()`;
 function hl(t){const q=st.q;if(!q)return esc(t);const i=t.toLowerCase().indexOf(q);return i<0?esc(t):esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+q.length))+'</mark>'+esc(t.slice(i+q.length))}
 function chip(p,c,k){
-  const u=linkFor(p.t)||c.u;
-  const d=iconFor(p.t)||(/^(\+|None|Works|Reaches|Hub:)|compatible/.test(p.t)?null:DOM[c.id]);
+  const u=linkFor(p.t,c)||c.u;
+  const d=iconOf(p.t,c)||(/^(\+|None|Works|Reaches|Hub:)|compatible/.test(p.t)?null:DOM[c.id]);
   const ic=d?`<img src="${fav(d)}" alt="" loading="lazy" onerror="this.remove()">`:`<span class="dotf">${esc(p.t[0]||'')}</span>`;
   const cls=`chip ${p.un?'un':''}`;
   const L=(COLS.find(x=>x.k===k)||{}).n||'';
-  const at=`data-key="${esc(c.id+'|'+p.t)}" data-co="${esc(c.n)}" data-l="${esc(L)}" data-t="${esc(p.t)}" style="--c:${KC[k]}"`;
+  const ds=DESC[c.id+'|'+p.t];
+  const at=`tabindex="0" aria-label="${esc(short(p.t)+(ds?' — '+ds:''))}" data-key="${esc(c.id+'|'+p.t)}" data-co="${esc(c.n)}" data-l="${esc(L)}" data-t="${esc(p.t)}" style="--c:${KC[k]}"`;
   return /^https?:\/\//.test(u||'')?`<a class="${cls}" href="${esc(u)}" target="_blank" rel="noopener" ${at}>${ic}${hl(short(p.t))}</a>`:`<span class="${cls}" ${at}>${ic}${hl(short(p.t))}</span>`;
 }
 function render(){
   const q=st.q;
   const list=CO.filter(c=>(st.cat==='all'||catOf(c)===st.cat)&&(st.ctry==='all'||ctry(c)===st.ctry)).filter(c=>!q||c.n.toLowerCase().includes(q)||LAYERS.some(l=>(c[l.k]||[]).some(s=>s.toLowerCase().includes(q)))).sort(SORTS[st.sort][1]);
+  if(st.pin&&!list.some(c=>c.id===st.pin))st.pin=null;
   const cats=CATS.map(g=>g[0]),ctrs=[...new Set(CO.map(ctry))].sort((a,b)=>CO.filter(c=>ctry(c)===b).length-CO.filter(c=>ctry(c)===a).length||a.localeCompare(b));
   const sel=(id,all,opts,cur)=>`<select id="${id}" aria-label="Filter by ${all}" class="${cur!=='all'?'act':''}"><option value="all">All</option>${opts.map(o=>`<option ${o===cur?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
   const fid=document.activeElement&&document.activeElement.id;
-  let h='<div class="hd"><b style="--c:#14161c">Company</b><span>'+list.length+' shown</span></div><div class="hd"><b style="--c:#14161c">Category</b>'+sel('fcat','categories',cats,st.cat)+'</div><div class="hd"><b style="--c:#14161c">Country</b>'+sel('fctry','countries',ctrs,st.ctry)+'</div>'+COLS.map(l=>`<div class="hd" style="--c:${KC[l.k]}"><b>${esc(l.n)}</b><span>${esc(l.d)}</span></div>`).join('');
+  let h='<div class="r" role="row"><div class="hd" role="columnheader"><b style="--c:#14161c">Company</b><span>'+list.length+' shown</span></div><div class="hd" role="columnheader"><b style="--c:#14161c">Category</b>'+sel('fcat','categories',cats,st.cat)+'</div><div class="hd" role="columnheader"><b style="--c:#14161c">Country</b>'+sel('fctry','countries',ctrs,st.ctry)+'</div>'+COLS.map(l=>`<div class="hd" role="columnheader" style="--c:${KC[l.k]}"><b>${esc(l.n)}</b><span>${esc(l.d)}</span></div>`).join('')+'</div>';
   h+=list.map(c=>{
     const on=st.pin===c.id?' on':'';
-    return `<button type="button" class="co rowhov${on}" data-id="${esc(c.id)}" style="--ac:${c.ac}" aria-pressed="${st.pin===c.id}"><span class="logo"><i>${esc(c.s)}</i><img src="${(DOM[c.id]?fav(DOM[c.id]):'')}" alt="" loading="lazy" onload="this.previousSibling.remove()" onerror="this.remove()"></span><span><b>${esc(c.n)}</b></span></button><div class="cell mc${on}"><button type="button" data-cat="${esc(catOf(c))}">${esc(catOf(c))}</button></div><div class="cell mc${on}"><button type="button" data-ctry="${esc(ctry(c))}">${flag(c)} ${esc(ctry(c))}</button></div>`+
+    return `<div class="r" role="row"><div class="r" role="rowheader"><button type="button" class="co rowhov${on}" data-id="${esc(c.id)}" style="--ac:${c.ac}" aria-pressed="${st.pin===c.id}"><span class="logo"><i>${esc(c.s)}</i><img src="${(DOM[c.id]?fav(DOM[c.id]):'')}" alt="" loading="lazy" onload="this.previousSibling.remove()" onerror="this.remove()"></span><span><b>${esc(c.n)}</b></span></button></div><div class="cell mc${on}" role="cell"><button type="button" data-cat="${esc(catOf(c))}">${esc(catOf(c))}</button></div><div class="cell mc${on}" role="cell"><button type="button" data-ctry="${esc(ctry(c))}">${flag(c)} ${esc(ctry(c))}</button></div>`+
     COLS.map(l=>{const items=(c[l.k]||[]).map(parse).sort((a,b)=>b.hot-a.hot);
-      return `<div class="cell${on}">${items.length?items.map(p=>chip(p,c,l.k)).join(''):'<span class="none">—</span>'}</div>`}).join('');
+      return `<div class="cell${on}" role="cell">${items.length?items.map(p=>chip(p,c,l.k)).join(''):'<span class="none">—</span>'}</div>`}).join('')+'</div>';
   }).join('');
   if(!list.length)h+='<div style="grid-column:1/-1;padding:30px;color:var(--mute)">No match.</div>';
   const g=$('#grid');g.innerHTML=h;g.classList.toggle('pin',!!st.pin);
@@ -455,20 +459,22 @@ function render(){
 }
 document.addEventListener('click',e=>{
   const s=e.target.closest('#seg button');if(s){st.sort=s.dataset.s;render();return}
-  const fc=e.target.closest('[data-cat]'),fy=e.target.closest('[data-ctry]');if(fc){st.cat=st.cat===fc.dataset.cat?'all':fc.dataset.cat;render();return}if(fy){st.ctry=st.ctry===fy.dataset.ctry?'all':fy.dataset.ctry;render();return}
+  const fc=e.target.closest('[data-cat]'),fy=e.target.closest('[data-ctry]');if(fc){st.cat=st.cat===fc.dataset.cat?'all':fc.dataset.cat;render();const b=document.querySelector(`[data-cat="${CSS.escape(fc.dataset.cat)}"]`);b&&b.focus({preventScroll:true});return}if(fy){st.ctry=st.ctry===fy.dataset.ctry?'all':fy.dataset.ctry;render();const b=document.querySelector(`[data-ctry="${CSS.escape(fy.dataset.ctry)}"]`);b&&b.focus({preventScroll:true});return}
   const c=e.target.closest('.co');if(c){st.pin=st.pin===c.dataset.id?null:c.dataset.id;render();const b=document.querySelector(`.co[data-id="${CSS.escape(c.dataset.id)}"]`);b&&b.focus({preventScroll:true})}
 });
 document.addEventListener('change',e=>{if(e.target.id==='fcat'){st.cat=e.target.value;render()}if(e.target.id==='fctry'){st.ctry=e.target.value;render()}});
 $('#q').addEventListener('input',e=>{st.q=e.target.value.trim().toLowerCase();render()});
 const tip=$('#tip');
-document.addEventListener('mouseover',e=>{
-  const ch=e.target.closest('.chip');if(!ch){tip.style.opacity=0;return}
+function showTip(ch){
   const t=ch.dataset.t,dsc=DESC[ch.dataset.key]||'';
   const detail=short(t)!==t?`<i>${esc(t)}</i>`:'';
   tip.innerHTML=`<b>${esc(short(t))}</b><small>${esc(ch.dataset.co)} · ${esc(ch.dataset.l)}</small>${esc(dsc)||'No description yet.'}${detail}`;
   tip.style.opacity=1;
-});
-document.addEventListener('mousemove',e=>{const w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.min(e.clientX+14,innerWidth-w-8)+'px';tip.style.top=(e.clientY+16+h>innerHeight?e.clientY-h-12:e.clientY+16)+'px'});
+}
+document.addEventListener('mouseover',e=>{const ch=e.target.closest('.chip');if(!ch){tip.style.opacity=0;return}showTip(ch)});
+document.addEventListener('focusin',e=>{const ch=e.target.closest&&e.target.closest('.chip');if(!ch)return;showTip(ch);const r=ch.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+'px';tip.style.top=(r.bottom+8+h>innerHeight?r.top-h-8:r.bottom+8)+'px'});
+document.addEventListener('focusout',e=>{if(e.target.closest&&e.target.closest('.chip'))tip.style.opacity=0});
+document.addEventListener('mousemove',e=>{if(tip.style.opacity!=='1')return;const w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.min(e.clientX+14,innerWidth-w-8)+'px';tip.style.top=(e.clientY+16+h>innerHeight?e.clientY-h-12:e.clientY+16)+'px'});
 document.documentElement.addEventListener('mouseleave',()=>{tip.style.opacity=0});
 render();
 </script>
