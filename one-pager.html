@@ -51,6 +51,9 @@ h1 small{display:block;font-size:13px;font-weight:400;color:var(--mute);letter-s
 .mc button{border:0;background:none;padding:0;text-align:left;cursor:pointer;color:inherit;font-size:12px;line-height:1.25}
 .mc button:hover{text-decoration:underline}
 a.chip{text-decoration:none}
+.cw{display:inline-flex;align-items:center;gap:2px}
+a.gh{font-size:10px;color:var(--mut,#6b7280);text-decoration:none;padding:1px 3px;border-radius:5px;line-height:1}
+a.gh:hover,a.gh:focus-visible{background:#e5e7eb;color:#111}
 a.chip:hover{text-decoration:underline;color:var(--c)}
 a.chip:hover{background:color-mix(in srgb,var(--c) 22%,#fff)}
 mark{background:#fde68a;color:inherit;border-radius:3px}
@@ -398,7 +401,7 @@ const LINKS=[
  [/^Xcode/,'https://developer.apple.com/documentation/xcode/setting-up-coding-intelligence'],[/^Antigravity$/,'https://antigravity.google'],
  [/^Claude Code Desktop|^Claude Code on iOS/,'https://claude.com/product/claude-code'],[/^Claude Code on the web/,'https://claude.ai/code'],
  [/^Claude Code for VS Code/,'https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code'],[/^Claude Code for JetBrains/,'https://plugins.jetbrains.com/plugin/27310-claude-code-beta-'],
- [/^Claude Code in Slack/,'https://code.claude.com/docs/en/github-actions'],
+ [/^Claude Code in Slack/,'https://code.claude.com/docs/en/slack'],
  [/^Codex in the ChatGPT desktop app/,'https://learn.chatgpt.com/docs/app'],[/^Codex cloud/,'https://learn.chatgpt.com/docs/web'],[/^Codex IDE extension/,'https://learn.chatgpt.com/docs/codex/ide'],
  [/^Antigravity App/,'https://antigravity.google/product/antigravity-2'],[/^Antigravity IDE/,'https://antigravity.google/product/antigravity-ide'],
  [/^Antigravity CLI/,'https://antigravity.google/product/antigravity-cli'],[/^Antigravity SDK/,'https://antigravity.google/product/antigravity-sdk'],[/^Antigravity web app/,'https://antigravity.google.com'],
@@ -462,7 +465,7 @@ const LINKS=[
  [/^Transformers/,'https://huggingface.co/docs/transformers'],[/^hf CLI/,'https://huggingface.co/docs/huggingface_hub/guides/cli'],[/^SmolLM/,'https://huggingface.co/HuggingFaceTB'],
  [/^Bugbot/,'https://cursor.com/bugbot'],[/^Devin API/,'https://docs.devin.ai'],[/^DeepWiki/,'https://deepwiki.com'],
  [/^Agent Communication Protocol/,'https://agentcommunicationprotocol.dev'],[/^Atropos/,'https://github.com/NousResearch/atropos'],
- [/^Alibaba Cloud Model Studio/,'https://www.alibabacloud.com/en/product/modelstudio'],[/^Qwen3\.8-27B/,'https://github.com/QwenLM/Qwen3.8'],
+ [/^Alibaba Cloud Model Studio/,'https://www.alibabacloud.com/en/product/modelstudio'],[/^Qwen3\.8-27B/,'https://github.com/QwenLM'],
  [/^Codestral/,'https://mistral.ai/news/codestral'],[/^Voxtral/,'https://mistral.ai/news/voxtral'],
  [/^Apple Foundation Models/,'https://developer.apple.com/documentation/foundationmodels'],[/^Sonar \(/,'https://docs.perplexity.ai'],
  [/^AI Agent node/,'https://docs.n8n.io/build/integrate-ai']
@@ -623,6 +626,74 @@ const LINKS2=[
  ['sarvam',/^Sarvam-M/,'https://huggingface.co/sarvamai/sarvam-m'],
  ['stepfun',/^Step-3/,'https://github.com/stepfun-ai/Step3']
 ];
+const GH=[
+["anthropic",/^Claude Code CLI/,"https://github.com/anthropics/claude-code"],
+["anthropic",/^Claude Agent SDK/,"https://github.com/anthropics/claude-agent-sdk-python"],
+["anthropic",/^MCP/,"https://github.com/modelcontextprotocol"],
+["openai",/^Agents SDK/,"https://github.com/openai/openai-agents-python"],
+["openai",/^gpt-oss/,"https://github.com/openai/gpt-oss"],
+["google",/^Gemini CLI/,"https://github.com/google-gemini/gemini-cli"],
+["google",/^Agent Development Kit/,"https://github.com/google/adk-python"],
+["google",/^A2A/,"https://github.com/a2aproject/A2A"],
+["google",/^Gemma/,"https://ai.google.dev/gemma"],
+["google",/^Gemini API/,"https://ai.google.dev/gemini-api/docs"],
+["microsoft",/^Microsoft Agent Framework/,"https://github.com/microsoft/agent-framework"],
+["microsoft",/^VS Code/,"https://github.com/microsoft/vscode"],
+["meta",/^Llama \(/,"https://github.com/meta-llama/llama-models"],
+["mistral",/^La Plateforme/,"https://docs.mistral.ai"],
+["mistral",/^(Devstral|Ministral|Mistral Small)/,"https://huggingface.co/mistralai"],
+["mistral",/^Mistral Vibe CLI/,"https://github.com/mistralai/mistral-vibe"],
+["deepseek",/^(DeepSeek V4|V4\.1)/,"https://huggingface.co/deepseek-ai"],
+["deepseek",/^R1/,"https://github.com/deepseek-ai/DeepSeek-R1"],
+["moonshot",/^Kimi K/,"https://huggingface.co/moonshotai"],
+["zhipu",/^GLM/,"https://github.com/zai-org"],
+["minimax",/^MiniMax M/,"https://github.com/MiniMax-AI"],
+["bytedance",/^Coze$/,"https://github.com/coze-dev/coze-studio"],
+["bytedance",/^Trae CLI/,"https://github.com/bytedance/trae-agent"],
+["bytedance",/^Doubao Seed/,"https://huggingface.co/ByteDance-Seed"],
+["baidu",/^ERNIE 4\.5/,"https://github.com/PaddlePaddle/ERNIE"],
+["tencent",/^Hunyuan/,"https://github.com/Tencent-Hunyuan"],
+["amazon",/^Strands/,"https://github.com/strands-agents/sdk-python"],
+["nvidia",/^NeMo Agent Toolkit/,"https://github.com/NVIDIA/NeMo-Agent-Toolkit"],
+["nvidia",/^Nemotron/,"https://huggingface.co/nvidia"],
+["cohere",/^(Command A|Aya)/,"https://huggingface.co/CohereLabs"],
+["ibm",/^Granite 4/,"https://github.com/ibm-granite"],
+["ibm",/^BeeAI/,"https://github.com/i-am-bee/beeai-framework"],
+["xiaomi",/^MiMo/,"https://huggingface.co/XiaomiMiMo"],
+["nous",/^Hermes models/,"https://huggingface.co/NousResearch"],
+["langchain",/^LangGraph/,"https://github.com/langchain-ai/langgraph"],
+["langchain",/^LangChain$/,"https://docs.langchain.com"],
+["n8n",/^Visual workflow canvas/,"https://github.com/n8n-io/n8n"],
+["hf",/^Transformers/,"https://github.com/huggingface/transformers"],
+["hf",/^hf CLI/,"https://github.com/huggingface/huggingface_hub"],
+["hf",/^SmolLM/,"https://github.com/huggingface/smollm"],
+["ai2",/^OLMo/,"https://github.com/allenai/OLMo"],
+["ai2",/^Tülu/,"https://github.com/allenai/open-instruct"],
+["ai2",/^Molmo/,"https://github.com/allenai/molmo"],
+["liquid",/^LFM2/,"https://huggingface.co/LiquidAI"],
+["bfl",/^FLUX\.1 \[dev\]/,"https://github.com/black-forest-labs/flux"],
+["stability",/^Stable Diffusion 3\.5/,"https://huggingface.co/stabilityai/stable-diffusion-3.5-large"],
+["sakana",/^The AI Scientist/,"https://github.com/SakanaAI/AI-Scientist"],
+["vercel",/^AI SDK/,"https://github.com/vercel/ai"],
+["zed",/^Zed editor/,"https://github.com/zed-industries/zed"],
+["databricks",/^MLflow/,"https://github.com/mlflow/mlflow"],
+["databricks",/^Unity Catalog/,"https://github.com/unitycatalog/unitycatalog"],
+["pydantic",/^Pydantic AI/,"https://github.com/pydantic/pydantic-ai"],
+["pydantic",/^Logfire/,"https://github.com/pydantic/logfire"],
+["weaviate",/^Weaviate \(/,"https://github.com/weaviate/weaviate"],
+["langfuse",/^Langfuse/,"https://github.com/langfuse/langfuse"]
+];
+LINKS2.push(["elevenlabs",/^ElevenLabs API/,"https://elevenlabs.io/docs"],
+["openrouter",/^OpenRouter/,"https://openrouter.ai/docs"],
+["exa",/^Exa \(/,"https://docs.exa.ai"],
+["modal",/^Modal \(/,"https://modal.com/docs"],
+["together",/^Together Inference/,"https://docs.together.ai"],
+["fireworks",/^Fireworks Inference/,"https://docs.fireworks.ai"],
+["groq",/^Groq API/,"https://console.groq.com/docs"],
+["baseten",/^Baseten Inference/,"https://docs.baseten.co"],
+["pinecone",/^Pinecone \(/,"https://docs.pinecone.io"],
+["warp",/^Warp \(/,"https://docs.warp.dev"]);
+const ghFor=(t,c)=>{const x=GH.find(l=>l[0]===c.id&&l[1].test(t));return x?x[2]:null};
 const linkFor=(t,c)=>{if(c&&c.id==='salesforce'&&/^Atlas/.test(t))return null;for(const [r,u] of LINKS)if(r.test(t))return u;const x=c&&LINKS2.find(l=>l[0]===c.id&&l[1].test(t));return x?x[2]:null};
 const ICON_OVR=[['llamaindex',/./,'llamaindex.ai'],['openclaw',/./,'openclaw.ai'],['n8n',/MCP/,'n8n.io'],['salesforce',/Atlas/,'salesforce.com']];
 const iconOf=(t,c)=>{const o=ICON_OVR.find(x=>x[0]===c.id&&x[1].test(t));return o?o[2]:iconFor(t)};
@@ -720,7 +791,9 @@ function chip(p,c,k){
   const L=(COLS.find(x=>x.k===k)||{}).n||'';
   const ds=DESC[c.id+'|'+p.t];
   const at=`tabindex="0" aria-label="${esc(short(p.t)+(ds?' — '+ds:''))}" data-key="${esc(c.id+'|'+p.t)}" data-co="${esc(c.n)}" data-l="${esc(L)}" data-t="${esc(p.t)}" style="--c:${KC[k]}"`;
-  return /^https?:\/\//.test(u||'')?`<a class="${cls}" href="${esc(u)}" target="_blank" rel="noopener" ${at}>${ic}${hl(short(p.t))}</a>`:`<span class="${cls}" ${at}>${ic}${hl(short(p.t))}</span>`;
+  const main=/^https?:\/\//.test(u||'')?`<a class="${cls}" href="${esc(u)}" target="_blank" rel="noopener" ${at}>${ic}${hl(short(p.t))}</a>`:`<span class="${cls}" ${at}>${ic}${hl(short(p.t))}</span>`;
+  const g=ghFor(p.t.replace(/^[*~]+/,''),c);
+  return g&&g!==u?`<span class="cw">${main}<a class="gh" href="${esc(g)}" target="_blank" rel="noopener" aria-label="Source: ${esc(short(p.t))}" title="Source repo / weights">${/huggingface/.test(g)?'🤗':'⌥'}</a></span>`:main;
 }
 function render(){
   const q=st.q;
