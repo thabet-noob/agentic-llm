@@ -36,6 +36,21 @@ body.print .cell:not(.mc){order:3;flex:1 1 230px;min-width:230px;border-top:1px 
 body.print .cell.empty{display:none}
 body.print .cell:not(.mc):before{content:attr(data-lab);flex-basis:100%;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--c);margin-bottom:2px}
 body.print .chip{font-size:13px}
+@media(max-width:760px){
+h1{font-size:34px}h1 small{font-size:15px}.tools{margin-left:0;width:100%}.tools input{min-width:0;flex:1 1 100%}.seg{flex-wrap:wrap}
+.page{max-width:none}.board{overflow:visible;max-height:none;border:0;background:none}
+.grid{display:block!important}
+.grid .r{display:flex;flex-wrap:wrap;align-items:stretch;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:0 0 12px;overflow:hidden}
+.grid .r:first-child{display:none}
+.grid .r:nth-child(even) .rh,.grid .r:nth-child(even) .cell{background:var(--card)}
+.rh{position:static;flex:1 1 100%;border:0;padding:10px 12px;font-size:16px}
+.cell.mc{flex:1 1 auto;border:0;padding:4px 12px 8px;font-size:12.5px}
+.r:before{content:"";order:2;flex-basis:100%;height:0}
+.cell:not(.mc){order:3;flex:1 1 100%;min-width:0;border:0;border-top:1px solid var(--line);align-content:flex-start;padding:8px 12px 10px}
+.cell.empty{display:none}
+.cell:not(.mc):before{content:attr(data-lab);flex-basis:100%;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--c);margin-bottom:2px}
+.chip{font-size:13.5px}
+}
 .board{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:visible}
 body.pdf .hd,body.pdf .rh{position:static}
 body.pdf footer .dl{display:none}
@@ -68,6 +83,7 @@ a.logo:hover,a.logo:focus-visible{outline:2px solid var(--ink);outline-offset:2p
 .tip b{display:block;font-size:13px;margin-bottom:1px}
 .tip small{display:block;color:#9aa1b5;margin-bottom:5px;font-size:11px}
 .tip i{display:block;margin-top:6px;color:#9aa1b5;font-size:11px}
+button.srt{margin-left:auto;border:0;background:none;cursor:pointer;color:#9aa0ab;font-size:11px;line-height:1;padding:3px 4px;border-radius:4px}button.srt:hover{background:#eceef2;color:var(--ink)}button.srt.on{color:var(--ink);background:#eceef2}
 .hd select{width:100%;margin-top:4px;border:1px solid var(--line);border-radius:8px;padding:4px 6px;background:var(--card);font-size:12px;color:var(--ink)}
 .hd select.act{border-color:var(--ink);background:#fffbe8;font-weight:600}
 .mc{font-size:12px;color:var(--ink);align-items:center}
@@ -515,6 +531,8 @@ const CO=[
  models:['*Tri-21B'],chat:[],coding:[],cli:[],assistant:[],orch:[],infra:[]},
 {id:'zyphra',n:"Zyphra",s:'Zy',ac:'#f59e0b',cc:'🇺🇸 USA',t:'open',u:'https://www.zyphra.com',tl:"Lab building efficient open models.",
  models:['*Zamba / ZAYA'],chat:[],coding:[],cli:[],assistant:[],orch:[],infra:[]},
+{id:'earendil',n:"Earendil · Pi",s:'Pi',ac:'#111827',cc:'🇦🇹 Austria',t:'closed',u:'https://pi.dev',tl:"Vienna-based company behind Pi, a minimal open-source coding-agent harness.",
+ models:[],chat:[],coding:[],cli:['*Pi (coding agent CLI)'],assistant:[],orch:['Pi packages & extensions','Pi SDK & RPC mode'],infra:[]},
 ];
 
 
@@ -1974,10 +1992,15 @@ GH.push(["zyphra",/^Zonos$/,"https://github.com/Zyphra/Zonos"]);
 Object.assign(DESC,{"apodex|Apodex-1.1-mini (35B open weights)":"Open-weights 35B research-agent model from Apodex, built for step-by-step verified reasoning.","apodex|Apodex-1.0 SFT (0.8B / 2B / 4B)":"Small open SFT checkpoints of the Apodex 1.0 research agent."});
 LINKS2.push(["apodex",/^Apodex-1\.1-mini/,"https://huggingface.co/apodex/Apodex-1.1-mini"],["apodex",/^Apodex-1\.0 SFT/,"https://huggingface.co/apodex/Apodex-1.0-4B-SFT"]);
 HFT.push(["apodex",/^Apodex-1\.1-mini/,"https://huggingface.co/apodex/Apodex-1.1-mini"],["apodex",/^Apodex-1\.0 SFT/,"https://huggingface.co/apodex/Apodex-1.0-4B-SFT"],["apodex",/./,"https://huggingface.co/apodex"]);
+Object.assign(DESC,{"earendil|Pi (coding agent CLI)":"Minimal, open-source terminal coding agent harness with 15+ model providers and tree-structured sessions.","earendil|Pi packages & extensions":"Extensions, skills, prompt templates and themes you bundle and share via npm or git to customize Pi.","earendil|Pi SDK & RPC mode":"Programmatic interfaces (RPC and SDK) for embedding Pi in other tools, for example OpenClaw."});
+Object.assign(DOM,{"earendil":"pi.dev"});
+LINKS2.push(["earendil",/^Pi packages/,"https://pi.dev/packages"],["earendil",/^Pi SDK/,"https://github.com/earendil-works/pi/tree/main/packages/coding-agent#programmatic-usage"]);
+GH.push(["earendil",/^Pi /,"https://github.com/earendil-works/pi"]);
+CATS.find(g=>g[0]=="Coding tools")[1].push("earendil");
 const catOf=c=>(CATS.find(g=>g[1].includes(c.id))||['Other'])[0];
 const ctry=c=>c.cc.replace(/^\S+\s*/,'');
 const short=t=>{let x=t.split(/\s*[(:—]\s*|\s+-\s+/)[0].trim()||t;if(x.length>30)x=x.slice(0,28).trim()+'…';return x};
-let st={sort:'size',q:'',pin:null,cat:'all',ctry:'all',cols:new Set(COLS_ALL.map(l=>l.k).filter(k=>!OPTIONAL.includes(k)))};
+let st={sort:'size',sc:null,sd:1,q:'',pin:null,cat:'all',ctry:'all',cols:new Set(COLS_ALL.map(l=>l.k).filter(k=>!OPTIONAL.includes(k)))};
 $('#seg').innerHTML=Object.entries(SORTS).map(([k,v])=>`<button type="button" data-s="${k}">${v[0]}</button>`).join('');
 const dropFail=`this.remove()`;
 function hl(t){const q=st.q;if(!q)return esc(t);const i=t.toLowerCase().indexOf(q);return i<0?esc(t):esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+q.length))+'</mark>'+esc(t.slice(i+q.length))}
@@ -1996,18 +2019,21 @@ function chip(p,c,k){
   const extra=ic2(g,'⌥','Source repo')+ic2(hf,'🤗','Hugging Face');
   return extra?`<span class="cw">${main}${extra}</span>`:main;
 }
-function fitPage(n){const pg=document.querySelector('.board');if(document.body.classList.contains('pdf')){pg.style.zoom='';return}const need=402+n*118;const w=innerWidth-40;pg.style.zoom=w<need?Math.max(.3,w/need):''}
+function fitPage(n){const pg=document.querySelector('.board');if(document.body.classList.contains('pdf')){pg.style.zoom='';return}if(innerWidth<=760){pg.style.zoom='';return}const need=402+n*118;const w=innerWidth-40;pg.style.zoom=w<need?Math.max(.3,w/need):''}
 addEventListener('resize',()=>fitPage(visCols().length));
 function render(){
   const q=st.q;
   HFT.forEach(([id,,u])=>{const m=u.match(/^https:\/\/huggingface\.co\/([^\/]+)/);if(m&&!HFORG[id])HFORG[id]=m[0]});
   CO.forEach(route);const COLS=visCols();
   const list=CO.filter(c=>(st.cat==='all'||catOf(c)===st.cat)&&(st.ctry==='all'||ctry(c)===st.ctry)).filter(c=>!q||c.n.toLowerCase().includes(q)||COLS.some(l=>V(c,l.k).some(s=>s.toLowerCase().includes(q)))).sort(SORTS[st.sort][1]);
+  if(st.sc){const k=st.sc,d=st.sd,nm=s=>parse(s).t.toLowerCase(),key=c=>k==='n'?c.n.toLowerCase():k==='cat'?catOf(c).toLowerCase():k==='ctry'?ctry(c).toLowerCase():(V(c,k).map(nm).sort()[0]||null);
+    list.sort((a,b)=>{const x=key(a),y=key(b);if(x===y)return a.n.localeCompare(b.n);if(x===null)return 1;if(y===null)return -1;return d*x.localeCompare(y)})}
   if(st.pin&&!list.some(c=>c.id===st.pin))st.pin=null;
   const cats=CATS.map(g=>g[0]),ctrs=[...new Set(CO.map(ctry))].sort((a,b)=>CO.filter(c=>ctry(c)===b).length-CO.filter(c=>ctry(c)===a).length||a.localeCompare(b));
+  const sb=k=>`<button type="button" class="srt${st.sc===k?' on':''}" data-sc="${k}" aria-label="Sort A to Z" title="Sort A–Z / Z–A / off">${st.sc===k?(st.sd>0?'▲':'▼'):'⇅'}</button>`;
   const sel=(id,all,opts,cur)=>`<select id="${id}" aria-label="Filter by ${all}" class="${cur!=='all'?'act':''}"><option value="all">All</option>${opts.map(o=>`<option ${o===cur?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
   const fid=document.activeElement&&document.activeElement.id;
-  let h='<div class="r" role="row"><div class="hd first" role="columnheader"><b style="--c:#14161c">Company</b></div><div class="hd" role="columnheader"><b style="--c:#14161c">Category</b>'+sel('fcat','categories',cats,st.cat)+'</div><div class="hd" role="columnheader"><b style="--c:#14161c">Country</b>'+sel('fctry','countries',ctrs,st.ctry)+'</div>'+COLS.map(l=>`<div class="hd" role="columnheader" tabindex="0" data-hn="${esc(l.n)}" data-hd="${esc(l.d)}" style="--c:${KC[l.k]}"><b>${esc(l.n)}</b></div>`).join('')+'</div>';
+  let h='<div class="r" role="row"><div class="hd first" role="columnheader"><b style="--c:#14161c">Company'+sb('n')+'</b></div><div class="hd" role="columnheader"><b style="--c:#14161c">Category'+sb('cat')+'</b>'+sel('fcat','categories',cats,st.cat)+'</div><div class="hd" role="columnheader"><b style="--c:#14161c">Country'+sb('ctry')+'</b>'+sel('fctry','countries',ctrs,st.ctry)+'</div>'+COLS.map(l=>`<div class="hd" role="columnheader" tabindex="0" data-hn="${esc(l.n)}" data-hd="${esc(l.d)}" style="--c:${KC[l.k]}"><b>${esc(l.n)}${sb(l.k)}</b></div>`).join('')+'</div>';
   h+=list.map((c,i)=>{
     const on=st.pin===c.id?' on':'';
     return `<div class="r" role="row"><div class="rh${on}" role="rowheader"><span class="num">${i+1}</span><a class="logo" style="--ac:${c.ac}" href="${esc(c.u)}" target="_blank" rel="noopener" aria-label="${esc(c.n)} website" title="${esc(c.n)} website"><i>${esc(c.s)}</i><img src="${((ROWDOM[c.id]||DOM[c.id])?fav(ROWDOM[c.id]||DOM[c.id]):'')}" alt="" loading="lazy" onload="this.previousSibling.remove()" onerror="this.remove()"></a><button type="button" class="co rowhov${on}" data-id="${esc(c.id)}" style="--ac:${c.ac}" aria-pressed="${st.pin===c.id}"><span><b>${esc(c.n)}</b></span></button></div><div class="cell mc${on}" role="cell"><button type="button" data-cat="${esc(catOf(c))}">${esc(catOf(c))}</button></div><div class="cell mc${on}" role="cell"><button type="button" data-ctry="${esc(ctry(c))}">${flag(c)} ${esc(ctry(c))}</button></div>`+
@@ -2021,7 +2047,8 @@ function render(){
   document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===st.sort)));
 }
 document.addEventListener('click',e=>{
-  const s=e.target.closest('#seg button');if(s){st.sort=s.dataset.s;render();return}
+  const sr=e.target.closest('.srt');if(sr){const k=sr.dataset.sc;if(st.sc!==k){st.sc=k;st.sd=1}else if(st.sd===1)st.sd=-1;else{st.sc=null;st.sd=1}render();const b=document.querySelector(`.srt[data-sc="${k}"]`);b&&b.focus({preventScroll:true});return}
+  const s=e.target.closest('#seg button');if(s){st.sort=s.dataset.s;st.sc=null;render();return}
   const fc=e.target.closest('[data-cat]'),fy=e.target.closest('[data-ctry]');if(fc){st.cat=st.cat===fc.dataset.cat?'all':fc.dataset.cat;render();const b=document.querySelector(`[data-cat="${CSS.escape(fc.dataset.cat)}"]`);b&&b.focus({preventScroll:true});return}if(fy){st.ctry=st.ctry===fy.dataset.ctry?'all':fy.dataset.ctry;render();const b=document.querySelector(`[data-ctry="${CSS.escape(fy.dataset.ctry)}"]`);b&&b.focus({preventScroll:true});return}
   const c=e.target.closest('.co');if(c){st.pin=st.pin===c.dataset.id?null:c.dataset.id;render();const b=document.querySelector(`.co[data-id="${CSS.escape(c.dataset.id)}"]`);b&&b.focus({preventScroll:true})}
 });
