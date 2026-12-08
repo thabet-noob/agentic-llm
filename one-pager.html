@@ -10,7 +10,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
 button,input{font:inherit;color:inherit}
-.page{max-width:1760px;margin:0 auto;padding:22px 24px 40px}
+.page{margin:0 auto;padding:22px 24px 40px}
 .top{display:flex;gap:20px;align-items:flex-end;flex-wrap:wrap;margin-bottom:14px}
 h1{margin:0;font-size:30px;letter-spacing:-.03em;line-height:1}
 h1 small{display:block;font-size:13px;font-weight:400;color:var(--mute);letter-spacing:0;margin-top:6px}
@@ -35,7 +35,8 @@ body.print .cell:not(.mc){order:3;flex:1 1 230px;min-width:230px;border-top:1px 
 body.print .cell.empty{display:none}
 body.print .cell:not(.mc):before{content:attr(data-lab);flex-basis:100%;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--c);margin-bottom:2px}
 body.print .chip{font-size:13px}
-.board{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:auto;max-height:calc(100vh - 16px)}
+.board{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:visible}
+body.pdf .hd,body.pdf .rh{position:static}
 .rh{display:flex;align-items:center;position:sticky;left:0;z-index:3;background:var(--card);border-bottom:1px solid var(--line);padding-left:10px;--ac:#111}
 .rh .co{flex:1;height:100%;border-bottom:0;padding-left:9px}
 a.logo{text-decoration:none;cursor:pointer;border-radius:6px}
@@ -50,15 +51,15 @@ a.logo:hover,a.logo:focus-visible{outline:2px solid var(--ink);outline-offset:2p
 .co{display:flex;gap:9px;align-items:center;padding:7px 10px;border-bottom:1px solid var(--line);background:none;border-top:0;border-left:0;border-right:0;text-align:left;cursor:pointer}
 .co b{display:block;line-height:1.1;font-size:13px}
 .co small{color:var(--mute);font-size:11px}
-.logo{position:relative;flex:none;width:30px;height:30px;border-radius:0;display:grid;place-items:center;background:transparent;color:var(--ac);font-weight:700;font-size:10.5px;overflow:visible}
+.logo{position:relative;flex:none;width:22px;height:22px;border-radius:0;display:grid;place-items:center;background:transparent;color:var(--ac);font-weight:700;font-size:8px;overflow:visible}
 .logo i{font-style:normal}
 .logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:transparent;padding:0}
 .cell{padding:6px 8px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 5px;align-content:center;align-items:center;border-left:1px solid var(--line)}
 .cell .none{color:#cfd1d8}
 .chip{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:var(--ink);line-height:1.2;background:#fff;border:1px solid var(--line);border-radius:7px;padding:2px 7px 2px 3px}
 .chip.un{font-style:italic;opacity:.75}
-.chip img{width:16px;height:16px;border-radius:4px;object-fit:contain;background:#fff;flex:none}
-.chip .dotf{width:16px;height:16px;border-radius:4px;background:var(--c);color:#fff;font-size:9px;display:grid;place-items:center;flex:none}
+.chip img{width:12px;height:12px;border-radius:4px;object-fit:contain;background:#fff;flex:none}
+.chip .dotf{width:12px;height:12px;border-radius:3px;background:var(--c);color:#fff;font-size:7px;display:grid;place-items:center;flex:none}
 .tip{position:fixed;z-index:50;pointer-events:none;background:#14161c;color:#fff;border-radius:10px;padding:9px 12px;max-width:300px;font-size:12.5px;line-height:1.4;opacity:0;transition:opacity .08s;box-shadow:0 8px 28px #0004}
 .tip b{display:block;font-size:13px;margin-bottom:1px}
 .tip small{display:block;color:#9aa1b5;margin-bottom:5px;font-size:11px}
@@ -1139,6 +1140,8 @@ function chip(p,c,k){
   const extra=ic2(g,'⌥','Source repo')+ic2(hf,'🤗','Hugging Face');
   return extra?`<span class="cw">${main}${extra}</span>`:main;
 }
+function fitPage(n){const pg=document.querySelector('.page');if(document.body.classList.contains('pdf')){pg.style.zoom='';return}const need=402+n*150+36;pg.style.zoom=innerWidth<need?Math.max(.3,innerWidth/need):''}
+addEventListener('resize',()=>fitPage(visCols().length));
 function render(){
   const q=st.q;
   CO.forEach(route);const COLS=visCols();
@@ -1155,7 +1158,7 @@ function render(){
       return `<div class="cell${on}${items.length?'':' empty'}" role="cell" data-lab="${esc(l.n)}" style="--c:${KC[l.k]}">${items.length?items.map(p=>chip(p,c,l.k)).join(''):'<span class="none">—</span>'}</div>`}).join('')+'</div>';
   }).join('');
   if(!list.length)h+='<div style="grid-column:1/-1;padding:30px;color:var(--mute)">No match.</div>';
-  const g=$('#grid');g.style.gridTemplateColumns=`170px 128px 104px repeat(${COLS.length},minmax(150px,1fr))`;g.innerHTML=h;
+  const g=$('#grid');g.style.gridTemplateColumns=`170px 128px 104px repeat(${COLS.length},minmax(150px,1fr))`;g.innerHTML=h;fitPage(COLS.length);
   g.classList.toggle('pin',!!st.pin);
   if(fid&&$('#'+fid))$('#'+fid).focus({preventScroll:true});
   document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===st.sort)));
