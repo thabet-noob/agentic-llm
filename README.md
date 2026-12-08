@@ -1,6 +1,6 @@
 # The Agentic Club
 
-A static, dependency-free map of the AI landscape: who builds what, across 61 companies and the layers of the stack (models, agents, coding tools, infrastructure, orchestration and more).
+A static, dependency-free map of the AI landscape: who builds what, across 80 companies and the layers of the stack (closed and open-weights models, chat apps, coding tools, CLIs, assistants, orchestrators and infrastructure).
 
 **Live site:** https://thabet-noob.github.io/agentic-llm/
 
@@ -20,7 +20,7 @@ Open either HTML file in a browser. There is no build step and no server is need
 
 Company and product data is embedded in each HTML file, so edit them directly:
 
-- `one-pager.html`: `LAYERS` and `CO` (companies and products), `CATS` (categories), `DESC` (hover descriptions), `LINKS` (product URLs).
+- `one-pager.html`: `LAYERS` and `CO` (companies and products), `CATS` (categories), `DESC` (hover descriptions), `LINKS` (product URLs), `DOM` (logo domain per company, required for each new company) and `ICONS` (per-product logo overrides).
 - Product markers: `*` marks a flagship product and `~` marks an unconfirmed one (shown faded and italic).
 
 ## Caveats
