@@ -15,9 +15,9 @@ const data=await pg.evaluate(()=>{
  const mk=c=>{const items=[];
   COLS_ALL.forEach(l=>V(c,l.k).map(parse).sort((a,b)=>b.hot-a.hot).forEach(q=>{
    const d=document.createElement('div');d.innerHTML=chip(q,c,l.k);
-   const m=d.querySelector('.chip'),im=m.querySelector('img');
+   const m=d.querySelector('.chip'),im=m.querySelector('img'),hfa=m.querySelector('a.hfl'),tx=m.querySelector('a.tx');
    const gh=[...d.querySelectorAll('a.gh')].map(a=>({h:a.href,t:a.title}));
-   items.push({n:short(q.t),full:q.t,hot:q.hot,un:q.un,k:l.k,href:m.getAttribute('href')||'',img:im?im.getAttribute('src'):'',gh,desc:DESC[c.id+'|'+q.t]||''})}));
+   items.push({n:short(q.t),full:q.t,hot:q.hot,un:q.un,k:l.k,href:(tx||m).getAttribute('href')||'',hf:hfa?hfa.href:'',img:im?im.getAttribute('src'):'',gh,desc:DESC[c.id+'|'+q.t]||''})}));
   const dm=ROWDOM[c.id]||DOM[c.id];
   return{id:c.id,n:c.n,u:c.u,logo:dm?fav(dm):'',s:c.s,flag:flag(c),ctry:ctry(c),items}};
  CATS.forEach(g=>{const cos=g[1].map(id=>CO.find(c=>c.id===id)).filter(Boolean);cos.forEach(c=>seen.add(c.id));cats.push({cat:g[0],cos:cos.map(mk)})});
@@ -27,7 +27,8 @@ const L=Object.fromEntries(data.layers.map(l=>[l.k,l]));
 let nco=0,nit=0;
 const chipHtml=i=>{const l=L[i.k];
  const tag=i.href?'a':'span';
- const main=`<${tag} class="it${i.hot?' hot':''}${i.un?' un':''}" data-k="${i.k}" style="--c:${l.c}" ${i.href?`href="${esc(i.href)}" target="_blank" rel="noopener"`:''} title="${esc(l.n+' — '+i.full+(i.desc?': '+i.desc:''))}">${i.img?`<img src="${esc(i.img)}" alt="" loading="lazy" onerror="this.remove()">`:''}${esc(i.n)}</${tag}>`;
+ const img=i.img?`<img src="${esc(i.img)}" alt="" loading="lazy" onerror="this.remove()">`:'';
+ const main=i.hf?`<span class="it${i.hot?' hot':''}${i.un?' un':''}" data-k="${i.k}" style="--c:${l.c}" title="${esc(l.n+' — '+i.full+(i.desc?': '+i.desc:''))}"><a class="hl" href="${esc(i.hf)}" target="_blank" rel="noopener" title="Hugging Face">${img}</a>${i.href?`<a class="tx" href="${esc(i.href)}" target="_blank" rel="noopener">${esc(i.n)}</a>`:esc(i.n)}</span>`:`<${tag} class="it${i.hot?' hot':''}${i.un?' un':''}" data-k="${i.k}" style="--c:${l.c}" ${i.href?`href="${esc(i.href)}" target="_blank" rel="noopener"`:''} title="${esc(l.n+' — '+i.full+(i.desc?': '+i.desc:''))}">${i.img?`<img src="${esc(i.img)}" alt="" loading="lazy" onerror="this.remove()">`:''}${esc(i.n)}</${tag}>`;
  const ex=i.gh.map(g=>`<a class="x" data-k="${i.k}" href="${esc(g.h)}" target="_blank" rel="noopener" title="${esc(g.t)}: ${esc(i.n)}">${/huggingface/.test(g.h)?'🤗':'⌥'}</a>`).join('');
  return ex?`<span class="w">${main}${ex}</span>`:main};
 const head=c=>`<a class="lg" href="${esc(c.u)}" target="_blank" rel="noopener" title="${esc(c.n)} website"><i>${esc(c.s)}</i>${c.logo?`<img src="${esc(c.logo)}" alt="" onload="this.previousSibling.remove()" onerror="this.remove()">`:''}</a><a class="cn" href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.n)}</a><span class="fl" title="${esc(c.ctry)}">${esc(c.flag)}</span>`;
@@ -59,7 +60,7 @@ h1{margin:0;font-size:24px;letter-spacing:-.03em}.sub{color:var(--mute);margin:4
 .it{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;line-height:1.15;color:var(--ink);text-decoration:none;background:#fafaf7;border:1px solid var(--line);border-left:3px solid var(--c);border-radius:4px;padding:1px 4px;max-width:100%}
 a.it:hover{background:#fffbe8;border-color:var(--ink);border-left-color:var(--c)}
 .it img{width:11px;height:11px;border-radius:2px;object-fit:contain;flex:none}
-.it.hot{font-weight:600}.it.un{font-style:italic;opacity:.7}
+.it a{color:inherit;text-decoration:none;display:inline-flex;align-items:center}.it .tx:hover{text-decoration:underline}.it.hot{font-weight:600}.it.un{font-style:italic;opacity:.7}
 .w{display:inline-flex;align-items:center;gap:1px}.x{font-size:9px;text-decoration:none;color:var(--mute);padding:0 1px;line-height:1}.x:hover{background:#e5e7eb;border-radius:3px}
 .hide{display:none!important}
 /* matrix */

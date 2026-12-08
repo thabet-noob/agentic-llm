@@ -36,7 +36,7 @@ body.print .cell:not(.mc){order:3;flex:1 1 230px;min-width:230px;border-top:1px 
 body.print .cell.empty{display:none}
 body.print .cell:not(.mc):before{content:attr(data-lab);flex-basis:100%;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--c);margin-bottom:2px}
 body.print .chip{font-size:13px}
-@media(max-width:760px){
+@media(max-width:1024px){
 h1{font-size:34px}h1 small{font-size:15px}.tools{margin-left:0;width:100%}.tools input{min-width:0;flex:1 1 100%}.seg{flex-wrap:wrap}
 .page{max-width:none}.board{overflow:visible;max-height:none;border:0;background:none}
 .grid{display:block!important}
@@ -88,7 +88,7 @@ button.srt{margin-left:auto;border:0;background:none;cursor:pointer;color:#9aa0a
 .mc{font-size:12px;color:var(--ink);align-items:center}
 .mc button{border:0;background:none;padding:0;text-align:left;cursor:pointer;color:inherit;font-size:12px;line-height:1.25}
 .mc button:hover{text-decoration:underline}
-a.chip{text-decoration:none}
+a.chip{text-decoration:none}.chip a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:4px}.chip .tx:hover{text-decoration:underline;color:var(--c)}.chip .hfl{cursor:pointer}.chip .hfl:hover img{outline:2px solid #ffd21e;outline-offset:1px}
 .cw{display:inline-flex;align-items:center;gap:2px}
 a.gh{font-size:10px;color:var(--mut,#6b7280);text-decoration:none;padding:1px 3px;border-radius:5px;line-height:1}
 a.gh:hover,a.gh:focus-visible{background:#e5e7eb;color:#111}
@@ -2011,14 +2011,15 @@ function chip(p,c,k){
   const L=(COLS_ALL.find(x=>x.k===k)||{}).n||'';
   const ds=DESC[c.id+'|'+p.t];
   const at=`tabindex="0" aria-label="${esc(short(p.t)+(ds?' — '+ds:''))}" data-key="${esc(c.id+'|'+p.t)}" data-co="${esc(c.n)}" data-l="${esc(L)}" data-t="${esc(p.t)}" style="--c:${KC[k]}"`;
-  const main=/^https?:\/\//.test(u||'')?`<a class="${cls}" href="${esc(u)}" target="_blank" rel="noopener" ${at}>${ic}${hl(short(p.t))}</a>`:`<span class="${cls}" ${at}>${ic}${hl(short(p.t))}</span>`;
   const raw=p.t.replace(/^[*~]+/,''),g0=ghFor(raw,c),isHF=x=>/huggingface\.co/.test(x||'');
   const isM=(k==='mopen'||(k==='media'&&isOpen(c,raw))),g=isHF(g0)?null:g0,hf=isM?(hfFor(raw,c)||(isHF(g0)?g0:null)||HFORG[c.id]||null):null;
-  const ic2=(x,sym,lab)=>x&&(x!==u||sym==='🤗')?`<a class="gh" href="${esc(x)}" target="_blank" rel="noopener" aria-label="${lab}: ${esc(short(p.t))}" title="${lab}">${sym}</a>`:'';
-  const extra=ic2(g,'⌥','Source repo')+ic2(hf,'🤗','Hugging Face');
+  const web=/^https?:\/\//.test(u||''),txt=hl(short(p.t));
+  const main=hf?`<span class="${cls}" ${at}><a class="hfl" href="${esc(hf)}" target="_blank" rel="noopener" title="Hugging Face" aria-label="Hugging Face: ${esc(short(p.t))}">${ic}</a>${web?`<a class="tx" href="${esc(u)}" target="_blank" rel="noopener">${txt}</a>`:`<span class="tx">${txt}</span>`}</span>`:web?`<a class="${cls}" href="${esc(u)}" target="_blank" rel="noopener" ${at}>${ic}${txt}</a>`:`<span class="${cls}" ${at}>${ic}${txt}</span>`;
+  const ic2=(x,sym,lab)=>x&&x!==u?`<a class="gh" href="${esc(x)}" target="_blank" rel="noopener" aria-label="${lab}: ${esc(short(p.t))}" title="${lab}">${sym}</a>`:'';
+  const extra=ic2(g,'⌥','Source repo');
   return extra?`<span class="cw">${main}${extra}</span>`:main;
 }
-function fitPage(n){const pg=document.querySelector('.board');if(document.body.classList.contains('pdf')){pg.style.zoom='';return}if(innerWidth<=760){pg.style.zoom='';return}const need=402+n*118;const w=innerWidth-40;pg.style.zoom=w<need?Math.max(.3,w/need):''}
+function fitPage(n){const pg=document.querySelector('.board');if(document.body.classList.contains('pdf')){pg.style.zoom='';return}if(innerWidth<=1024){pg.style.zoom='';return}const need=402+n*118+24;const w=innerWidth-40;pg.style.zoom=w<need?Math.max(.3,w/need):''}
 addEventListener('resize',()=>fitPage(visCols().length));
 function render(){
   const q=st.q;
