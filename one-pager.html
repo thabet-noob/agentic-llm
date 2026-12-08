@@ -1249,7 +1249,7 @@ function render(){
     const on=st.pin===c.id?' on':'';
     return `<div class="r" role="row"><div class="rh${on}" role="rowheader"><a class="logo" style="--ac:${c.ac}" href="${esc(c.u)}" target="_blank" rel="noopener" aria-label="${esc(c.n)} website" title="${esc(c.n)} website"><i>${esc(c.s)}</i><img src="${((ROWDOM[c.id]||DOM[c.id])?fav(ROWDOM[c.id]||DOM[c.id]):'')}" alt="" loading="lazy" onload="this.previousSibling.remove()" onerror="this.remove()"></a><button type="button" class="co rowhov${on}" data-id="${esc(c.id)}" style="--ac:${c.ac}" aria-pressed="${st.pin===c.id}"><span><b>${esc(c.n)}</b></span></button></div><div class="cell mc${on}" role="cell"><button type="button" data-cat="${esc(catOf(c))}">${esc(catOf(c))}</button></div><div class="cell mc${on}" role="cell"><button type="button" data-ctry="${esc(ctry(c))}">${flag(c)} ${esc(ctry(c))}</button></div>`+
     COLS.map(l=>{const items=V(c,l.k).map(parse).sort((a,b)=>b.hot-a.hot);
-      return `<div class="cell${on}${items.length?'':' empty'}" role="cell" data-lab="${esc(l.n)}" style="--c:${KC[l.k]}">${items.length?items.map(p=>chip(p,c,l.k)).join(''):'<span class="none">—</span>'}</div>`}).join('')+'</div>';
+      return `<div class="cell${on}${items.length?'':' empty'}" role="cell" data-lab="${esc(l.n)}" style="--c:${KC[l.k]}">${items.length?items.map(p=>chip(p,c,l.k)).join(''):''}</div>`}).join('')+'</div>';
   }).join('');
   if(!list.length)h+='<div style="grid-column:1/-1;padding:30px;color:var(--mute)">No match.</div>';
   const g=$('#grid');g.style.gridTemplateColumns=`170px 128px 104px repeat(${COLS.length},minmax(118px,1fr))`;g.innerHTML=h;fitPage(COLS.length);
