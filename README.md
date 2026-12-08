@@ -1,6 +1,6 @@
 # The Agentic Club
 
-A static, dependency-free map of the AI landscape: who builds what, across 116 companies and the layers of the stack (closed and open-weights models, chat apps, coding tools, CLIs, assistants, orchestrators and infrastructure).
+A static, dependency-free map of the AI landscape: who builds what, across 116 companies and the layers of the stack (closed, open-weights and media models, chat apps, coding tools, CLIs, assistants, browsers, orchestrators, observability, protocols, model APIs, compute, and data/sandboxes).
 
 **Live site:** https://thabet-noob.github.io/agentic-llm/
 
@@ -8,7 +8,7 @@ A static, dependency-free map of the AI landscape: who builds what, across 116 c
 
 | File | Description |
 | --- | --- |
-| `one-pager.html` | **The Agentic Club** (home page). A dense matrix with companies as rows and layers as columns. Models are split into closed/proprietary and open-weights. Each product is a linked chip with a logo and a hover description. Filter by category or country, search, and sort. |
+| `one-pager.html` | **The Agentic Club** (home page). A dense matrix with companies as rows and layers as columns. Models are split into closed, open-weights and media. Columns can be shown or hidden (Browser, Observability and Protocols are off by default), and the company column stays pinned when scrolling sideways. Each product is a linked chip with a logo and a hover description. Filter by category or country, search, and sort. |
 | `ai-landscape.html` | The original card-based view of the same companies, with search, legend filters, region and license filters, and a light/dark theme. |
 | `index.html` | Redirects to `one-pager.html`. |
 
@@ -20,7 +20,7 @@ Open either HTML file in a browser. There is no build step and no server is need
 
 Company and product data is embedded in each HTML file, so edit them directly:
 
-- `one-pager.html`: `LAYERS` and `CO` (companies and products), `CATS` (categories), `DESC` (hover descriptions), `LINKS` (product URLs), `DOM` (logo domain per company, required for each new company) and `ICONS` (per-product logo overrides).
+- `one-pager.html`: `LAYERS` and `CO` (companies and products), `CATS` (categories), `DESC` (hover descriptions), `LINKS`/`LINKS2` (product URLs), `GH` (source-repo / Hugging Face icon links), `WEIGHTS` (explicit open/closed overrides), `ROUTES` (which products land in the derived columns), `DOM` (logo domain per company, required for each new company) and `ICONS` (per-product logo overrides).
 - Product markers: `*` marks a flagship product and `~` marks an unconfirmed one (shown faded and italic).
 
 ## Caveats
