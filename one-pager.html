@@ -359,6 +359,8 @@ const CO=[
  models:[],chat:[],coding:[],cli:[],assistant:[],orch:[],infra:['*Nebius AI Cloud (GPU cloud)','Nebius Token Factory']},
 {id:'lambda',n:"Lambda",s:'La',ac:'#7c3aed',cc:'🇺🇸 USA',t:'closed',u:'https://lambda.ai',tl:"GPU cloud for AI training and inference.",
  models:[],chat:[],coding:[],cli:[],assistant:[],orch:[],infra:['*Lambda Cloud (GPU cloud)','Lambda Inference API']},
+{id:'oiai',n:"Open Innovation AI",s:'Oi',ac:'#0b5fff',cc:'🇦🇪 UAE',t:'closed',u:'https://openinnovation.ai',tl:"Sovereign AI Fabric platform for nations and enterprises.",
+ models:[],chat:[],coding:[],cli:[],assistant:[],orch:['*Agent Fabric'],infra:['*AI Fabric Platform','Runtime & Engine Fabric','Security Fabric','Sovereign AI Lab','Sovereign Mobile AI DC','Sovereign Private Cloud']},
 {id:'sambanova',n:"SambaNova",s:'Sn',ac:'#ee7624',cc:'🇺🇸 USA',t:'closed',u:'https://sambanova.ai',tl:"Custom AI chips with fast inference cloud.",
  models:[],chat:[],coding:[],cli:[],assistant:[],orch:[],infra:['*SambaNova Cloud (inference)','RDU (Reconfigurable Dataflow Unit)']},
 {id:'deepinfra',n:"DeepInfra",s:'Di',ac:'#111827',cc:'🇺🇸 USA',t:'closed',u:'https://deepinfra.com',tl:"Low-cost serverless inference for open models.",
@@ -889,6 +891,16 @@ LINKS2.push(["openai",/^Sora/,"https://openai.com/sora"],
 ["cognition",/^SWE\-1\.5/,"https://cognition.ai/blog/swe-1-5"],
 ["xiaomi",/^MiMo\-VL/,"https://github.com/XiaomiMiMo/MiMo-VL"],
 ["xiaomi",/^MiMo\-Audio/,"https://github.com/XiaomiMiMo/MiMo-Audio"]);
+Object.assign(DESC,{"oiai|Agent Fabric": "Layer of the AI Fabric for running and orchestrating AI agents across clusters and regions.", "oiai|AI Fabric Platform": "Full sovereign AI stack that governs infrastructure, runtime and agents; deploys on existing infrastructure in under 3 days.", "oiai|Runtime & Engine Fabric": "Fabric layers that run the AI lifecycle: training, fine-tuning, deployment and inference across multi-cluster hybrid clouds.", "oiai|Security Fabric": "Security spanning every layer: model scanning, red teaming, guardrails and continuous monitoring.", "oiai|Sovereign AI Lab": "Turnkey hardware and software AI environment for dev, testing and production; ready in under 2 weeks.", "oiai|Sovereign Mobile AI DC": "Containerised sovereign AI infrastructure deployable anywhere, aimed at defence and critical infrastructure.", "oiai|Sovereign Private Cloud": "Dedicated sovereign AI cloud under full customer control for national programmes, telecoms and cloud providers."});
+DOM.oiai='openinnovation.ai';
+LINKS2.push(["oiai",/^Agent\ Fabric/,"https://openinnovation.ai/#ai-fabric-architecture"]);
+LINKS2.push(["oiai",/^AI\ Fabric\ Platform/,"https://openinnovation.ai/#ai-fabric-architecture"]);
+LINKS2.push(["oiai",/^Runtime\ &\ Engine\ Fabric/,"https://openinnovation.ai/#ai-fabric-architecture"]);
+LINKS2.push(["oiai",/^Security\ Fabric/,"https://openinnovation.ai/#ai-fabric-architecture"]);
+LINKS2.push(["oiai",/^Sovereign\ AI\ Lab/,"https://openinnovation.ai/#ai-fabric-architecture"]);
+LINKS2.push(["oiai",/^Sovereign\ Mobile\ AI\ DC/,"https://openinnovation.ai/#ai-fabric-architecture"]);
+LINKS2.push(["oiai",/^Sovereign\ Private\ Cloud/,"https://openinnovation.ai/#ai-fabric-architecture"]);
+CATS.find(g=>g[0]=="Inference & infra")[1].push("oiai");
 const catOf=c=>(CATS.find(g=>g[1].includes(c.id))||['Other'])[0];
 const ctry=c=>c.cc.replace(/^\S+\s*/,'');
 const short=t=>{let x=t.split(/\s*[(:—]\s*|\s+-\s+/)[0].trim()||t;if(x.length>30)x=x.slice(0,28).trim()+'…';return x};
