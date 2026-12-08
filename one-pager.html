@@ -97,7 +97,7 @@ footer a{color:inherit}
   </div>
  </div>
  <div class="board"><div class="grid" id="grid" role="table" aria-label="AI companies by layer"></div></div>
- <footer><a class="dl" href="agentic-club.pdf" download>Download the long PDF</a><div>Snapshot Nov 30, 2026 · <a href="ai-landscape.html">Detailed cards</a></div></footer>
+ <footer><a class="dl" href="agentic-club.pdf" download>Download the long PDF</a><div>© 2026 <a href="https://www.linkedin.com/in/thabet-chelligue-6119b217/" target="_blank" rel="noopener">@thabet_chelligue</a></div></footer>
 </div>
 <div class="tip" id="tip"></div>
 <script>
@@ -468,6 +468,52 @@ const CO=[
  models:[],chat:[],coding:[],cli:[],assistant:[],orch:[],infra:['*Surge AI (RLHF data)']},
 {id:'mercor',n:"Mercor",s:'Me',ac:'#16a34a',cc:'🇺🇸 USA',t:'closed',u:'https://www.mercor.com',tl:"Expert data and hiring marketplace for AI labs.",
  models:[],chat:[],coding:[],cli:[],assistant:[],orch:[],infra:['*Mercor (expert data)']},
+{id:'inclusionai',n:"InclusionAI (Ant Group)",s:'In',ac:'#0ea5e9',cc:'🇨🇳 China',t:'open',u:'https://www.inclusionai.org',tl:"Ant Group's open-model arm behind the Ling, Ring and Ming families.",
+ models:['*Ling 3.2 Flash','Ling 3.2 Air','Ring (reasoning models)'],chat:[],coding:[],cli:[],assistant:[],orch:[],infra:[]},
+{id:'openbmb',n:"OpenBMB",s:'Ob',ac:'#16a34a',cc:'🇨🇳 China',t:'open',u:'https://www.openbmb.cn',tl:"Open-source lab behind the MiniCPM small models.",
+ models:['*MiniCPM5','MiniCPM-V (vision)'],chat:[],coding:[],cli:[],assistant:[],orch:[],infra:[]},
+{id:'multiverse',n:"Multiverse Computing",s:'Mv',ac:'#7c3aed',cc:'🇪🇸 Spain',t:'open',u:'https://www.multiversecomputing.com',tl:"Compresses large models to run cheaper and smaller.",
+ models:['*HyperNova (compressed gpt-oss)','Quasar (compressed GLM)'],chat:[],coding:[],cli:[],assistant:[],orch:[],infra:[]},
+{id:'motif',n:"Motif Technologies",s:'Mt',ac:'#111827',cc:'🇰🇷 South Korea',t:'open',u:'https://motiftech.io',tl:"Korean lab building open foundation models.",
+ models:['*Motif models'],chat:[],coding:[],cli:[],assistant:[],orch:[],infra:[]},
+{id:'chinamobile',n:"China Mobile",s:'CM',ac:'#0ea5e9',cc:'🇨🇳 China',t:'open',u:'https://www.chinamobileltd.com',tl:"Telecom operator with its own Jiutian (JT) models.",
+ models:['*JT-4.1 Flash','JT-Mini'],chat:[],coding:[],cli:[],assistant:[],orch:[],infra:[]},
+{id:'chinatelecom',n:"China Telecom",s:'CT',ac:'#dc2626',cc:'🇨🇳 China',t:'open',u:'https://www.chinatelecom.com.cn',tl:"Telecom operator behind the TeleChat open models.",
+ models:['*TeleChat'],chat:[],coding:[],cli:[],assistant:[],orch:[],infra:[]},
+{id:'longcat',n:"LongCat (Meituan)",s:'Lc',ac:'#f59e0b',cc:'🇨🇳 China',t:'open',u:'https://longcat.chat',tl:"Meituan's model family and chat app.",
+ models:['*LongCat 2.0','LongCat Flash Lite'],chat:['*LongCat Chat'],coding:[],cli:[],assistant:[],orch:[],infra:[]},
+{id:'inception',n:"Inception Labs",s:'Ic',ac:'#7c3aed',cc:'🇺🇸 USA',t:'closed',u:'https://www.inceptionlabs.ai',tl:"Builds diffusion-based language models.",
+ models:['*Mercury (diffusion LLM)','Mercury Coder'],chat:['Mercury Chat'],coding:[],cli:[],assistant:[],orch:[],infra:[]},
+{id:'ai9stars',n:"AI9Stars",s:'A9',ac:'#111827',cc:'🇨🇳 China',t:'open',u:'https://huggingface.co/AI9Stars',tl:"Open model group publishing the G9 small models.",
+ models:['*G9v3'],chat:[],coding:[],cli:[],assistant:[],orch:[],infra:[]},
+{id:'sapiens',n:"Sapiens AI (Agnes)",s:'Sp',ac:'#16a34a',cc:'🌐 Unknown',t:'closed',u:'https://agnes-ai.com',tl:"Lab behind the Agnes model family.",
+ models:['*Agnes 2.5 Pro'],chat:[],coding:[],cli:[],assistant:[],orch:[],infra:[]},
+{id:'apodex',n:"Apodex",s:'Ap',ac:'#111827',cc:'🌐 Unknown',t:'closed',u:'https://apodex.ai',tl:"Lab behind the Apodex model.",
+ models:['*Apodex 1.1'],chat:[],coding:[],cli:[],assistant:[],orch:[],infra:[]},
+{id:'deepcogito',n:"Deep Cogito",s:'Dc',ac:'#2563eb',cc:'🇺🇸 USA',t:'open',u:'https://www.deepcogito.com',tl:"Lab building self-improving open models.",
+ models:['*Cogito'],chat:[],coding:[],cli:[],assistant:[],orch:[],infra:[]},
+{id:'arcee',n:"Arcee AI",s:'Ar',ac:'#0ea5e9',cc:'🇺🇸 USA',t:'open',u:'https://www.arcee.ai',tl:"Builds small and mid-size open models and enterprise tooling.",
+ models:['*Arcee models'],chat:[],coding:[],cli:[],assistant:[],orch:[],infra:[]},
+{id:'reflection',n:"Reflection AI",s:'Rf',ac:'#111827',cc:'🇺🇸 USA',t:'closed',u:'https://reflection.ai',tl:"Frontier lab aiming at open, autonomous coding models.",
+ models:['*Beam 1.0'],chat:[],coding:[],cli:[],assistant:[],orch:[],infra:[]},
+{id:'kt',n:"Korea Telecom",s:'KT',ac:'#dc2626',cc:'🇰🇷 South Korea',t:'open',u:'https://www.kt.com',tl:"Telecom operator with its own Mi:dm models.",
+ models:['*Mi:dm K 3.0'],chat:[],coding:[],cli:[],assistant:[],orch:[],infra:[]},
+{id:'skt',n:"SK Telecom",s:'SK',ac:'#ef4444',cc:'🇰🇷 South Korea',t:'open',u:'https://www.sktelecom.com',tl:"Telecom operator with its own A.X models.",
+ models:['*A.X-K2'],chat:[],coding:[],cli:[],assistant:[],orch:[],infra:[]},
+{id:'nanbeige',n:"Nanbeige",s:'Nb',ac:'#2563eb',cc:'🇨🇳 China',t:'open',u:'https://huggingface.co/Nanbeige',tl:"Lab publishing open Nanbeige small models.",
+ models:['*Nanbeige4.3'],chat:[],coding:[],cli:[],assistant:[],orch:[],infra:[]},
+{id:'joyai',n:"Joy Future Academy (JD)",s:'Jy',ac:'#dc2626',cc:'🇨🇳 China',t:'open',u:'https://huggingface.co/jdopensource',tl:"JD's lab behind the JoyAI models.",
+ models:['~JoyAI-VL'],chat:[],coding:[],cli:[],assistant:[],orch:[],infra:[]},
+{id:'nexagi',n:"Nex AGI",s:'Nx',ac:'#7c3aed',cc:'🇨🇳 China',t:'open',u:'https://huggingface.co/nex-agi',tl:"Lab building Nex agent-focused models on open bases.",
+ models:['*Nex-N2'],chat:[],coding:[],cli:[],assistant:[],orch:[],infra:[]},
+{id:'primeintellect',n:"Prime Intellect",s:'Pi',ac:'#16a34a',cc:'🇺🇸 USA',t:'open',u:'https://www.primeintellect.ai',tl:"Decentralized compute and open-model training lab.",
+ models:['*INTELLECT-3'],chat:[],coding:[],cli:[],assistant:[],orch:[],infra:['Prime Intellect compute']},
+{id:'swissai',n:"Swiss AI Initiative",s:'Sw',ac:'#dc2626',cc:'🇨🇭 Switzerland',t:'open',u:'https://www.swiss-ai.org',tl:"Swiss academic initiative behind the Apertus open models.",
+ models:['*Apertus'],chat:[],coding:[],cli:[],assistant:[],orch:[],infra:[]},
+{id:'trillion',n:"Trillion Labs",s:'Tl',ac:'#111827',cc:'🇰🇷 South Korea',t:'open',u:'https://www.trillionlabs.co',tl:"Korean lab building open Tri models.",
+ models:['*Tri-21B'],chat:[],coding:[],cli:[],assistant:[],orch:[],infra:[]},
+{id:'zyphra',n:"Zyphra",s:'Zy',ac:'#f59e0b',cc:'🇺🇸 USA',t:'open',u:'https://www.zyphra.com',tl:"Lab building efficient open models.",
+ models:['*Zamba / ZAYA'],chat:[],coding:[],cli:[],assistant:[],orch:[],infra:[]},
 ];
 
 
@@ -1081,7 +1127,7 @@ LINKS2.push(["oiai",/^Sovereign\ Mobile\ AI\ DC/,"https://openinnovation.ai/#ai-
 LINKS2.push(["oiai",/^Sovereign\ Private\ Cloud/,"https://openinnovation.ai/#ai-fabric-architecture"]);
 CATS.find(g=>g[0]=="Inference & infra")[1].push("oiai");
 Object.assign(DESC,{"inflection|Inflection 3": "Inflection AI's language model family behind Pi and its enterprise offering.", "inflection|Pi (personal AI)": "A friendly, conversational personal assistant app.", "characterai|AvatarFX (video)": "A video model that animates characters with speech.", "characterai|Character.AI app": "Chat with AI characters made by Character.AI or by users.", "magic|LTM-2 (long-context model)": "Magic's long-term-memory model with a very large context window, aimed at software work.", "writer|Palmyra X5": "Writer's flagship enterprise language model.", "writer|Writer AI HQ (agent platform)": "Platform where enterprises build and run AI agents and apps.", "writer|AI HQ Agent Builder": "Builder for company agents and workflows on Writer.", "writer|Writer Knowledge Graph (RAG)": "Writer's retrieval layer that grounds answers in company data.", "harvey|Harvey (legal AI)": "AI assistant for legal research, drafting and review.", "harvey|Harvey Workflows": "Reusable multi-step workflows for legal tasks.", "sierra|Sierra Agent OS": "Platform to build and run branded customer-service agents.", "decagon|Decagon (support agents)": "Concierge-style AI agents that resolve support tickets.", "hebbia|Hebbia Matrix": "Agentic research that runs questions across thousands of documents.", "abridge|Abridge (clinical notes)": "Turns patient conversations into clinical notes.", "genspark|Genspark Super Agent": "General agent that plans and completes tasks end to end.", "base44|Base44 (app builder)": "Describe an app and Base44 builds and hosts it, with backend included.", "litellm|LiteLLM (open-source SDK)": "Python SDK and proxy that call any model provider in OpenAI format.", "litellm|LiteLLM Proxy (AI gateway)": "Self-hosted gateway with budgets, keys and routing across providers.", "portkey|Portkey Observability": "Logs, traces and cost tracking for LLM calls.", "portkey|Portkey AI Gateway": "Open-source gateway for routing, fallbacks and guardrails across LLMs.", "helicone|Helicone (LLM Observability)": "Open-source proxy and dashboard that logs and analyzes LLM requests.", "temporal|Temporal (durable execution)": "Open-source workflow engine that makes long-running agents survive failures.", "dify|Dify (open-source LLM app platform)": "Visual workflow, RAG and agent builder you can self-host.", "flowise|Flowise (visual agent builder)": "Drag-and-drop builder for LLM chains and agents.", "retool|Retool Agents": "Build agents that act on company data and internal tools.", "unsloth|Unsloth (open-source LLM Training)": "Faster, lower-memory fine-tuning and reinforcement learning for open models.", "axolotl|Axolotl (open-source LLM Training)": "Config-driven framework to fine-tune many open models.", "anyscale|Ray (distributed compute framework)": "Open-source framework for scaling training, serving and data work on GPU clusters.", "anyscale|Anyscale Platform": "Managed Ray platform for AI workloads.", "cloudflare|Cloudflare Agents SDK": "SDK for building stateful agents on Workers.", "cloudflare|Workers AI (serverless GPU inference)": "Run open models on Cloudflare's network without managing servers.", "cloudflare|AI Gateway": "Proxy that adds caching, rate limits and logs to LLM calls.", "cloudflare|Vectorize (vector database)": "Vector database built for Workers.", "supabase|Supabase MCP server": "Lets agents manage Supabase projects over MCP.", "supabase|Supabase Vector (pgvector)": "Postgres with pgvector for embeddings and search.", "ideogram|Ideogram 3.0 (image)": "Image model strong at typography and design.", "pika|Pika (video)": "Text and image to video with creative effects.", "krea|Krea (image & video)": "Real-time image and video generation workspace with several models.", "higgsfield|Higgsfield (video)": "Video app with camera-motion presets, built on multiple models.", "hedra|Hedra Character (video)": "Talking-character video generated from audio and an image.", "figure|Helix (vision-language-action)": "Figure's model that controls a humanoid from vision and language.", "figure|Figure 03 (humanoid)": "General-purpose humanoid robot for homes and factories.", "physint|π0 / π0.5 (robot model, open)": "Vision-language-action models for general robot control; π0 weights are open.", "onex|NEO (home humanoid)": "Humanoid robot meant to do household chores.", "skild|Skild Brain": "A general robot model meant to work on many different robots.", "tesla|Optimus (humanoid robot)": "Tesla's humanoid robot program.", "core42|Core42 Compass (AI model gateway)": "Gateway to run many models on sovereign infrastructure.", "core42|Sovereign Public Cloud": "Core42's government-grade cloud for AI workloads.", "humain|ALLaM (Arabic LLM)": "Arabic language model family used by HUMAIN.", "humain|HUMAIN Chat": "Arabic-first chat assistant.", "humain|HUMAIN One (AI operating system)": "Platform for running AI agents in organizations.", "yandex|YandexGPT": "Yandex's large language model family.", "yandex|Alice (assistant)": "Yandex's AI assistant in search and smart devices.", "sber|GigaChat": "Sber's large language model family.", "sber|GigaChat app": "Chat assistant built on GigaChat.", "sesame|CSM (open speech model)": "Conversational Speech Model with open weights.", "sesame|Sesame voice companion": "A voice assistant tuned for natural conversation.", "vapi|Vapi (Voice Agents platform)": "API for building and deploying phone and web voice agents.", "retell|Retell (Voice Agents platform)": "Build and deploy AI voice agents for calls.", "lakera|Lakera Guard": "Runtime guardrails against prompt injection and data leaks.", "protectai|Guardian (model scanning)": "Scans models for malicious code before they are used.", "protectai|Prisma AIRS": "Palo Alto's AI security platform that now includes Protect AI.", "scale|Scale Data Engine": "Human and synthetic data pipelines for training and evaluating models.", "scale|Scale GenAI Platform": "Tools for evaluating and customizing LLMs for enterprises.", "surge|Surge AI (RLHF data)": "Expert human feedback data for training models.", "mercor|Mercor (expert data)": "Marketplace of experts who produce training data and evaluations."});
-Object.assign(DOM,{"inflection": "inflection.ai", "characterai": "character.ai", "magic": "magic.dev", "writer": "writer.com", "harvey": "harvey.ai", "sierra": "sierra.ai", "decagon": "decagon.ai", "hebbia": "hebbia.com", "abridge": "abridge.com", "genspark": "genspark.ai", "base44": "base44.com", "litellm": "litellm.ai", "portkey": "portkey.ai", "helicone": "helicone.ai", "temporal": "temporal.io", "dify": "dify.ai", "flowise": "flowiseai.com", "retool": "retool.com", "unsloth": "unsloth.ai", "axolotl": "axolotl.ai", "anyscale": "anyscale.com", "cloudflare": "cloudflare.com", "supabase": "supabase.com", "ideogram": "ideogram.ai", "pika": "pika.art", "krea": "krea.ai", "higgsfield": "higgsfield.ai", "hedra": "hedra.com", "figure": "figure.ai", "physint": "physicalintelligence.company", "onex": "1x.tech", "skild": "skild.ai", "tesla": "tesla.com", "core42": "core42.ai", "humain": "humain.ai", "yandex": "yandex.cloud", "sber": "sberbank.com", "sesame": "sesame.com", "vapi": "vapi.ai", "retell": "retellai.com", "lakera": "lakera.ai", "protectai": "protectai.com", "scale": "scale.com", "surge": "surgehq.ai", "mercor": "mercor.com"});
+Object.assign(DOM,{"inflection": "inflection.ai", "characterai": "character.ai", "magic": "magic.dev", "writer": "writer.com", "harvey": "harvey.ai", "sierra": "sierra.ai", "decagon": "decagon.ai", "hebbia": "hebbia.com", "abridge": "abridge.com", "genspark": "genspark.ai", "base44": "base44.com", "litellm": "litellm.ai", "portkey": "portkey.ai", "helicone": "helicone.ai", "temporal": "temporal.io", "dify": "dify.ai", "flowise": "flowiseai.com", "retool": "retool.com", "unsloth": "unsloth.ai", "axolotl": "axolotl.ai", "anyscale": "anyscale.com", "cloudflare": "cloudflare.com", "supabase": "supabase.com", "ideogram": "ideogram.ai", "pika": "pika.art", "krea": "krea.ai", "higgsfield": "higgsfield.ai", "hedra": "hedra.com", "figure": "figure.ai", "physint": "physicalintelligence.company", "onex": "1x.tech", "skild": "skild.ai", "tesla": "tesla.com", "core42": "https://www.core42.ai/hubfs/Core42_Logo_Icon_RGB_Slate_Black_and_Impact_Green_Duo-Tone.png", "humain": "humain.ai", "yandex": "yandex.cloud", "sber": "sberbank.com", "sesame": "sesame.com", "vapi": "vapi.ai", "retell": "retellai.com", "lakera": "lakera.ai", "protectai": "protectai.com", "scale": "scale.com", "surge": "surgehq.ai", "mercor": "mercor.com"});
 LINKS2.push(["inflection",/^Pi\ \(personal\ AI\)/,"https://pi.ai"],
 ["writer",/^Palmyra\ X5/,"https://writer.com/llms/"],
 ["litellm",/^LiteLLM\ \(open\-source/,"https://docs.litellm.ai"],
@@ -1121,6 +1167,51 @@ Object.assign(DESC,{"nvidia|Isaac GR00T (robot model, open)":"Nvidia's open foun
 LINKS2.push(["nvidia",/^Isaac GR00T/,"https://github.com/NVIDIA/Isaac-GR00T"],["google",/^Gemini Robotics/,"https://deepmind.google/models/gemini-robotics/"]);
 Object.assign(DESC,{"tii|Falcon Chat":"TII's free chat service for talking to the Falcon models.","mbzuai|K2 Think chat":"MBZUAI's web chat for the K2 Think reasoning model.","mbzuai|Jais Chat":"Web chat for the Jais Arabic-English models from MBZUAI and Inception.","liquid|Liquid Playground":"Web playground to chat with Liquid's LFM models."});
 LINKS2.push(["tii",/^Falcon Chat/,"https://chat.falconllm.tii.ae/auth?redirect=%2F"],["mbzuai",/^K2 Think chat/,"https://www.k2think.ai/chat"],["mbzuai",/^Jais Chat/,"https://jaischat.ai"],["liquid",/^Liquid Playground/,"https://playground.liquid.ai"]);
+Object.assign(DESC,{"inclusionai|Ling 3.2 Flash": "Fast, low-cost Ling language model.", "inclusionai|Ling 3.2 Air": "Lighter Ling model.", "inclusionai|Ring (reasoning models)": "Reasoning-focused sibling of the Ling family.", "openbmb|MiniCPM5": "Small, efficient language models that run on devices.", "openbmb|MiniCPM-V (vision)": "Small multimodal models that read images.", "multiverse|HyperNova (compressed gpt-oss)": "Compressed version of gpt-oss that keeps most of its quality.", "multiverse|Quasar (compressed GLM)": "Compressed model derived from GLM.", "motif|Motif models": "Open language models from Motif Technologies.", "chinamobile|JT-4.1 Flash": "Jiutian (JT) language model from China Mobile.", "chinamobile|JT-Mini": "Small Jiutian model.", "chinatelecom|TeleChat": "China Telecom's open language model series.", "longcat|LongCat 2.0": "Meituan's large language model.", "longcat|LongCat Flash Lite": "Smaller, faster LongCat model.", "longcat|LongCat Chat": "Chat app for the LongCat models.", "inception|Mercury (diffusion LLM)": "A language model that generates text with diffusion, for very fast output.", "inception|Mercury Coder": "Mercury variant tuned for code.", "inception|Mercury Chat": "Chat interface for the Mercury models.", "ai9stars|G9v3": "Small open language model.", "sapiens|Agnes 2.5 Pro": "Agnes flagship model.", "apodex|Apodex 1.1": "Apodex language model.", "deepcogito|Cogito": "Open models trained with iterated self-improvement.", "arcee|Arcee models": "Open language models from Arcee AI.", "reflection|Beam 1.0": "Reflection's first model.", "kt|Mi:dm K 3.0": "KT's Korean language model family.", "skt|A.X-K2": "SK Telecom's A.X language model.", "nanbeige|Nanbeige4.3": "Open 33B-class model.", "joyai|JoyAI-VL": "Vision-language model from JD.", "nexagi|Nex-N2": "Agent-oriented model built on Qwen.", "primeintellect|INTELLECT-3": "Open model trained with large-scale reinforcement learning.", "primeintellect|Prime Intellect compute": "GPU marketplace and training platform.", "swissai|Apertus": "Fully open Swiss multilingual language model.", "trillion|Tri-21B": "Open 21B-class Korean and English model.", "zyphra|Zamba / ZAYA": "Zyphra's efficient hybrid language models."});
+Object.assign(DOM,{"inclusionai": "inclusionai.org", "openbmb": "openbmb.cn", "multiverse": "multiversecomputing.com", "motif": "motiftech.io", "chinamobile": "chinamobileltd.com", "chinatelecom": "chinatelecom.com.cn", "longcat": "longcat.chat", "inception": "inceptionlabs.ai", "ai9stars": "huggingface.co", "sapiens": "agnes-ai.com", "apodex": "apodex.ai", "deepcogito": "deepcogito.com", "arcee": "arcee.ai", "reflection": "reflection.ai", "kt": "kt.com", "skt": "sktelecom.com", "nanbeige": "huggingface.co", "joyai": "huggingface.co", "nexagi": "huggingface.co", "primeintellect": "primeintellect.ai", "swissai": "swiss-ai.org", "trillion": "trillionlabs.co", "zyphra": "zyphra.com"});
+LINKS2.push(["inclusionai",/^Ling\ 3\.2\ Flash/,"https://huggingface.co/inclusionAI"],
+["inclusionai",/^Ling\ 3\.2\ Air/,"https://huggingface.co/inclusionAI"],
+["inclusionai",/^Ring\ \(reasoning\ mode/,"https://huggingface.co/inclusionAI"],
+["openbmb",/^MiniCPM5/,"https://huggingface.co/openbmb"],
+["openbmb",/^MiniCPM\-V\ \(vision\)/,"https://huggingface.co/openbmb"],
+["multiverse",/^HyperNova\ \(compresse/,"https://huggingface.co/MultiverseComputingCAI"],
+["multiverse",/^Quasar\ \(compressed\ G/,"https://huggingface.co/MultiverseComputingCAI"],
+["motif",/^Motif\ models/,"https://huggingface.co/Motif-Technologies"],
+["chinatelecom",/^TeleChat/,"https://huggingface.co/telechat"],
+["longcat",/^LongCat\ 2\.0/,"https://huggingface.co/meituan-longcat"],
+["longcat",/^LongCat\ Flash\ Lite/,"https://huggingface.co/meituan-longcat"],
+["inception",/^Mercury\ Chat/,"https://chat.inceptionlabs.ai"],
+["deepcogito",/^Cogito/,"https://huggingface.co/deepcogito"],
+["arcee",/^Arcee\ models/,"https://huggingface.co/arcee-ai"],
+["kt",/^Mi:dm\ K\ 3\.0/,"https://huggingface.co/K-intelligence"],
+["skt",/^A\.X\-K2/,"https://huggingface.co/skt"],
+["primeintellect",/^INTELLECT\-3/,"https://huggingface.co/PrimeIntellect"],
+["swissai",/^Apertus/,"https://huggingface.co/swiss-ai"],
+["trillion",/^Tri\-21B/,"https://huggingface.co/trillionlabs"],
+["zyphra",/^Zamba\ \/\ ZAYA/,"https://huggingface.co/Zyphra"]);
+HFT.push(["inclusionai",/^Ling/,"https://huggingface.co/inclusionAI"]);
+HFT.push(["openbmb",/^MiniCPM/,"https://huggingface.co/openbmb"]);
+
+CATS.find(g=>g[0]=="Big tech & platforms")[1].push("inclusionai","chinamobile","chinatelecom","kt","skt","joyai");
+CATS.find(g=>g[0]=="Model labs")[1].push("openbmb","multiverse","motif","longcat","inception","ai9stars","sapiens","apodex","deepcogito","arcee","reflection","nanbeige","nexagi","primeintellect","swissai","trillion","zyphra");
+HFT.push(["inclusionai",/^(?!Prime Intellect compute|LongCat Chat)/,"https://huggingface.co/inclusionAI"]);
+HFT.push(["openbmb",/^(?!Prime Intellect compute|LongCat Chat)/,"https://huggingface.co/openbmb"]);
+HFT.push(["multiverse",/^(?!Prime Intellect compute|LongCat Chat)/,"https://huggingface.co/MultiverseComputingCAI"]);
+HFT.push(["chinatelecom",/^(?!Prime Intellect compute|LongCat Chat)/,"https://huggingface.co/telechat"]);
+HFT.push(["longcat",/^(?!Prime Intellect compute|LongCat Chat)/,"https://huggingface.co/meituan-longcat"]);
+HFT.push(["ai9stars",/^(?!Prime Intellect compute|LongCat Chat)/,"https://huggingface.co/AI9Stars"]);
+HFT.push(["deepcogito",/^(?!Prime Intellect compute|LongCat Chat)/,"https://huggingface.co/deepcogito"]);
+HFT.push(["arcee",/^(?!Prime Intellect compute|LongCat Chat)/,"https://huggingface.co/arcee-ai"]);
+HFT.push(["kt",/^(?!Prime Intellect compute|LongCat Chat)/,"https://huggingface.co/K-intelligence"]);
+HFT.push(["skt",/^(?!Prime Intellect compute|LongCat Chat)/,"https://huggingface.co/skt"]);
+HFT.push(["nanbeige",/^(?!Prime Intellect compute|LongCat Chat)/,"https://huggingface.co/Nanbeige"]);
+HFT.push(["joyai",/^(?!Prime Intellect compute|LongCat Chat)/,"https://huggingface.co/jdopensource"]);
+HFT.push(["nexagi",/^(?!Prime Intellect compute|LongCat Chat)/,"https://huggingface.co/nex-agi"]);
+HFT.push(["primeintellect",/^(?!Prime Intellect compute|LongCat Chat)/,"https://huggingface.co/PrimeIntellect"]);
+HFT.push(["swissai",/^(?!Prime Intellect compute|LongCat Chat)/,"https://huggingface.co/swiss-ai"]);
+HFT.push(["trillion",/^(?!Prime Intellect compute|LongCat Chat)/,"https://huggingface.co/trillionlabs"]);
+HFT.push(["zyphra",/^(?!Prime Intellect compute|LongCat Chat)/,"https://huggingface.co/Zyphra"]);
+HFT.push(["motif",/^(?!Prime Intellect compute|LongCat Chat)/,"https://huggingface.co/Motif-Technologies"]);
 const catOf=c=>(CATS.find(g=>g[1].includes(c.id))||['Other'])[0];
 const ctry=c=>c.cc.replace(/^\S+\s*/,'');
 const short=t=>{let x=t.split(/\s*[(:—]\s*|\s+-\s+/)[0].trim()||t;if(x.length>30)x=x.slice(0,28).trim()+'…';return x};
