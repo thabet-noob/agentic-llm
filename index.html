@@ -102,7 +102,6 @@ footer a{color:inherit}footer .by{margin:0}
    <h1>The Agentic AI Club</h1>
    <h2>The Global Map of the AI Era.</h2>
    <p>Explore the companies, models, agents, tools and infrastructure shaping the next generation of artificial intelligence.</p>
-   <p>From foundation models and coding agents to autonomous systems, orchestration frameworks and compute infrastructure, discover who builds what, where they fit in the AI stack, and how the ecosystem connects.</p>
   </header>
   <div class="tools">
    <div class="seg" id="seg" role="group" aria-label="Sort"></div>
@@ -557,7 +556,7 @@ const ICONS=[
  [/ERNIE|Comate|Qianfan|Baidu/,'baidu.com'],
  [/WorkBuddy|CodeBuddy|Hunyuan|Yuanbao|Tencent/,'tencent.com'],
  [/Kiro/,'kiro.dev'],[/Alexa/,'alexa.amazon.com'],[/\bNova\b|Amazon|Bedrock|Strands|Quick Suite/,'aws.amazon.com'],
- [/Command A|Aya|North|Compass|Embed/,'cohere.com'],
+ [/Command A|Aya|North|Compass|Embed\b|Cohere/,'cohere.com'],
  [/Perplexity|Sonar|Comet/,'perplexity.ai'],
  [/IBM|Granite|watsonx|Bob|BeeAI|Agent Communication/,'ibm.com'],
  [/MiMo|Xiao AI|HyperOS/,'mi.com'],
@@ -2063,23 +2062,28 @@ document.addEventListener('focusout',e=>{if(e.target.closest&&e.target.closest('
 document.addEventListener('mousemove',e=>{if(tip.style.opacity!=='1')return;const w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.min(e.clientX+14,innerWidth-w-8)+'px';tip.style.top=(e.clientY+16+h>innerHeight?e.clientY-h-12:e.clientY+16)+'px'});
 document.documentElement.addEventListener('mouseleave',()=>{tip.style.opacity=0});
 const QS=new URLSearchParams(location.search);
-if(QS.has('pdf')){document.body.classList.add('pdf');st.cat=QS.get('cat')||'all';st.ctry=QS.get('ctry')||'all';st.q=QS.get('q')||'';st.sort=SORTS[QS.get('sort')]?QS.get('sort'):'size';st.sc=QS.get('sc')||null;st.sd=+QS.get('sd')||1;st.pin=QS.get('pin')||null}
+if(QS.has('pdf')){document.body.classList.add('pdf');st.cat=QS.get('cat')||'all';st.ctry=QS.get('ctry')||'all';st.q=QS.get('q')||'';st.sort=SORTS[QS.get('sort')]?QS.get('sort'):'size';st.sc=QS.get('sc')||null;st.sd=+QS.get('sd')||1;st.pin=QS.get('pin')||null;if(QS.get('cols'))st.cols=new Set(QS.get('cols').split(','))}
 render();
 if(QS.has('pdf'))document.querySelectorAll('img').forEach(i=>{i.loading='eager'});
-$('#dl').addEventListener('click',()=>{
-  const b=$('#dl');b.disabled=true;
-  const p=new URLSearchParams({pdf:1,cat:st.cat,ctry:st.ctry,q:st.q,sort:st.sort,sd:st.sd});if(st.sc)p.set('sc',st.sc);if(st.pin)p.set('pin',st.pin);
-  const f=document.createElement('iframe');f.style.cssText='position:fixed;left:-99999px;top:0;width:3200px;height:900px;border:0;visibility:hidden';
-  const done=()=>{b.disabled=false;setTimeout(()=>f.remove(),1000)};
-  f.onload=async()=>{try{
-    const w=f.contentWindow,d=w.document;
-    await Promise.all([...d.images].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r;setTimeout(r,15000)})));
-    await new Promise(r=>setTimeout(r,800));
-    const h=d.documentElement.scrollHeight,s=d.createElement('style');
-    s.textContent=`@page{size:3200px ${h+10}px;margin:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}`;d.head.appendChild(s);
-    w.addEventListener('afterprint',done);w.focus();w.print();setTimeout(done,60000)
-  }catch(e){window.print();done()}};
-  f.src=location.pathname+'?'+p;document.body.appendChild(f)});
+$('#dl').addEventListener('click',async()=>{
+  tip.style.opacity=0;
+  const p=new URLSearchParams({pdf:1,cat:st.cat,ctry:st.ctry,q:st.q,sort:st.sort,sd:st.sd,cols:[...st.cols].join(',')});
+  if(st.sc)p.set('sc',st.sc);if(st.pin)p.set('pin',st.pin);
+  const f=document.createElement('iframe');
+  f.style.cssText='position:fixed;left:-99999px;top:0;width:1600px;height:900px;border:0';
+  f.src=location.pathname+'?'+p;
+  f.onload=async()=>{
+    const d=f.contentDocument,w=f.contentWindow;
+    await d.fonts.ready;
+    await Promise.all([...d.images].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));
+    f.style.width=Math.max(1600,d.documentElement.scrollWidth)+'px';await new Promise(r=>setTimeout(r,300));const W=Math.max(1600,d.documentElement.scrollWidth),h=Math.ceil(d.documentElement.scrollHeight);
+    const s=d.createElement('style');
+    s.textContent=`@page{size:${W}px ${h+24}px;margin:0}@media print{html,body{width:${W}px}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}`;
+    d.head.appendChild(s);
+    const t=document.title;document.title='The Agentic AI Club';d.title='The Agentic AI Club';
+    w.addEventListener('afterprint',()=>{f.remove();document.title=t});
+    w.focus();w.print()};
+  document.body.appendChild(f)});
 </script>
 </body>
 </html>
