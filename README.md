@@ -1,35 +1,52 @@
 # The Agentic AI Club
 
-A static, dependency-free map of the AI landscape: who builds what, across 186 companies and the layers of the stack (closed, open-weights and media models, chat apps, coding tools, CLIs, assistants, browsers, orchestrators, observability, protocols, model APIs, compute, data/sandboxes, robotics, voice agents, AI security, and data labeling).
+**The Global Map of the AI Era.** An interactive map of who builds what in AI: 186 companies across 18 layers of the stack, from foundation models and coding agents to orchestration, protocols and compute.
 
-**Live site:** https://thabet-noob.github.io/agentic-llm/
+**Live:** https://thabet-noob.github.io/the-agentic-ai-club/
 
-## Pages
+![The Agentic AI Club](docs/preview.png)
 
-| File | Description |
+## What's inside
+
+Companies are rows and layers of the stack are columns:
+
+| Group | Layers |
 | --- | --- |
-| `one-pager.html` | **The Agentic AI Club** (home page). A dense matrix with companies as rows and layers as columns. Models are split into closed, open-weights and media. Columns can be shown or hidden (Browser, Observability and Protocols are off by default), and the company column stays pinned when scrolling sideways. Each product is a linked chip with a logo and a hover description. Filter by category or country, search, and sort. |
-| `ai-landscape.html` | The original card-based view of the same companies, with search, legend filters, region and license filters, and a light/dark theme. |
-| `index.html` | Redirects to `one-pager.html`. |
+| Models | Closed, open-weights, media |
+| Apps and agents | Chat apps, coding tools, CLIs, assistants, browsers |
+| Build | Orchestrators, observability and evals, protocols and standards |
+| Applied | Robotics and embodied AI, voice agents, AI security, data labeling |
+| Infrastructure | Model APIs and platforms, compute and runtimes, data, search and sandboxes |
 
-## Usage
+## Features
 
-Open either HTML file in a browser. There is no build step and no server is needed. Logos are fetched from Google's favicon service, so they need an internet connection.
+- Every product is a linked chip with a logo and a hover description. Open-weights model logos link to Hugging Face, and the source-repo icon links to GitHub.
+- Sort any column A to Z with the small header arrows, filter by category or country, and search across companies and products.
+- Download a PDF of the current view (the download icon at the top right). The PDF reflects the active filter and sort, so choose "Save as PDF" in the print dialog.
+- Responsive: the matrix on desktop, one card per company with a pinned header on phones and tablets.
+- Static and dependency-free: one HTML file, no build step.
 
-## Data
+## Run locally
 
-Company and product data is embedded in each HTML file, so edit them directly:
+Open `index.html` in a browser. Logos come from Google's favicon service, so an internet connection is needed.
 
-- `one-pager.html`: `LAYERS` and `CO` (companies and products), `CATS` (categories), `DESC` (hover descriptions), `LINKS`/`LINKS2` (product URLs), `GH` (source-repo / Hugging Face icon links), `WEIGHTS` (explicit open/closed overrides), `ROUTES` (which products land in the derived columns), `DOM` (logo domain per company, required for each new company) and `ICONS` (per-product logo overrides).
-- `agentic-club.pdf`: the full matrix (all columns) as one long page. Card layout, no sideways scrolling. Regenerate with `node scripts/make-pdf.js agentic-club.pdf`; the same layout is at `one-pager.html?cards` (needs `puppeteer-core` and Chrome; edit the Chrome path in the script if needed).
-- `cheatsheet.html`, `agentic-club-cheatsheet.pdf` (matrix) and `agentic-club-cheatsheet-cards.pdf`: every company and product on one dense page, matrix by default with a Cards toggle, with clickable logos, product, GitHub and Hugging Face links. Generated from the data in `one-pager.html`: rerun `node scripts/build-cheatsheet.js` after any data change.
-- Product markers: `*` marks a flagship product and `~` marks an unconfirmed one (shown faded and italic).
+## Edit the data
+
+All data is embedded in `index.html`:
+
+- `CO`: companies and their products per layer. `*` marks a flagship product and `~` an unconfirmed one (shown in italics).
+- `CATS`: categories. `DESC`: hover descriptions. `LINKS` / `LINKS2`: product URLs.
+- `GH` / `HFT`: source-repo and Hugging Face links. `WEIGHTS`: open or closed overrides for models.
+- `ROUTES` / `FORCE`: which derived column a product lands in. `DOM` and `ICONS`: logos.
 
 ## Caveats
 
-- Product descriptions were AI-drafted and not individually verified, especially for recent products.
-- Some country, open/closed model classification and product details are editorial judgments and may be wrong.
+Product names, descriptions, countries and open or closed classification are editorial and partly AI-drafted. Some entries are unverified (marked `~`). Corrections are welcome through an issue or pull request.
 
 ## Hosting
 
-Served with GitHub Pages from the `main` branch root.
+GitHub Pages from the `main` branch root.
+
+## Author
+
+Built by [@thabet_chelligue](https://www.linkedin.com/in/thabet-chelligue-6119b217/). Released under the [MIT License](LICENSE).

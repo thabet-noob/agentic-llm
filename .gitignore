@@ -2,3 +2,6 @@ llm-nn-story.html
 llm-timeline-2010-2026.html
 llm-timeline-2016-2026.html
 llm-timeline-onepager-2010-2026.html
+.claude/
+.DS_Store
+node_modules/
