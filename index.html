@@ -8,27 +8,27 @@
 :root{--bg:#f7f7f3;--ink:#14161c;--mute:#6b7180;--line:#e2e2da;--card:#fff;
  --models:#7c5cff;--chat:#0284c7;--coding:#059669;--cli:#b45309;--assistant:#e11d48;--orch:#ea580c}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.35 "Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased}
 button,input{font:inherit;color:inherit}
 .page{margin:0 auto;padding:22px 24px 40px}
 .top{display:flex;gap:20px;align-items:flex-end;flex-wrap:wrap;margin-bottom:14px}
 h1{margin:0;font-size:84px;letter-spacing:-.04em;line-height:.95;font-weight:800}
-.hero{flex:1 1 100%;max-width:980px;margin-bottom:6px}.hero h1{margin-bottom:8px}.hero h2{margin:14px 0 10px;font-size:30px;letter-spacing:-.02em;line-height:1.15}
+.hero{flex:1 1 100%;max-width:980px;margin-bottom:6px}.hero h1{margin-bottom:8px}.hero h2,.hero p{padding-left:10px}.hero h2{margin:0 0 8px;font-size:30px;letter-spacing:-.02em;line-height:1.3}
 .by{font-size:13px;color:var(--mute);margin:0 0 4px}.by a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:5px;font-weight:600}.by a:hover{color:#0a66c2}.by svg{width:13px;height:13px}
 .page{position:relative}.dlbtn{position:absolute;top:22px;right:24px;z-index:20;width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--card);cursor:pointer;color:var(--ink)}.dlbtn:hover{border-color:var(--ink)}.dlbtn[disabled]{opacity:.5;cursor:progress}
-body.pdf .dlbtn,body.pdf .tools,body.pdf .tip{display:none!important}.hero p{margin:0 0 8px;font-size:16px;line-height:1.5;color:var(--mute);max-width:860px}
-footer{text-align:center}
+body.pdf .dlbtn,body.pdf .tip{display:none!important}.hero p{margin:0 0 8px;font-size:14px;line-height:1.5;color:var(--mute);max-width:860px}
+footer{text-align:right}
 h1 small{display:block;font-size:18px;margin-top:10px;font-weight:400;color:var(--mute);letter-spacing:0;margin-top:6px}
 .tools{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.tools input{border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:var(--card);min-width:200px;outline:none}
-.tools input:focus{border-color:var(--ink)}
+.tools input{border:0;box-shadow:none;border-radius:999px;padding:6px 14px;background:var(--card);min-width:200px;outline:none}
+.tools input:focus{border:0;box-shadow:none}
 .seg{display:flex;gap:4px}
 .seg button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 11px;cursor:pointer;color:var(--mute)}
 .seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 .key{display:flex;gap:14px;color:var(--mute);font-size:12px;align-items:center}
 .key .p{display:inline-flex;align-items:center;gap:5px}
 @media(max-width:1024px){
-h1{font-size:46px}.hero h2{font-size:22px}.hero p{font-size:14.5px}.dlbtn{top:14px;right:14px;width:36px;height:36px}.hero{padding-right:44px}.tools{margin-left:0;width:100%}.tools input{min-width:0;flex:1 1 100%}.seg{flex-wrap:wrap}
+h1{font-size:46px}.hero h2{font-size:22px}.hero p{font-size:13px}.dlbtn{top:14px;right:14px;width:36px;height:36px}.hero{padding-right:44px}.tools{margin-left:0;width:100%}.tools input{min-width:0;flex:1 1 100%}.seg{flex-wrap:wrap}
 .page{max-width:none}.board{overflow:visible;max-height:none;border:0;background:none}
 .grid{display:block!important}
 .grid .r{display:flex;flex-wrap:wrap;align-items:stretch;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:0 0 12px}
@@ -66,7 +66,7 @@ a.logo:hover,a.logo:focus-visible{outline:2px solid var(--ink);outline-offset:2p
 .cell .none{color:#cfd1d8}
 .chip{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:var(--ink);line-height:1.2;background:#fff;border:1px solid var(--line);border-radius:7px;padding:2px 7px 2px 3px}
 .chip.un{font-style:italic;opacity:.75}.chip{max-width:100%;overflow-wrap:anywhere}
-.chip img{width:19px;height:19px;border-radius:4px;object-fit:contain;background:#fff;flex:none}
+.chip img{width:17px;height:17px;border-radius:4px;object-fit:contain;background:#fff;flex:none}
 .chip .dotf{width:16px;height:16px;border-radius:3px;background:var(--c);color:#fff;font-size:7px;display:grid;place-items:center;flex:none}
 .tip{position:fixed;z-index:50;pointer-events:none;background:#14161c;color:#fff;border-radius:10px;padding:9px 12px;max-width:300px;font-size:12.5px;line-height:1.4;opacity:0;transition:opacity .08s;box-shadow:0 8px 28px #0004}
 .tip b{display:block;font-size:13px;margin-bottom:1px}
@@ -90,8 +90,9 @@ mark{background:#fde68a;color:inherit;border-radius:3px}
 .grid.pin .on{opacity:1;background:#fffbe8}
 .rowhov:hover{background:#00000006}
 footer{margin-top:14px;color:var(--mute);font-size:12px}
-footer a{color:inherit}
+footer a{color:inherit}footer .by{margin:0}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
 <div class="page">
@@ -99,10 +100,9 @@ footer a{color:inherit}
  <div class="top">
   <header class="hero">
    <h1>The Agentic AI Club</h1>
-   <div class="by">by <a href="https://www.linkedin.com/in/thabet-chelligue-6119b217/" target="_blank" rel="noopener">@thabet_chelligue<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></div>
    <h2>The Global Map of the AI Era.</h2>
    <p>Explore the companies, models, agents, tools and infrastructure shaping the next generation of artificial intelligence.</p>
-   <p>From foundation models and coding agents to autonomous systems, orchestration frameworks and compute infrastructure — discover who builds what, where they fit in the AI stack, and how the ecosystem connects.</p>
+   <p>From foundation models and coding agents to autonomous systems, orchestration frameworks and compute infrastructure, discover who builds what, where they fit in the AI stack, and how the ecosystem connects.</p>
   </header>
   <div class="tools">
    <div class="seg" id="seg" role="group" aria-label="Sort"></div>
@@ -110,7 +110,7 @@ footer a{color:inherit}
   </div>
  </div>
  <div class="board"><div class="grid" id="grid" role="table" aria-label="AI companies by layer"></div></div>
- <footer><div>© 2026 <a href="https://www.linkedin.com/in/thabet-chelligue-6119b217/" target="_blank" rel="noopener">@thabet_chelligue</a></div></footer>
+ <footer><div class="by">© 2026 <a href="https://www.linkedin.com/in/thabet-chelligue-6119b217/" target="_blank" rel="noopener">thabet_chelligue<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></div></footer>
 </div>
 <div class="tip" id="tip"></div>
 <script>
@@ -323,7 +323,7 @@ const CO=[
  models:[],chat:[],coding:['OpenCode Desktop & IDE'],cli:['*OpenCode CLI'],assistant:[],orch:[],infra:[]},
 {id:'continue',n:"Continue",s:'Co',ac:'#f97316',cc:'🇺🇸 USA',t:'open',u:'https://www.continue.dev',tl:"Open-source AI code assistant for VS Code and JetBrains.",
  models:[],chat:[],coding:['*Continue (IDE extension)'],cli:['Continue CLI (cn)'],assistant:[],orch:[],infra:[]},
-{id:'aider',n:"Aider",s:'Ai',ac:'#14b8a6',cc:'🌍 Open source',t:'open',u:'https://aider.chat',tl:"Open-source terminal pair-programming with git integration.",
+{id:'aider',n:"Aider",s:'Ai',ac:'#14b8a6',cc:'🇺🇸 USA',t:'open',u:'https://aider.chat',tl:"Open-source terminal pair-programming with git integration.",
  models:[],chat:[],coding:[],cli:['*Aider (terminal pair programmer)'],assistant:[],orch:[],infra:[]},
 {id:'kilo',n:"Kilo Code",s:'Ki',ac:'#f5d90a',cc:'🇺🇸 USA',t:'open',u:'https://kilo.ai',tl:"Open-source coding agent for VS Code and JetBrains.",
  models:[],chat:[],coding:['*Kilo Code (IDE extension)'],cli:['Kilo CLI'],assistant:[],orch:[],infra:[]},
@@ -373,11 +373,11 @@ const CO=[
  models:['*Ray (video model family)'],chat:['Dream Machine'],coding:[],cli:[],assistant:[],orch:[],infra:[]},
 {id:'suno',n:"Suno",s:'Su',ac:'#111827',cc:'🇺🇸 USA',t:'closed',u:'https://suno.com',tl:"Text-to-music generation.",
  models:['*Suno (music model)'],chat:['Suno Studio'],coding:[],cli:[],assistant:[],orch:[],infra:[]},
-{id:'vllm',n:"vLLM",s:'vL',ac:'#306998',cc:'🌍 Open source',t:'open',u:'https://vllm.ai',tl:"Open-source high-throughput LLM inference engine.",
+{id:'vllm',n:"vLLM",s:'vL',ac:'#306998',cc:'🇺🇸 USA',t:'open',u:'https://vllm.ai',tl:"Open-source high-throughput LLM inference engine.",
  models:[],chat:[],coding:[],cli:[],assistant:[],orch:[],infra:['*vLLM (inference engine)']},
-{id:'sglang',n:"SGLang",s:'Sg',ac:'#111827',cc:'🌍 Open source',t:'open',u:'https://github.com/sgl-project/sglang',tl:"Fast open-source serving framework for LLMs.",
+{id:'sglang',n:"SGLang",s:'Sg',ac:'#111827',cc:'🇺🇸 USA',t:'open',u:'https://github.com/sgl-project/sglang',tl:"Fast open-source serving framework for LLMs.",
  models:[],chat:[],coding:[],cli:[],assistant:[],orch:[],infra:['*SGLang (serving framework)']},
-{id:'llamacpp',n:"llama.cpp / ggml",s:'Lc',ac:'#111827',cc:'🌍 Open source',t:'open',u:'https://github.com/ggml-org/llama.cpp',tl:"C/C++ runtime that runs LLMs on laptops and phones.",
+{id:'llamacpp',n:"llama.cpp / ggml",s:'Lc',ac:'#111827',cc:'🇧🇬 Bulgaria',t:'open',u:'https://github.com/ggml-org/llama.cpp',tl:"C/C++ runtime that runs LLMs on laptops and phones.",
  models:[],chat:[],coding:[],cli:[],assistant:[],orch:[],infra:['*llama.cpp (local inference)']},
 {id:'lmstudio',n:"LM Studio",s:'Lm',ac:'#5b6cff',cc:'🇺🇸 USA',t:'closed',u:'https://lmstudio.ai',tl:"Desktop app for running local LLMs.",
  models:[],chat:['LM Studio app'],coding:[],cli:[],assistant:[],orch:[],infra:['*LM Studio (local runtime & server)']},
@@ -429,7 +429,7 @@ const CO=[
  models:[],chat:[],coding:[],cli:[],assistant:[],orch:['*Retool Agents'],infra:[]},
 {id:'unsloth',n:"Unsloth",s:'Un',ac:'#16a34a',cc:'🇺🇸 USA',t:'open',u:'https://unsloth.ai',tl:"Open-source library for fast, memory-efficient fine-tuning.",
  models:[],chat:[],coding:[],cli:[],assistant:[],orch:[],infra:['*Unsloth (open-source LLM Training)']},
-{id:'axolotl',n:"Axolotl",s:'Ax',ac:'#111827',cc:'🌍 Open source',t:'open',u:'https://axolotl.ai',tl:"Open-source framework for fine-tuning LLMs.",
+{id:'axolotl',n:"Axolotl",s:'Ax',ac:'#111827',cc:'🇺🇸 USA',t:'open',u:'https://axolotl.ai',tl:"Open-source framework for fine-tuning LLMs.",
  models:[],chat:[],coding:[],cli:[],assistant:[],orch:[],infra:['*Axolotl (open-source LLM Training)']},
 {id:'anyscale',n:"Anyscale",s:'As',ac:'#2563eb',cc:'🇺🇸 USA',t:'closed',u:'https://www.anyscale.com',tl:"Company behind Ray, the distributed compute framework.",
  models:[],chat:[],coding:[],cli:[],assistant:[],orch:[],infra:['*Ray (distributed compute framework)','Anyscale Platform']},
@@ -1022,7 +1022,7 @@ WEIGHTS.push(["longcat",/^LongCat\-Video$/,1]);
 WEIGHTS.push(["arcee",/^Trinity\ Large$/,1]);
 WEIGHTS.push(["zyphra",/^Zonos$/,1]);
 CO.forEach(c=>{c.mopen=[];c.mclosed=[];(c.models||[]).forEach(s=>(isOpen(c,s.replace(/^[*~]+/,''))?c.mopen:c.mclosed).push(s))});
-const COLS_ALL=[{k:'mclosed',n:'Closed / proprietary models',d:'Only available through the vendor\'s app or API.'},{k:'mopen',n:'Open-weights models',d:'Weights you can download and run yourself.'},
+const COLS_ALL=[{k:'mclosed',n:'Closed Models',d:'Only available through the vendor\'s app or API.'},{k:'mopen',n:'Open Models',d:'Weights you can download and run yourself.'},
  {k:'media',n:'Media models',d:'Image, video, audio and music generation models.'},
  ...LAYERS.filter(l=>['chat','coding','cli','assistant'].includes(l.k)),
  {k:'browser',n:'Browser',d:'AI browsers and browser agents.'},
