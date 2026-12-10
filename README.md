@@ -23,7 +23,7 @@ Companies are rows and layers of the stack are columns:
 - Every product is a linked chip with a logo and a hover description. Open-weights model logos link to Hugging Face, and the source-repo icon links to GitHub.
 - Sort any column A to Z with the small header arrows, filter by category or country, and search across companies and products.
 - Download a PDF of the current view (the download icon at the top right). The PDF reflects the active filter and sort, so choose "Save as PDF" in the print dialog.
-- Responsive: the matrix on desktop, one card per company with a pinned header on phones and tablets.
+- Phones show the same table as desktop, scaled to fit the screen (pinch to zoom).
 - Static and dependency-free: one HTML file, no build step.
 
 ## Run locally
